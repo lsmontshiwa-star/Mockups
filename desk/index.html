@@ -186,12 +186,15 @@ details p.after{border-top:1px dashed var(--river);padding-top:10px;font-size:14
 <p class="lead">Permission message first, then their preview site, then the call. Every business on your list has a preview website built for them, so the site does the selling. Your job: get them to look, find out what would make it a yes, and send the pay link.</p>
 
 <h3>The rhythm: four touches, then leave them alone</h3>
-<p class="tip"><b>Day 0</b> permission message, then their site once they say yes · <b>Day 1</b> check in and ask for a 10-minute site tour (touch 3) · <b>Day 4</b> follow-up · <b>Day 11</b> last follow-up. The desk shows "Follow-up due" and puts the right message on button 3. A booked tour pauses the follow-ups. After touch 4, stop. No reply means no: log "No reply on WhatsApp" and move on. Benchmark: 50 dials a day.</p>
+<p class="tip"><b>Day 0</b> permission message, then their site once they say yes · <b>Day 1</b> check in and ask for a 10-minute site tour (touch 3) · <b>Day 4</b> follow-up: ask what they think and invite them to a call · <b>Day 11</b> last follow-up: offer a quick call one more time. The desk shows "Follow-up due" and puts the right message on button 3. A booked tour pauses the follow-ups. After touch 4, stop. No reply means no: log "No reply on WhatsApp" and move on. Benchmark: 50 dials a day.</p>
 <p class="tip"><b>Opened their site</b> (orange badge) means they looked in the last week. Those go to the top: call them now.</p>
 
 <h3>1 · Permission message (WhatsApp)</h3>
 <div class="say">Hi, is this <b>[Business]</b>? I'm <b class="nm">[your name]</b> from Digital Switch. We've built a preview of a website for <b>[Business]</b>, so you can see exactly what it would look like before paying anything. May I send you the link?</div>
 <p class="tip">Use the <b>1 · Permission message</b> button. When they say yes, press <b>2 · Send their site</b> and log <b>Site sent</b>.</p>
+
+<h3>Every yes ends in a call</h3>
+<p class="tip">Once someone has seen their site and likes it, the goal is always a 10-minute call (the site tour). On it you walk them through their site on their own phone, <b>listen</b> to what they like, what they'd change and what's missing, and ask them to <b>WhatsApp their own photos, logo and Facebook, Instagram or Google page</b>. Write it all in Notes with the <b>Add tour notes</b> button in the Site tour kit. Every follow-up after the site is sent asks for that call.</p>
 
 <h3>Touch 3 · Check in and book the site tour (Day 1)</h3>
 <div class="say">Hi, it's <b class="nm">[your name]</b> from Digital Switch. Just checking in: have you had a chance to look at the <b>[Business]</b> website? <b>[their site]</b><br><br>There's more to it than you'd notice at first glance, so I'd love to show you around. When can I borrow you for a quick 10-minute call?<br><br>Pick a time that suits you here: <b>[booking link]</b><br>Or just reply with a time.</div>
@@ -558,9 +561,11 @@ function tourKit(l){var s=st(l), booked=status(l)==='tour'&&s.callback;
    '<li><b>2 min · The top:</b> "This is what a customer sees when they search for '+esc(l.name)+'." Let them take it in. Point out their name, what they do and the area.</li>'+
    '<li><b>2 min · Let them tap:</b> "Tap the WhatsApp (or Call) button." It opens a chat or call straight to them. "That\'s a customer reaching you in one tap, even while you\'re on a job."</li>'+
    '<li><b>2 min · Scroll together:</b> show what they would miss: how it moves as you scroll, their services, the enquiry form, how it fits any phone. Ask "Which part do you like most?"</li>'+
-   '<li><b>2 min · Their turn:</b> "What would you change? What\'s missing?" Write every change in Notes. Changes are a buying signal.</li>'+
+   '<li><b>2 min · Listen:</b> "What do you like most? What would you change? Is anything missing?" Let them talk and write it all in Notes, in their words. Changes are a buying signal.</li>'+
+   '<li><b>1 min · Their photos and pages:</b> "Do you have photos of your own work, a logo, or a Facebook, Instagram or Google page? WhatsApp them to me and we\'ll put them on your site." Log what they send in Notes.</li>'+
    '<li><b>1 min · Close:</b> "We can have it live with those changes within 24 hours. It\'s R3,999 once-off, no monthly fee. Shall I send you the payment link now?" Yes = Starter pay link below, log <b>Ready to pay</b>. Not now = "When should I check back?" and log a <b>Call back</b>.</li></ol>'+
    '<p class="muted">Don\'t read the site out to them, and never promise Google rankings.</p>'+
+   '<div class="row"><button class="btn sm" data-tn="'+esc(l.id)+'">Add tour notes to Notes</button></div>'+
    (l.mobile?'<div class="row">'+(booked?'<a class="btn wa sm" target="_blank" rel="noopener" href="'+esc(wa(l,msgTourRemind(l)))+'">Reminder on the day</a>':'<a class="btn wa sm" target="_blank" rel="noopener" href="'+esc(wa(l,msgTour(l)))+'">Ask for the tour</a>')+'<button class="btn sm" data-copy="'+esc(tourLink(l))+'">Copy booking link</button></div>':'')+
    '</details>'}
 function local(l){return l.num.replace(/^27/,'0').replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3')}
@@ -625,10 +630,10 @@ function quickLog(id,o,note){var l=BYID[id]; if(!l) return; var s=Object.assign(
   save(id,s,entry); setTimeout(render,600)}
 function wa(l,t){return 'https://wa.me/'+l.num+'?text='+encodeURIComponent(t)}
 function msgFirst(l){return 'Hi, is this '+l.name+'? I\'m '+me()+' from Digital Switch. We\'ve built a preview of a website for '+l.name+', so you can see exactly what it would look like before paying anything. May I send you the link?\n\nIf you\'d rather not hear from me, just reply STOP and I won\'t message again.'}
-function msgLink(l){return 'Here it is: '+l.site+'\n\nHave a look on your phone. Customers who search for you will find this, and can call or WhatsApp you straight from it. It can be live within 24 hours: R3,999 once-off, no monthly fee. What do you think?'}
+function msgLink(l){return 'Here it is: '+l.site+'\n\nHave a look on your phone. Customers who search for you will find this, and can call or WhatsApp you straight from it. It can be live within 24 hours: R3,999 once-off, no monthly fee.\n\nLet me know what you think. I\'d love to take you through it on a quick 10-minute call: when suits you?'}
 function msgFollow(l,t){var site=l.site||'';
-  if(t>=4) return 'Hi, it\'s '+me()+' from Digital Switch. I don\'t want to keep bothering you about the '+l.name+' website: '+site+'\n\nShall we go ahead, or leave it for now?';
-  if(t===3) return 'Hi, it\'s '+me()+' from Digital Switch. One thing I wanted to show you on the '+l.name+' site: customers can WhatsApp you straight from Google, even while you\'re busy on a job. '+site+'\n\nWe can have it live before the December rush. Shall I get it started?';
+  if(t>=4) return 'Hi, it\'s '+me()+' from Digital Switch. I don\'t want to keep bothering you about the '+l.name+' website: '+site+'\n\nCan I give you a quick call to hear what you think? Ten minutes is enough. Pick a time here: '+tourLink(l)+' or just reply with a good time. If it\'s not for you right now, let me know and I\'ll leave it there.';
+  if(t===3) return 'Hi, it\'s '+me()+' from Digital Switch. Have you had a chance to look at the '+l.name+' website? '+site+'\n\nLet me know what you think. I\'d love to hear what you like and what you\'d change, and you can send me your own photos and your Facebook or Instagram so we put them on it. Can I call you for 10 minutes? Pick a time here: '+tourLink(l)+' or reply with a time that suits you.';
   if(TOUR_ON) return msgTour(l);
   return 'Hi, it\'s '+me()+' from Digital Switch. Did you get a chance to look at the '+l.name+' website? '+site+'\n\nWhat did you think?'}
 /* Touch 3 (16 Nov): check in + book a 10-minute tour, because owners miss most of what the site does on their own. */
@@ -642,6 +647,7 @@ function usText(l){return l.site?('Hi'+(l.owner?' '+l.owner.split(' ')[0]:'')+',
 $('#filters').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;view=b.dataset.v;shown=25;if(view!=='b1')lsSet('view',view);render()});
 $('#q').addEventListener('input',function(){shown=25;render()});
 $('#moreBtn').addEventListener('click',function(){shown+=25;render()});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-tn]');if(!b)return;var ta=document.getElementById('nt-'+b.dataset.tn);if(!ta){toast('Open the card to see Notes');return}var t='Tour '+new Date().toLocaleDateString('en-GB')+'\nLikes: \nChange: \nMissing: \nPhotos / logo received: \nFacebook / Instagram / Google: ';ta.value=(ta.value?ta.value+'\n\n':'')+t;ta.focus();ta.dispatchEvent(new Event('input',{bubbles:true}));ta.dispatchEvent(new Event('change',{bubbles:true}));toast('Tour notes added: fill them in')});
 function copy(v){(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast('Copied')},function(){var ta=document.createElement('textarea');ta.value=v;document.body.append(ta);ta.select();try{document.execCommand('copy');toast('Copied')}catch(e){toast('Select and copy it by hand')}ta.remove()})}
 $('#list').addEventListener('click',function(e){
   var c=e.target.closest('[data-id]'); if(!c) return; var id=c.dataset.id, l=BYID[id];
