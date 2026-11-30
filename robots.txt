@@ -11,6 +11,7 @@ Disallow: /templates/
 Disallow: /offer/
 Disallow: /offer-za/
 Disallow: /desk/
+Disallow: /quote/
 Disallow: /update/
 Disallow: /start/
 Disallow: /tools/

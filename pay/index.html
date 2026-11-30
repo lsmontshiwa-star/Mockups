@@ -31,7 +31,8 @@ button:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
     <div class="eyebrow">Secure payment</div>
     <h1>Your website, <em>live</em></h1>
     <div class="row"><span>For</span><b id="biz">Your business</b></div>
-    <div class="row"><span>What it covers</span><b>Website setup</b></div>
+    <div class="row" id="qrow" style="display:none"><span>Quote</span><b id="qno"></b></div>
+    <div class="row"><span>What it covers</span><b id="covers">Website setup</b></div>
     <ul><li>Your site, built and polished</li><li>Your own web address connected</li><li>Found on Google by name</li><li>Live within 24 hours of payment</li></ul>
     <div class="row total"><span>Total today</span><b id="amt">R3,999</b></div>
     <form id="pf" action="https://payment.payfast.io/eng/process" method="post">
@@ -54,8 +55,13 @@ button:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
   var money='R'+a.toLocaleString('en-ZA',{minimumFractionDigits:a%1?2:0});
   if(b){document.getElementById('biz').textContent=b;document.title='Pay Digital Switch: '+b}
   document.getElementById('amt').textContent=money;
+  var qn=(q.get('q')||'').trim().slice(0,30), pk=q.get('p')==='premium'?'premium':'';
+  if(qn){document.getElementById('qrow').style.display='';document.getElementById('qno').textContent=qn}
+  if(pk){document.getElementById('covers').textContent='Premium web app: 50% deposit';document.querySelector('.total span').textContent='Deposit today';
+    document.querySelector('ul').innerHTML='<li>Your web app, built to order and polished</li><li>Customers order and pay on your site</li><li>Your free .co.za, email and hosting for the first year</li><li>The other 50% is paid before launch</li>'}
+  else if(qn){document.querySelector('ul').innerHTML='<li>Your site, built and polished</li><li>Your free .co.za domain, email and hosting for the first year</li><li>Found on Google by name</li><li>Live within 24 hours of payment</li>'}
   document.getElementById('f_amount').value=a.toFixed(2);
-  document.getElementById('f_item').value=('Website setup'+(b?': '+b:'')).slice(0,100);
+  document.getElementById('f_item').value=((pk?'Premium web app deposit':'Website setup')+(qn?' '+qn:'')+(b?': '+b:'')).slice(0,100);
   document.getElementById('f_ret').value='https://digitalswitch.co.za/pay/thanks/?b='+encodeURIComponent(b);
   document.getElementById('f_cancel').value=location.href;
   document.getElementById('wa').href='https://wa.me/27761293926?text='+encodeURIComponent('Hi Digital Switch, I have a question about paying for '+(b||'my website')+'.');
