@@ -139,13 +139,17 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
 
 /* 5 CONTACT: one box, little else */
 .cx{background:var(--r);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);grid-template-rows:1fr auto;column-gap:6vw;align-items:center;padding:96px var(--pad) 0}
-.cl h2{font-size:min(5.4vw,9.4vh);margin-bottom:3vh}
+.cl h2{font-size:min(7.8vw,15vh);line-height:.86;margin-bottom:3vh}
 .cl p{max-width:380px;font-size:16px;margin-bottom:3.4vh}
 .cl .mini{display:flex;flex-direction:column;gap:12px}
 .cl .mini a,.cl .mini span{display:inline-flex;align-items:center;gap:12px;font:700 min(1.5vw,2.6vh)/1 var(--f);text-transform:uppercase;letter-spacing:-.02em;width:max-content}
 .cl .mini i{width:30px;height:30px;border-radius:6px;background:var(--k);display:grid;place-items:center;flex:0 0 auto}
 .cl .mini i svg{width:14px;height:14px}
 .cl .mini a:hover{color:#fff}
+.soc{display:flex;gap:10px;margin-top:2.6vh}
+.soc a{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 8px;background:var(--k);color:#fff;font:700 12px/1 var(--f);text-transform:uppercase;letter-spacing:-.01em;transition:background .3s,color .3s}
+.soc a:hover{background:#fff;color:var(--k)}
+.soc svg{width:16px;height:16px}
 .form{background:var(--k);color:#fff;border-radius:10px;padding:clamp(18px,2.2vw,30px);display:flex;flex-direction:column;gap:1.6vh}
 .form h3{font-size:min(2.2vw,4vh)}
 .ch{display:flex;flex-wrap:wrap;gap:6px}
@@ -207,7 +211,7 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
   .rows li .d{display:none}
   .wkc h2{font-size:9vw}
   .cx{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;align-items:start;padding-top:84px;row-gap:2.4vh}
-  .cl h2{font-size:9.6vw;margin-bottom:1.4vh}.cl p{display:none}
+  .cl h2{font-size:12.4vw;margin-bottom:1.4vh}.cl p{display:none}
   .cl .mini{gap:8px}.cl .mini a,.cl .mini span{font-size:13px}.cl .mini span{display:none}
   .form h3{font-size:20px}
   .foot{align-self:end;padding:14px 0 84px;gap:14px}
@@ -218,17 +222,6 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
-<!-- ds-og -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="Gift Plumbing · Plumbing solutions that work every time: website preview">
-<meta property="og:description" content="A preview of the new website Digital Switch built for Gift Plumbing · Plumbing solutions that work every time. Open it on your phone.">
-<meta property="og:image" content="https://digitalswitch.co.za/local/giftplumbing/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://digitalswitch.co.za/local/giftplumbing/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://digitalswitch.co.za/local/giftplumbing/og.jpg">
-<!-- /ds-og -->
 </head>
 <body class="top0">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -251,7 +244,7 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
   <div class="ml"><img class="i1" id="mi1" alt=""><img class="i2" id="mi2" alt=""><b class="U">Gift Plumbing</b></div>
   <div class="mr">
     <nav class="U" id="mnav"><a href="#top">Home</a><a href="#ba">Before / After</a><a href="#sv">Services</a><a href="#all" class="og">Our work</a><a href="#cx">Contact</a></nav>
-    <div class="mf"><a class="btn" href="tel:+27717499661">Call 071 749 9661<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a><span class="sm">62 Homestead Rd, Bramley · 24/7</span></div>
+    <div class="mf"><a class="btn" href="tel:+27717499661">Call 071 749 9661<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a><span class="sm">62 Homestead Rd, Bramley · 24/7 · <a href="https://maps.app.goo.gl/mCTfe2CWdXzJVum17" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.facebook.com/profile.php?id=100087195080720" target="_blank" rel="noopener">Facebook</a></span></div>
   </div>
 </div>
 
@@ -300,6 +293,7 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
       <a href="mailto:nehemiamhango5@gmail.com"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 5h18v14H3z" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="#fff" stroke-width="2"/></svg></i>nehemiamhango5@gmail.com</a>
       <span><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></i>62 Homestead Rd, Bramley</span>
     </div>
+    <div class="soc"><a href="https://maps.app.goo.gl/mCTfe2CWdXzJVum17" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Google Maps</a><a href="https://www.facebook.com/profile.php?id=100087195080720" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.7.2-1.2 1.2-1.2H17V2.2A23 23 0 0 0 14.5 2C12 2 10.5 3.5 10.5 6.2V8H8v3.4h2.5V22H14V11.4h2.8l.4-3.4z"/></svg>Facebook</a></div>
   </div>
   <form class="form" id="form">
     <h3 class="U">Request your quote</h3>
