@@ -73,29 +73,27 @@ body.mo .menu .ml img{transform:none}
 .pg+.pg,.pin+.pg,.pg+.pin{border-radius:22px 22px 0 0;box-shadow:0 -30px 60px -20px rgba(0,0,0,.45)}
 .shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:20}
 
-/* 1 HERO */
-.hero{background:var(--r);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);grid-template-rows:1fr auto;column-gap:3vw;padding:104px var(--pad) 0}
-.hcard{position:relative;align-self:start;height:calc(100svh - 104px - 23vw);min-height:240px;max-height:62vh;aspect-ratio:3/4;border-radius:6px;overflow:hidden;opacity:0;transform:translateY(30px);animation:in 1.1s .2s cubic-bezier(.2,.85,.25,1) forwards}
-.hcard img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;animation:kb 16s ease-in-out infinite alternate}
-@keyframes kb{to{transform:scale(1.07) translate(-1.5%,-1%)}}
-.hcard .tag{position:absolute;left:10px;bottom:10px;background:var(--k);color:#fff;padding:7px 9px;border-radius:5px}
-.htx{align-self:start;display:flex;flex-direction:column;gap:2.6vh;padding-top:2vh}
-.htx .sm{display:flex;gap:26px;opacity:0;animation:in .9s .5s forwards}
-.htx h1{font-size:min(5.6vw,9.4vh);max-width:13ch}
-.htx h1 span{display:block;overflow:hidden}
-.htx h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.85,.25,1) forwards}
-.htx h1 span:nth-child(2) i{animation-delay:.1s}.htx h1 span:nth-child(3) i{animation-delay:.2s}
-@keyframes up{to{transform:none}}
+/* 1 HERO: centred, two photos, name big */
+.hero{background:var(--r)}
+.hl{position:absolute;z-index:4;top:max(96px,12vh);left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:2.2vh;text-align:center;opacity:0;animation:in 1s .5s forwards}
+.hl h1{font-size:min(2.3vw,4.2vh);letter-spacing:-.03em}
+.hl .sm{opacity:.8}
+.hp{position:absolute;z-index:3;left:50%;bottom:calc(var(--wh,14vw) * .52);display:flex;gap:min(2vw,26px);align-items:flex-end;transform:translateX(-50%)}
+.hc{position:relative;height:var(--H,min(44vh,30vw));border-radius:6px;overflow:hidden;box-shadow:0 40px 70px -30px rgba(0,0,0,.55);cursor:zoom-in;opacity:0;animation:rise 1.2s cubic-bezier(.2,.85,.25,1) forwards;will-change:transform}
+.hc img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.hc:hover img{transform:scale(1.05)}
+.hc.a{aspect-ratio:4/3;animation-delay:.25s}
+.hc.b{aspect-ratio:3/4;animation-delay:.4s;margin-bottom:5vh}
+.hc .sm{position:absolute;left:10px;bottom:10px;background:var(--k);color:#fff;padding:7px 9px;border-radius:5px}
+@keyframes rise{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
 @keyframes in{to{opacity:1;transform:none}}
-.cta{display:flex;gap:10px;flex-wrap:wrap;opacity:0;animation:in .9s .7s forwards}
+@keyframes up{to{transform:none}}
 .btn{display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 6px 0 16px;border-radius:8px;background:var(--k);color:#fff;font:700 13px/1 var(--f);text-transform:uppercase;letter-spacing:-.01em;transition:background .3s,color .3s}
 .btn i{width:34px;height:34px;border-radius:6px;border:1.5px solid currentColor;display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .btn i svg{width:14px}
 .btn:hover{background:#fff;color:var(--k)}
 .btn:hover i{transform:rotate(45deg)}
-.btn.ghost{background:transparent;color:var(--k);box-shadow:inset 0 0 0 1.5px var(--k)}
-.btn.ghost:hover{background:var(--k);color:#fff}
-.word{grid-column:1/-1;align-self:end;font-size:var(--wf,14vw);line-height:.74;white-space:nowrap;margin:0 -.03em -.02em;color:var(--k);display:flex}
+.word{position:absolute;z-index:2;left:0;right:0;bottom:0;justify-content:center;font-size:var(--wf,14vw);line-height:.74;white-space:nowrap;margin-bottom:-.02em;color:var(--k);display:flex}
 .word span{display:inline-block;transform:translateY(100%);animation:up 1.1s cubic-bezier(.2,.85,.25,1) forwards}
 .word .gap{width:.22em}
 
@@ -138,31 +136,37 @@ body.mo .menu .ml img{transform:none}
 .rows li.on .d{opacity:1;transform:none;color:#fff}
 .rows li.on .n{color:#fff}
 
-/* 4 WORK: photos drift past at different depths (Arpeggio) */
-.pin{position:relative;height:280vh;background:var(--k)}
-.pin .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff}
-.fl{position:absolute;border-radius:6px;overflow:hidden;will-change:transform;cursor:zoom-in;background:#1b1b1b}
-.fl img,.fl video{width:100%;height:100%;object-fit:cover}
-.fl.v:after{content:"";position:absolute;left:8px;bottom:8px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5l12 7-12 7z' fill='%23e3221f'/%3E%3C/svg%3E") center/12px no-repeat}
-.wkc{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;z-index:40}
-.wkc>div{pointer-events:auto}
-.wkc h2{font-size:min(6.8vw,12vh);text-shadow:0 10px 40px rgba(0,0,0,.6)}
-.wkc h2 em{font-style:normal;color:var(--r)}
-.wkc p{margin:2.4vh auto 3vh;max-width:330px;color:#d6d6d6}
-.wkc .btn{background:var(--r);color:var(--k)}
-.wkc .btn:hover{background:#fff}
+/* 4 WORK: side auto-scrolling carousel */
+.wk{background:var(--k);color:#fff;display:flex;flex-direction:column;padding:100px 0 3vh}
+.wk .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 var(--pad);margin-bottom:3.4vh}
+.wk h2{font-size:min(4.6vw,8vh)}
+.wk h2 em{font-style:normal;color:var(--r)}
+.wk .hd p{max-width:300px;color:#cfcfcf;font-size:14px}
+.car{position:relative;flex:1;min-height:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.car.drag{cursor:grabbing}
+.trk{position:absolute;top:0;bottom:0;left:0;display:flex;gap:14px;align-items:center;will-change:transform}
+.it{position:relative;height:86%;flex:0 0 auto;border-radius:6px;overflow:hidden;background:#1b1b1b;transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.it:hover{height:100%}
+.it.t{aspect-ratio:3/4}.it.w{aspect-ratio:4/3}.it.v{aspect-ratio:9/16}
+.it img,.it video{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.it:hover img,.it:hover video{transform:scale(1.05)}
+.it.v:after{content:"";position:absolute;left:8px;bottom:8px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5l12 7-12 7z' fill='%23e3221f'/%3E%3C/svg%3E") center/12px no-repeat}
+.wk .ft{display:flex;justify-content:flex-start;align-items:center;gap:16px;padding:3vh var(--pad) 0;flex-wrap:wrap}
+.wk .btn{background:var(--r);color:var(--k)}
+.wk .btn:hover{background:#fff}
+.wk .ct{font:600 12px/1 var(--f);text-transform:uppercase;color:#9a9a9a}
 
-/* 5 CONTACT */
-.cx{background:var(--r);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:4vw;padding:100px var(--pad) 0}
-.cx h2{grid-column:1/-1;font-size:min(6.4vw,11vh);margin-bottom:3.4vh}
-.lines{display:flex;flex-direction:column;border-top:2px solid var(--k)}
-.lines a,.lines div{flex:1;display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:2px solid var(--k);padding:1.2vh 0;transition:padding .35s,color .3s}
-.lines a:hover{padding-left:12px;color:#fff}
-.lines b{font:700 min(1.9vw,3.4vh)/1.05 var(--f);text-transform:uppercase;letter-spacing:-.03em;text-align:right}
-.rq{margin-top:2.2vh;font-size:14px;max-width:520px}
-.rq b{display:block;margin-top:6px;font-size:11px;text-transform:uppercase}
-.form{background:var(--k);color:#fff;border-radius:8px;padding:clamp(16px,2vw,26px);align-self:start;display:flex;flex-direction:column;gap:1.4vh}
-.form h3{font-size:min(2.4vw,4.4vh)}
+/* 5 CONTACT: one box, little else */
+.cx{background:var(--r);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);grid-template-rows:1fr auto;column-gap:6vw;align-items:center;padding:96px var(--pad) 0}
+.cl h2{font-size:min(5.4vw,9.4vh);margin-bottom:3vh}
+.cl p{max-width:380px;font-size:16px;margin-bottom:3.4vh}
+.cl .mini{display:flex;flex-direction:column;gap:12px}
+.cl .mini a,.cl .mini span{display:inline-flex;align-items:center;gap:12px;font:700 min(1.5vw,2.6vh)/1 var(--f);text-transform:uppercase;letter-spacing:-.02em;width:max-content}
+.cl .mini i{width:30px;height:30px;border-radius:6px;background:var(--k);display:grid;place-items:center;flex:0 0 auto}
+.cl .mini i svg{width:14px;height:14px}
+.cl .mini a:hover{color:#fff}
+.form{background:var(--k);color:#fff;border-radius:10px;padding:clamp(18px,2.2vw,30px);display:flex;flex-direction:column;gap:1.6vh}
+.form h3{font-size:min(2.2vw,4vh)}
 .ch{display:flex;flex-wrap:wrap;gap:6px}
 .ch button{border:0;background:#222;color:#fff;padding:9px 11px;border-radius:6px;cursor:pointer;font:600 12px/1 var(--f);text-transform:uppercase;transition:background .3s,color .3s}
 .ch button:hover,.ch button.on{background:var(--r);color:var(--k)}
@@ -171,8 +175,17 @@ body.mo .menu .ml img{transform:none}
 .form textarea{height:min(84px,10vh)}
 .form .btn{background:var(--r);color:var(--k);justify-content:space-between;border:0;cursor:pointer;width:100%}
 .form .btn:hover{background:#fff}
-.foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:2.2vh 0 2.6vh;margin-top:3vh;border-top:2px solid var(--k)}
-.foot button{background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:8px}
+.foot{grid-column:1/-1;display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding:2.2vh 230px 2.6vh 0;border-top:2px solid rgba(0,0,0,.85)}
+.foot button{background:none;border:0;cursor:pointer}
+
+/* review pop-up on the hero */
+.rv{position:fixed;left:var(--pad);bottom:22px;z-index:84;width:min(340px,calc(100vw - 140px));background:#fff;color:var(--k);border-radius:10px;padding:14px 16px 14px 14px;display:flex;gap:12px;box-shadow:0 20px 40px -16px rgba(0,0,0,.45);transform:translateY(40px);opacity:0;visibility:hidden;transition:transform .7s cubic-bezier(.2,.85,.25,1),opacity .5s,visibility 0s .7s}
+.rv.on{transform:none;opacity:1;visibility:visible;transition:transform .7s cubic-bezier(.2,.85,.25,1),opacity .5s}
+.rv .g{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center;font:700 15px/1 var(--f)}
+.rv p{font-size:13px;line-height:1.35}
+.rv b{display:block;font:700 11px/1.2 var(--f);text-transform:uppercase;margin-top:6px}
+.rv b em{font-style:normal;color:var(--r);letter-spacing:2px}
+.rv .x{position:absolute;top:6px;right:8px;background:none;border:0;cursor:pointer;font-size:16px;opacity:.5}
 
 /* gallery + lightbox */
 .gal{position:fixed;inset:0;z-index:95;background:var(--k);color:#fff;overflow-y:auto;clip-path:inset(100% 0 0 0);transition:clip-path .8s cubic-bezier(.76,0,.24,1);scrollbar-width:none}
@@ -192,12 +205,10 @@ body.mo .menu .ml img{transform:none}
 
 @media (max-width:860px){
   .quick{display:none}
-  .hero{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;padding-top:88px;row-gap:2.4vh}
-  .hcard{height:34svh;max-height:none;justify-self:start}
-  .htx{padding-top:0;gap:2vh}
-  .htx h1{font-size:9.4vw}
-  .htx .sm{gap:14px}
-  .word{margin-bottom:84px}
+  .hl{top:92px}.hl h1{font-size:5.4vw;max-width:20ch}
+  .hp{--H:min(32svh,40vw);bottom:calc(var(--wh,14vw) * .6 + 90px)}
+  .wk .hd{flex-direction:column;align-items:flex-start;gap:8px}.wk .hd p{display:none}.wk h2{font-size:9.6vw}
+  .word{bottom:90px}
   .ba{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:2vh;padding-top:86px;justify-items:center;padding-bottom:90px}
   .ba h2{font-size:10vw;text-align:center}.ba h2 em{display:inline}
   .ba .l p,.ba .rr{display:none}
@@ -210,30 +221,18 @@ body.mo .menu .ml img{transform:none}
   .rows li .s{font-size:5.6vw}
   .rows li .d{display:none}
   .wkc h2{font-size:9vw}
-  .cx{grid-template-columns:1fr;grid-template-rows:auto;padding-top:84px;height:auto;min-height:100svh;position:relative;border-radius:22px 22px 0 0}
-  .cx h2{font-size:10.4vw;margin-bottom:2vh}
-  .lines b{font-size:17px}
-  .lines a,.lines div{padding:12px 0}
-  .rq{display:none}
-  .form{margin-top:16px}
-  .foot{padding-bottom:96px}
+  .cx{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;align-items:start;padding-top:84px;row-gap:2.4vh}
+  .cl h2{font-size:9.6vw;margin-bottom:1.4vh}.cl p{display:none}
+  .cl .mini{gap:8px}.cl .mini a,.cl .mini span{font-size:13px}.cl .mini span{display:none}
+  .form h3{font-size:20px}
+  .foot{align-self:end;padding:14px 0 84px;gap:14px}
+  .rv{bottom:88px;width:calc(100vw - 32px)}
   .menu{grid-template-columns:1fr}.menu .ml{display:none}
   .menu nav a{font-size:9.4vw}
   .fab .c span{display:none}.fab .c{padding:0 8px}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
-<!-- ds-og -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="Gift Plumbing · Plumbing solutions that work every time: website preview">
-<meta property="og:description" content="A preview of the new website Digital Switch built for Gift Plumbing · Plumbing solutions that work every time. Open it on your phone.">
-<meta property="og:image" content="https://digitalswitch.co.za/local/giftplumbing/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://digitalswitch.co.za/local/giftplumbing/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://digitalswitch.co.za/local/giftplumbing/og.jpg">
-<!-- /ds-og -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -268,11 +267,13 @@ body.mo .menu .ml img{transform:none}
 <main id="top">
 <!-- 1 HERO -->
 <section class="pg hero" id="hero">
-  <div class="hcard"><img id="himg" alt="A marble bathroom renovated by Gift Plumbing"><span class="tag sm">Bathroom renovation · Johannesburg</span></div>
-  <div class="htx">
-    <div class="sm"><span>24/7 service</span><span>Residential<br>& commercial</span><span>Bramley,<br>Johannesburg</span></div>
-    <h1 class="U"><span><i>Plumbing solutions</i></span><span><i>that work</i></span><span><i>every time.</i></span></h1>
-    <div class="cta"><a class="btn" href="tel:+27717499661">Call 071 749 9661<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a><a class="btn ghost" href="#cx">Get a quote<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a></div>
+  <div class="hl">
+    <h1 class="U">Plumbing solutions that work every time.</h1>
+    <a class="btn" href="tel:+27717499661">Call 071 749 9661<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a>
+  </div>
+  <div class="hp" id="hp">
+    <div class="hc a" id="hca"><img id="ha" alt="A bathroom Gift Plumbing fitted: vanity, toilet and bath"><span class="sm">Bathroom · Johannesburg</span></div>
+    <div class="hc b" id="hcb"><img id="hb" alt="A kitchen sink and gold mixer Gift Plumbing installed"><span class="sm">Kitchen · Bramley</span></div>
   </div>
   <div class="word U" id="word" aria-hidden="true"></div>
   <div class="shade"></div>
@@ -297,24 +298,23 @@ body.mo .menu .ml img{transform:none}
 </section>
 
 <!-- 4 WORK -->
-<section class="pin" id="wk">
-  <div class="stage" id="stage">
-    <div class="wkc"><div><div class="sm" style="color:var(--r);margin-bottom:2vh">(03) Our work</div><h2 class="U">Every job.<br><em>Our own photos.</em></h2><p>Real bathrooms, drains, geysers and trenches, photographed by the team.</p><button class="btn" id="all">See all <span id="cnt"></span> photos and videos<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></button></div></div>
-  </div>
+<section class="pg wk" id="wk">
+  <div class="hd"><h2 class="U">(03) Every job.<br><em>Our own photos.</em></h2><p>Real bathrooms, kitchens, drains and geysers, photographed by the team. Drag, or tap any photo to open it.</p></div>
+  <div class="car" id="car"><div class="trk" id="trk"></div></div>
+  <div class="ft"><button class="btn" id="all">See all <span id="cnt"></span> photos and videos<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></button><span class="ct">Bramley · Johannesburg · Gauteng</span></div>
+  <div class="shade"></div>
 </section>
 
 <!-- 5 CONTACT -->
 <section class="pg cx" id="cx">
-  <h2 class="U">(04) Tell us what's leaking.</h2>
-  <div>
-    <div class="lines U">
-      <a href="tel:+27717499661"><span class="sm">Call</span><b>071 749 9661</b></a>
-      <a href="tel:+27693506288"><span class="sm">Or</span><b>069 350 6288</b></a>
-      <a href="https://wa.me/27717499661"><span class="sm">WhatsApp</span><b>Send a message</b></a>
-      <a href="mailto:nehemiamhango5@gmail.com"><span class="sm">Email</span><b>nehemiamhango5@gmail.com</b></a>
-      <div><span class="sm">Find us</span><b>62 Homestead Rd, Bramley</b></div>
+  <div class="cl">
+    <h2 class="U">(04) Tell us<br>what's leaking.</h2>
+    <p>Pick the job, add a line, and it opens WhatsApp ready to send. 24/7, homes and businesses.</p>
+    <div class="mini">
+      <a href="tel:+27717499661"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></i>071 749 9661 · 069 350 6288</a>
+      <a href="mailto:nehemiamhango5@gmail.com"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 5h18v14H3z" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="#fff" stroke-width="2"/></svg></i>nehemiamhango5@gmail.com</a>
+      <span><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></i>62 Homestead Rd, Bramley</span>
     </div>
-    <p class="rq">“Gift arrived promptly at the given time… His work was very tidy and his rates very reasonable.”<b>Leanne Delport · Google ★★★★★</b></p>
   </div>
   <form class="form" id="form">
     <h3 class="U">Request your quote</h3>
@@ -323,10 +323,11 @@ body.mo .menu .ml img{transform:none}
     <textarea id="ms" placeholder="What's happening? e.g. geyser leaking from the bottom"></textarea>
     <button class="btn" type="submit">Send on WhatsApp<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></button>
   </form>
-  <div class="foot sm"><span>On time. Every time. · Trusted. Professional. Affordable.</span><button id="again">↑ Back to the start</button><span>© Gift Plumbing and Projects · Preview by Digital Switch</span></div>
+  <div class="foot sm"><span>© Gift Plumbing and Projects</span><button id="again">↑ Back to the start</button><span>Preview by Digital Switch</span></div>
 </section>
 </main>
 
+<div class="rv" id="rv"><div class="g">G</div><div><p>“Gift arrived promptly… His work was very tidy and his rates very reasonable.”</p><b>Leanne Delport · Google <em>★★★★★</em></b></div><button class="x" id="rvx" aria-label="Close">×</button></div>
 <div class="gal" id="gal"><div class="gh"><b class="U">Every job, <em>every photo.</em></b><button class="x" id="gx">Close ×</button></div><div class="grid" id="grid"></div></div>
 <div class="lb" id="lb"><img alt=""><video muted loop playsinline controls></video></div>
 
@@ -350,7 +351,11 @@ document.getElementById('mb').onclick=function(){bd.classList.toggle('mo')};
 document.getElementById('mi1').src=IMG(24,700);document.getElementById('mi2').src=IMG(36,700);
 
 /* hero */
-document.getElementById('himg').src=FB('355052757411224');
+var HA='gps-cs-s/ANWiy9S5qdmvnITMWEQC5pozFE9t3TpUyjUu2G1AKGAF1GBkh9m1A3FtQeXAXlKBdwNpxw_IMOXX3NTy1kd7vEGcROlW2X_O-cYlPWG42bS6Y8phLRtrFPVWVqFmWRe6EKDq_rzmztD6BquI6CB1',HB='gps-cs-s/ANWiy9SgZQ10xC8WECFdUJ9zLXFgsoZF48bjhb2jaxpIjHlNiZmxjfTLIEkD43VPSB-IC4oxfz2OBK2wv0MgCrhyclEFCRw6G9xAMbyFxQYtDQzjPMtF6wlsJwSxk7IJ_luwLJGqczmmkmDLELYz';
+var RAW=function(u,w){return G+u+'=w'+w+'-k-no'};
+document.getElementById('ha').src=RAW(HA,1600);document.getElementById('hb').src=RAW(HB,1200);
+document.getElementById('hca').onclick=function(){zoom(RAW(HA,2600))};document.getElementById('hcb').onclick=function(){zoom(RAW(HB,2600))};
+var hca=document.getElementById('hca'),hcb=document.getElementById('hcb'),mx=0,my=0,cmx=0,cmy=0;addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 var word=document.getElementById('word');'GIFT PLUMBING'.split('').forEach(function(c,i){var s=document.createElement('span');if(c===' '){s.className='gap'}else s.textContent=c;s.style.animationDelay=(.35+i*.045)+'s';word.appendChild(s)});
 
 /* before / after */
@@ -362,28 +367,31 @@ cmp.addEventListener('pointermove',function(e){if(drag)mv(e)});cmp.addEventListe
 function sweep(){done=true;var t0=performance.now();(function f(t){var k=clamp((t-t0)/2600,0,1),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cmp.style.setProperty('--x',(94-46*e)+'%');if(k<1)requestAnimationFrame(f)})(t0)}
 
 /* services */
-var SV=[['Blocked drains','Drains and sewer lines cleared; new copper or PVC pipes laid.',{i:16}],['Leaks & shower doors','Leaks found and fixed; shower glass fitted and repaired.',{f:'685464541036709'}],['Geysers','Electric and solar geysers installed, burst geysers replaced.',{i:18}],['Bathroom renovation','Tiling, waterproofing, damp walls, vanities and toilets.',{i:6}],['Baths, taps & sinks','Freestanding baths, kitchen sinks and taps, resurfacing.',{f:'639892185593945'}],['All plumbing problems','Residential and commercial, 24/7, trenching included.',{i:52}]];
+var SV=[['Blocked drains','Drains and sewer lines cleared; new copper or PVC pipes laid.',{i:16}],['Leaks & shower doors','Leaks found and fixed; shower glass fitted and repaired.',{f:'685464541036709'}],['Geysers','Electric and solar geysers installed, burst geysers replaced.',{i:18}],['Bathroom renovation','Tiling, waterproofing, damp walls, vanities and toilets.',{i:6}],['Sinks & taps','Kitchen sinks and mixers, basins, baths and resurfacing.',{u:'gps-cs-s/ANWiy9TB6ymnN_T-QCpp6v18x2Be-TUJSX5BYODSg-ja8c5UXyn4bnz3Jom5ZjwLiaCPevjErLpuhMxtMFl8EwXytjt7S8Fspt_DxnhtBPPRm5tByhaMtGDRZ5JB4f0Om_R4W-EtpPQ'}],['All plumbing problems','Mains, filters, trenches and pipework. Residential and commercial, 24/7.',{u:'gps-cs-s/ANWiy9ROJbQNPKdRizOec-a62V1CuvNTiYXmUsncjUO_LR4r5hGkY-FGXg0hFypnB2yPgogPiAqe4RTHV5ezq6453TU1hBo29ZLm0D6rGupiPULNo0ekRLxYt8UY_Z9IAZ-gq_-SdzjPzp_fAE-d'}]];
 var rows=document.getElementById('rows'),pic=document.getElementById('pic'),pcap=document.getElementById('pcap'),RI=[],PI=[],cur=-1;
 SV.forEach(function(s,i){var li=document.createElement('li');li.innerHTML='<span class="s">'+s[0]+'</span><span class="d" style="text-transform:none;letter-spacing:0;font-weight:500">'+s[1]+'</span><span class="n">(0'+(i+1)+')</span>';rows.appendChild(li);RI.push(li);
- var im=document.createElement('img');im.alt=s[0];im.loading='lazy';var full=s[2].f?FB(s[2].f):IMG(s[2].i,2400);im.src=s[2].f?FB(s[2].f):IMG(s[2].i,1200);im._full=full;pic.insertBefore(im,pcap);PI.push(im);
+ var im=document.createElement('img');im.alt=s[0];im.loading='lazy';var full=s[2].f?FB(s[2].f):s[2].u?RAW(s[2].u,2400):IMG(s[2].i,2400);im.src=s[2].f?FB(s[2].f):s[2].u?RAW(s[2].u,1200):IMG(s[2].i,1200);im._full=full;pic.insertBefore(im,pcap);PI.push(im);
  li.addEventListener('mouseenter',function(){set(i)});li.addEventListener('click',function(){set(i)})});
 function set(i){if(i===cur)return;cur=i;RI.forEach(function(r,k){r.classList.toggle('on',k===i)});PI.forEach(function(r,k){r.classList.toggle('on',k===i)});pcap.textContent=SV[i][0]}
 set(0);pic.onclick=function(){zoom(PI[cur]._full)};
 var auto=setInterval(function(){var r=document.getElementById('sv').getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5&&!rows.matches(':hover'))set((cur+1)%SV.length)},3200);
 
-/* work: drifting photos at three depths */
-var FLO=[{i:50},{v:2},{i:13},{i:21},{i:24},{v:27},{i:29},{i:47},{v:14},{i:11},{i:57},{i:41},{v:20},{i:60},{f:'639892185593945'},{i:40},{v:5},{i:10},{i:62},{i:33}];
-var stage=document.getElementById('stage'),FL=[];
-var LAY=[[.06,.10,.13,1.25],[.78,.06,.15,1.55],[.30,.62,.12,1.05],[.62,.66,.16,1.4],[.15,.80,.1,.85],[.86,.52,.11,1],[.44,.02,.1,.9],[.02,.42,.12,1.15],[.70,.32,.1,.8],[.24,.30,.09,.7],[.90,.88,.12,1.3],[.48,.86,.11,1.1],[.10,1.18,.14,1.45],[.68,1.08,.12,1.2],[.36,1.30,.15,1.5],[.84,1.32,.1,.95],[.20,1.55,.11,1.05],[.56,1.50,.1,.85],[.02,1.70,.12,1.25],[.76,1.75,.13,1.35]];
-FLO.forEach(function(o,k){var d=document.createElement('div');d.className='fl'+(o.v!=null?' v':'');var L=LAY[k];d._L=L;var full,isv=false;
- if(o.v!=null){d.innerHTML='<video muted loop playsinline preload="none" poster="'+POS(o.v)+'" src="'+VID(o.v)+'"></video>';full=VID(o.v,'m37');isv=true}
- else if(o.f){d.innerHTML='<img alt="Gift Plumbing job" src="'+FB(o.f)+'">';full=FB(o.f)}
- else{d.innerHTML='<img alt="Gift Plumbing job" loading="lazy" src="'+IMG(o.i,600)+'">';full=IMG(o.i,2400)}
- d.onclick=function(){zoom(full,isv)};stage.insertBefore(d,stage.firstChild);FL.push(d)});
-function placeFL(){var vw=innerWidth,vh=innerHeight,mob=vw<860;FL.forEach(function(d){var L=d._L,w=(mob?L[2]*2.2:L[2])*vw;d.style.width=w+'px';d.style.height=(w*1.3)+'px';d.style.left=(L[0]*vw*(mob?.8:1))+'px';d.style.top=(L[1]*vh)+'px';d.style.zIndex=Math.round(L[3]*10)})}
-placeFL();addEventListener('resize',placeFL);
-function fitWord(){word.style.setProperty('--wf','100px');var w=word.scrollWidth,av=innerWidth-2*Math.max(16,Math.min(40,innerWidth*.026));var f=100*av/w;if(innerWidth>860)f=Math.min(f,(innerHeight-104)*.4);word.style.setProperty('--wf',f+'px')}fitWord();addEventListener('resize',fitWord);if(document.fonts)document.fonts.ready.then(fitWord);
+/* work: side carousel, auto-scrolls, drag, tap to open */
+var CAR=[{i:50,k:'w'},{v:2},{i:13,k:'t'},{i:21,k:'w'},{i:24,k:'t'},{v:27},{i:29,k:'t'},{i:47,k:'t'},{f:'639892185593945',k:'w'},{v:14},{i:11,k:'w'},{i:41,k:'t'},{i:60,k:'t'},{v:20},{i:40,k:'w'},{i:10,k:'t'},{v:5},{i:62,k:'t'},{i:33,k:'t'}];
+var trk=document.getElementById('trk'),car=document.getElementById('car');
+for(var rep2=0;rep2<2;rep2++)CAR.forEach(function(o){var d=document.createElement('div');var full,isv=false;
+ if(o.v!=null){d.className='it v';d.innerHTML='<video muted loop playsinline autoplay preload="metadata" poster="'+POS(o.v)+'" src="'+VID(o.v)+'"></video>';full=VID(o.v,'m37');isv=true}
+ else if(o.f){d.className='it '+o.k;d.innerHTML='<img alt="Gift Plumbing job" src="'+FB(o.f)+'">';full=FB(o.f)}
+ else{d.className='it '+o.k;d.innerHTML='<img alt="Gift Plumbing job" src="'+IMG(o.i,900)+'">';full=IMG(o.i,2400)}
+ d._full=full;d._v=isv;trk.appendChild(d)});
+var cx0=0,cvel=0,cdrag=false,clx=0,cmoved=0,chov=false;
+car.addEventListener('mouseenter',function(){chov=true});car.addEventListener('mouseleave',function(){chov=false});
+car.addEventListener('pointerdown',function(e){cdrag=true;cmoved=0;clx=e.clientX;car.classList.add('drag');car.setPointerCapture(e.pointerId)});
+car.addEventListener('pointermove',function(e){if(!cdrag)return;var dx=e.clientX-clx;cx0+=dx;cvel=dx;clx=e.clientX;cmoved+=Math.abs(dx)});
+car.addEventListener('pointerup',function(e){cdrag=false;car.classList.remove('drag');if(cmoved<6){var el=document.elementFromPoint(e.clientX,e.clientY);el=el&&el.closest('.it');if(el)zoom(el._full,el._v)}});
 
+function fitWord(){word.style.setProperty('--wf','100px');var w=word.lastChild.getBoundingClientRect().right-word.firstChild.getBoundingClientRect().left,av=innerWidth-2*Math.max(16,Math.min(40,innerWidth*.026));var f=100*av/w;if(innerWidth>860)f=Math.min(f,innerHeight*.26);word.style.setProperty('--wf',f+'px');document.getElementById('hp').style.setProperty('--wh',(f*.74)+'px')}
+fitWord();addEventListener('resize',fitWord);if(document.fonts)document.fonts.ready.then(fitWord);
 /* gallery */
 var ALL=[];M.forEach(function(m,i){if(i===0||i===65||i===22)return;ALL.push(m.v?{v:i}:{i:i})});['355052757411224','639892185593945','685464541036709'].forEach(function(f){ALL.push({f:f})});
 document.getElementById('cnt').textContent=ALL.length;
@@ -402,17 +410,21 @@ ch.forEach(function(b){b.onclick=function(){ch.forEach(function(x){x.classList.r
 document.getElementById('form').onsubmit=function(e){e.preventDefault();var g=function(id){return document.getElementById(id).value.trim()};var t='Hi Gift Plumbing, I would like a quote.\nJob: '+job+(g('nm')?'\nName: '+g('nm'):'')+(g('ar')?'\nArea: '+g('ar'):'')+(g('ms')?'\nDetails: '+g('ms'):'');window.open('https://wa.me/27717499661?text='+encodeURIComponent(t),'_blank')};
 document.getElementById('again').onclick=function(){scrollTo({top:0,behavior:'smooth'})};
 
-/* scroll: pages cover pages, drifting photos, nav colour */
-var PG=[].slice.call(document.querySelectorAll('.pg')),wk=document.getElementById('wk'),cx=document.getElementById('cx');
-var ty=0,cyv=0;
+/* review pop-up: shows on the hero after a moment, hides once you leave it */
+var rv=document.getElementById('rv'),rvOff=false,rvT=setTimeout(function(){if(!rvOff&&scrollY<innerHeight*.5)rv.classList.add('on')},3500);
+document.getElementById('rvx').onclick=function(){rvOff=true;rv.classList.remove('on')};
+/* scroll: pages cover pages, carousel, nav colour, hero float */
+var PG=[].slice.call(document.querySelectorAll('.pg')),last=0;
 function update(){var vh=innerHeight;
- PG.forEach(function(p,k){var nx=p.nextElementSibling;var sh=p.querySelector('.shade');if(!sh||!nx)return;var r=nx.getBoundingClientRect();sh.style.opacity=(.55*clamp(1-r.top/vh,0,1)).toFixed(3)});
- var bar=PG[1].getBoundingClientRect();if(!done&&bar.top<vh*.35)sweep();
- var wr=wk.getBoundingClientRect(),p=clamp(-wr.top/(wr.height-vh),0,1);ty=p;
- var dark=false;var b2=PG[1].getBoundingClientRect();if(b2.top<46&&b2.bottom>46)dark=true;if(wr.top<46&&wr.bottom>46)dark=true;bd.classList.toggle('dk',dark)}
-function frame(t){update();var vh=innerHeight;cyv+=(ty-cyv)*.09;var drift=(t||0)*.004;
- FL.forEach(function(d,k){var L=d._L;var y=-cyv*vh*1.9*L[3]+Math.sin(drift*.06+k)*6;var x=Math.cos(drift*.05+k*1.7)*5;d.style.transform='translate3d('+x+'px,'+y+'px,0)';
-  var v=d.querySelector('video');if(v){var r=d.getBoundingClientRect();var on=r.bottom>0&&r.top<vh;if(on&&v.paused)v.play().catch(function(){});if(!on&&!v.paused)v.pause()}});
+ PG.forEach(function(p){var nx=p.nextElementSibling;var sh=p.querySelector('.shade');if(!sh||!nx||!nx.classList.contains('pg'))return;var r=nx.getBoundingClientRect();sh.style.opacity=(.55*clamp(1-r.top/vh,0,1)).toFixed(3)});
+ if(!done&&PG[1].getBoundingClientRect().top<vh*.35)sweep();
+ if(scrollY>vh*.5&&rv.classList.contains('on'))rv.classList.remove('on');
+ var dark=false;[PG[1],PG[3]].forEach(function(p){var r=p.getBoundingClientRect();if(r.top<46&&r.bottom>46)dark=true});
+ [PG[0],PG[2],PG[4]].forEach(function(p){var r=p.getBoundingClientRect();if(r.top<46&&r.bottom>46&&r.top>-1)dark=false});bd.classList.toggle('dk',dark)}
+function frame(t){t=t||0;if(scrollY>innerHeight*.5&&rv.classList.contains('on'))rv.classList.remove('on');var dt=Math.min(50,t-last||16);last=t;update();
+ cmx+=(mx-cmx)*.06;cmy+=(my-cmy)*.06;var s1=Math.sin(t/1400),s2=Math.sin(t/1700+1.3);
+ hca.style.transform='translate3d('+(cmx*-18)+'px,'+(s1*6+cmy*-10)+'px,0)';hcb.style.transform='translate3d('+(cmx*22)+'px,'+(s2*7+cmy*12)+'px,0)';
+ var cr=car.getBoundingClientRect();if(cr.top<innerHeight&&cr.bottom>0){if(!cdrag){cx0+=cvel;cvel*=.92;cx0-=(chov?.012:.05)*dt}var half=trk.scrollWidth/2;if(-cx0>half)cx0+=half;if(cx0>0)cx0-=half;trk.style.transform='translate3d('+cx0+'px,0,0)'}
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);addEventListener('scroll',update,{passive:true});
 })();
