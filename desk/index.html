@@ -148,6 +148,8 @@ details p.after{border-top:1px dashed var(--river);padding-top:10px;font-size:14
 .sync{font-family:var(--mono);font-size:11px;color:var(--dim)}
 @media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
+
+.qbox{border:1px solid rgba(120,200,160,.35);border-radius:12px;padding:12px;margin:8px 0;display:grid;gap:8px;background:rgba(120,200,160,.06)}.qbox.hot{border-color:#7cf0b8;box-shadow:0 0 0 2px rgba(124,240,184,.35)}.qbox .qt{font-weight:700}.qbox .qs{font-size:.9em}
 </style></head><body>
 
 <div class="wrap">
@@ -210,7 +212,7 @@ details p.after{border-top:1px dashed var(--river);padding-top:10px;font-size:14
 <li><b>The offer:</b> packages below. Lead with Starter unless they sell products or take bookings.</li>
 <li><b>Handle the objection</b> (below), then ask again.</li>
 <li><b>Close:</b> "Shall I send you the payment link so we can have it live this week?"</li>
-<li><b>Send the pay link</b> with the Closing kit button, log <b>Ready to pay</b>, then <b>Sold</b> once they've paid.</li>
+<li><b>Send the pay link</b> by tapping a package under <b>Ready to buy? Send them a quote</b> on their card, then <b>Send quote</b>, then <b>Send payment link</b> once they're happy. Mark <b>Sold</b> when they've paid.</li>
 </ol>
 
 <h3>The two packages</h3>
@@ -321,7 +323,7 @@ details p.after{border-top:1px dashed var(--river);padding-top:10px;font-size:14
 (function(){
 var CFG = {
  market:'za', marketLabel:'Local', endpoint:'https://script.google.com/macros/s/AKfycbxlYzHtwp5RsRfuzF2RxP04zKlj-0x_iBFvwuCXOV94xAv66Lyf-iaNbsYNK6ekP4n_/exec', tz:'Africa/Johannesburg', clockLabel:'Joburg', hours:[8,17], days:['Mon','Tue','Wed','Thu','Fri','Sat'],
- outcomes:[['noanswer','No answer'],['nowa','No reply on WhatsApp'],['asked','Permission asked'],['agreed','Agreed to see: send on WhatsApp'],['sent','Site sent'],['tour','Tour booked'],['callback','Call back'],['interested','Interested'],['pay','Ready to pay'],['quote','Quote sent'],['paylink','Pay link sent'],['sold','Sold'],['notnow','Not interested'],['wrong','Wrong number'],['dnc',"Don't contact"]],
+ outcomes:[['noanswer','No answer'],['nowa','No reply on WhatsApp'],['asked','Permission asked'],['agreed','Agreed to see: send on WhatsApp'],['sent','Site sent'],['tour','Tour booked'],['callback','Call back'],['interested','Interested'],['pay','Wants to buy: send the quote'],['sold','Sold'],['notnow','Not interested'],['wrong','Wrong number'],['dnc',"Don't contact"]],
  tags:[['liked','Liked the design'],['asked-price','Asked the price'],['price','Price'],['has-site','Has a website'],['provider','Happy with current provider'],['gmaps','Google Maps is enough'],['wom','Word of mouth'],['facebook','Facebook is enough'],['busy','Busy, call back'],['not-dm','Not the decision maker'],['trust','Trust / is this a scam?'],['changes','Wants changes'],['seen','Already looked at it']],
  extraViews:[['tosend','To send'],['follow','Follow-ups due'],['tours','Tours booked']],
  segments:[['No website',function(l){return l.web==='no'}],['Has a website',function(l){return l.web!=='no'}],['Cellphone',function(l){return l.mobile}],['Landline',function(l){return !l.mobile}]],
@@ -337,7 +339,7 @@ var CFG = {
    trust:'Send the digitalswitch.co.za link before the call, and say "you\'ve seen your site already, and you pay nothing until you\'re happy".',
    changes:'Good sign. Make the change the same day and send it back. This is a buying signal.',
    'asked-price':'They\'re interested. Answer straight, then go to the close.',
-   liked:'They like it. Go to the offer and send the pay link from the Closing kit.',
+   liked:'They like it. Go to the offer and make their quote under Ready to buy, then send it.',
    seen:'They opened it. Ask what they\'d change, then make the offer.'}
 };
 var LEADS = [], POOL = null, WHO = null, BATCH = 30;
@@ -352,7 +354,7 @@ var BYID={};
 function setLeads(arr){LEADS=arr||[];BYID={};LEADS.forEach(function(l,i){l.ix=i;BYID[l.id]=l})}
 try{setLeads(JSON.parse(lsGet('leads','[]')))}catch(e){}
 
-var OUTCOMES=CFG.outcomes, OUT={}; OUTCOMES.forEach(function(o){OUT[o[0]]=o[1]});
+var OUTCOMES=CFG.outcomes, OUT={}; OUTCOMES.forEach(function(o){OUT[o[0]]=o[1]}); OUT.quote='Quote sent'; OUT.paylink='Payment link sent'; OUT.asked=OUT.asked||'Permission asked';
 var INTEREST=[['hot','Hot'],['warm','Warm'],['cold','Cold'],['none','No interest']], INT={}; INTEREST.forEach(function(o){INT[o[0]]=o[1]});
 var TAGS=CFG.tags, TAG={}; TAGS.forEach(function(o){TAG[o[0]]=o[1]});
 var REACHED={quote:1,paylink:1,agreed:1,sent:1,tour:1,interested:1,pay:1,callback:1,sold:1,notnow:1,dnc:1,spoke:1};
@@ -485,7 +487,7 @@ function render(){
   var views=VIEWS.slice(); if(view==='b1') views.unshift(['b1','First 10']);
   $('#filters').innerHTML=views.map(function(v){var n=v[0]==='b1'?b1.length:LEADS.filter(function(l){return inView(l,v[0])}).length;return '<button data-v="'+v[0]+'" class="'+(view===v[0]?'on':'')+'">'+v[1]+'<i>'+n+'</i></button>'}).join('');
   var q=($('#q').value||'').toLowerCase().trim();
-  var list=LEADS.filter(function(l){ if(view==='b1') return l.b1 && !st(l).attempts; return inView(l,view)});
+  var list=LEADS.filter(function(l){ if(view==='b1') return l.b1 && !st(l).attempts; return inView(l,view)||(open[l.id]&&!CLOSED[status(l)])});
   if(q) list=LEADS.filter(function(l){return (l.name+' '+(l.area||l.city)+' '+(st(l).note||'')+' '+(l.owner||'')).toLowerCase().indexOf(q)>-1});
   list.sort(function(a,b){var ra=rank(a),rb=rank(b);return ra[0]-rb[0]||ra[1]-rb[1]});
   if(view==='closed'||view==='all') list.sort(function(a,b){return a.ix-b.ix});
@@ -514,7 +516,7 @@ function warmKit(l){var s=st(l), first=s.spoke?String(s.spoke).split(' ')[0]:'',
    '<ol class="warmsteps">'+
    '<li><b>Open:</b> "Hi, it\'s '+esc(me())+' from Digital Switch. I saw you had a look at the website we built for '+esc(l.name)+'. What did you think?" <i>Then stop and listen.</i></li>'+
    '<li><b>If they like it:</b> "What would you change before it goes live?" Write every change in Notes. Changes are a buying signal.</li>'+
-   '<li><b>Close:</b> "We can have it live on your own .co.za within 24 hours, with your domain, email and hosting free for the first year. It\'s R3,999 once-off, no monthly fee. Shall I send you the payment link now?" Yes = send the Starter pay link below, log <b>Ready to pay</b>.</li>'+
+   '<li><b>Close:</b> "We can have it live on your own .co.za within 24 hours, with your domain, email and hosting free for the first year. It\'s R3,999 once-off, no monthly fee. Shall I send you the payment link now?" Yes = tap <b>Basic site</b> under <b>Ready to buy?</b> on their card, send the quote, then the payment link.</li>'+
    '<li><b>If they sell products or want more pages:</b> offer Premium (R7,999 once-off) with the Premium pay link.</li>'+
    '<li><b>If they hesitate (LEAR):</b> Listen. "That makes sense." Ask: "What\'s the main thing you\'d want to be sure of before it goes live?" Answer that one thing, then ask again: "Shall I send the link?"</li>'+
    '<li><b>If it\'s not now:</b> "No problem. When should I check back?" Log a <b>Call back</b> with that date.</li></ol>'+
@@ -563,7 +565,7 @@ function tourKit(l){var s=st(l), booked=status(l)==='tour'&&s.callback;
    '<li><b>2 min · Scroll together:</b> show what they would miss: how it moves as you scroll, their services, the enquiry form, how it fits any phone. Ask "Which part do you like most?"</li>'+
    '<li><b>2 min · Listen:</b> "What do you like most? What would you change? Is anything missing?" Let them talk and write it all in Notes, in their words. Changes are a buying signal.</li>'+
    '<li><b>1 min · Their photos and pages:</b> "Do you have photos of your own work, a logo, or a Facebook, Instagram or Google page? WhatsApp them to me and we\'ll put them on your site." Log what they send in Notes.</li>'+
-   '<li><b>1 min · Close:</b> "We can have it live with those changes within 24 hours. It\'s R3,999 once-off, no monthly fee. Shall I send you the payment link now?" Yes = Starter pay link below, log <b>Ready to pay</b>. Not now = "When should I check back?" and log a <b>Call back</b>.</li></ol>'+
+   '<li><b>1 min · Close:</b> "We can have it live with those changes within 24 hours. It\'s R3,999 once-off, no monthly fee. Shall I send you the payment link now?" Yes = tap <b>Basic site</b> under <b>Ready to buy?</b>, send the quote, then the payment link. Not now = "When should I check back?" and log a <b>Call back</b>.</li></ol>'+
    '<p class="muted">Don\'t read the site out to them, and never promise Google rankings.</p>'+
    '<div class="row"><button class="btn sm" data-tn="'+esc(l.id)+'">Add tour notes to Notes</button></div>'+
    (l.mobile?'<div class="row">'+(booked?'<a class="btn wa sm" target="_blank" rel="noopener" href="'+esc(wa(l,msgTourRemind(l)))+'">Reminder on the day</a>':'<a class="btn wa sm" target="_blank" rel="noopener" href="'+esc(wa(l,msgTour(l)))+'">Ask for the tour</a>')+'<button class="btn sm" data-copy="'+esc(tourLink(l))+'">Copy booking link</button></div>':'')+
@@ -578,7 +580,7 @@ function body(l){
   var acts='<div class="row"><span class="num">'+(CFG.market==='za'?local(l):esc(l.phone))+'</span><button class="btn sm" data-copy="'+esc(CFG.market==='za'?local(l):l.phone)+'">Copy</button><a class="btn p sm" href="tel:+'+l.num+'">Call</a>'+(l.site?'<a class="btn sm" href="'+esc(l.site)+'" target="_blank" rel="noopener">Their site ↗</a>':'')+'</div>';
   if(CFG.market==='za' && l.mobile){ var fq=fuInfo(l); var xs=status(l), la=(xs==='call'?' data-qlog="asked"':''), ls=(xs==='call'||xs==='asked'||xs==='agreed'?' data-qlog="sent"':'');
     acts+='<div class="row"><a class="btn wa sm" target="_blank" rel="noopener"'+la+' href="'+esc(wa(l,msgFirst(l)))+'">1 · Permission message</a>'+(l.site?'<a class="btn wa sm" target="_blank" rel="noopener"'+ls+' href="'+esc(wa(l,msgLink(l)))+'">2 · Send their site</a>':'<span class="muted">Their preview is still being built</span>')+(l.site?'<a class="btn wa sm" target="_blank" rel="noopener" href="'+esc(wa(l,msgFollow(l,fq?fq.touch:2)))+'">3 · Follow-up'+(fq&&!fq.done?' (touch '+fq.touch+')':'')+'</a>':'')+'</div>';
-    var x0=status(l); if(x0==='sent'||x0==='interested'||x0==='pay'||x0==='agreed'||x0==='callback') acts+='<div class="row"><span class="lbl" style="margin:0">Closing kit</span><a class="btn p sm" target="_blank" rel="noopener" href="'+esc(wa(l,msgPay(l,3999,'Starter')))+'">Pay link · Starter R3,999</a><a class="btn sm" target="_blank" rel="noopener" href="'+esc(wa(l,msgPay(l,7999,'Premium')))+'">Pay link · Premium R7,999</a></div>'; }
+ }
   if(CFG.market==='za'&&!CLOSED[status(l)]) acts+=quoteKit(l);
   if(CFG.market==='us') acts+='<div class="row"><button class="btn sm" data-copytext="'+esc(usText(l))+'">Copy text for after they say yes</button></div>';
   if(l.seen&&l.seen.last) acts=warmKit(l)+acts;
@@ -604,13 +606,15 @@ function msgQuote(l,q){var s=st(l), first=s.spoke?String(s.spoke).split(' ')[0]:
   var what=q.pkg==='premium'?'the Premium web app, R7,999 once-off (50% to start, 50% before launch), where your customers order and pay on your site':q.pkg==='both'?'both options side by side: Starter at R3,999 and Premium at R7,999, once-off':'the Starter website, R3,999 once-off';
   return 'Hi'+(first?' '+first:'')+', it\'s '+me()+' from Digital Switch. Here is your quote for '+l.name+' ('+q.no+'): '+q.url+'\n\nIt covers '+what+'. Your .co.za domain, professional email and hosting are free for the first year, and we submit you to Google. Have a look, and when you\'re happy just say and I\'ll send the secure payment link.'}
 function msgPayQ(l,q,pkg){return 'Great! Here is the secure payment link for '+l.name+' ('+q.no+'): '+payUrl(l,q,pkg)+'\n\n'+(pkg==='premium'?'This is the 50% deposit (R3,999.50) to start your Premium web app. The other 50% is paid before launch. ':'This is the Starter website, R3,999 once-off. ')+'You pay Digital Switch directly, and once it\'s paid we get your site live within 24 hours.'}
-function quoteKit(l){var s=st(l), q=s.quote, h='<div class="row"><span class="lbl" style="margin:0">Quote</span><button class="btn sm" data-quote="starter">Starter R3,999</button><button class="btn sm" data-quote="premium">Premium R7,999</button><button class="btn sm" data-quote="both">Both options</button></div>';
+function quoteKit(l){var s=st(l), q=s.quote, d=drafts[l.id]||{}, hot=(d.o==='pay'||s.status==='pay'||s.status==='interested')&&!(q&&q.url);
+  var h='<div class="qbox'+(hot?' hot':'')+'" data-qbox><div class="qt">Ready to buy? Send them a quote</div>';
+  h+='<div class="qs"><b>1 · What do they want?</b> Tap one. This makes their numbered quote.</div><div class="row"><button class="btn p sm" data-quote="starter">Basic site · R3,999</button><button class="btn p sm" data-quote="premium">Online ordering site · R7,999</button><button class="btn sm" data-quote="both">Show both</button></div>';
   if(q&&q.url){
-    h+='<div class="row"><span class="muted"><b>'+esc(q.no)+'</b> · '+esc(PKGL[q.pkg]||q.pkg)+'</span><a class="btn p sm" target="_blank" rel="noopener" data-qlog="quote" data-qnote="Quote link sent again" href="'+esc(wa(l,msgQuote(l,q)))+'">Send quote on WhatsApp</a><button class="btn sm" data-copy="'+esc(q.url)+'">Copy link</button><a class="btn sm" target="_blank" rel="noopener" href="'+esc(q.url)+'">Open</a></div>';
+    h+='<div class="qs"><b>2 · Send the quote</b> <span class="muted">'+esc(q.no)+' · '+esc(PKGL[q.pkg]||q.pkg)+'</span></div><div class="row"><a class="btn p sm" target="_blank" rel="noopener" data-qlog="quote" data-qnote="Quote link sent again" href="'+esc(wa(l,msgQuote(l,q)))+'">Send quote on WhatsApp</a><button class="btn sm" data-copy="'+esc(q.url)+'">Copy link</button><a class="btn sm" target="_blank" rel="noopener" href="'+esc(q.url)+'">Preview</a></div>';
     var pk=q.pkg==='both'?['starter','premium']:[q.pkg];
-    h+='<div class="row"><span class="lbl" style="margin:0">Payment link</span>'+pk.map(function(k){return '<a class="btn p sm" target="_blank" rel="noopener" data-qlog="paylink" data-qnote="'+esc(q.no+' '+k)+'" href="'+esc(wa(l,msgPayQ(l,q,k)))+'">Send payment link · '+(k==='premium'?'Premium deposit R3,999.50':'Starter R3,999')+'</a>'}).join('')+'<button class="btn sm" data-copy="'+esc(pk.map(function(k){return payUrl(l,q,k)}).join(' '))+'">Copy link</button></div>';
-  }
-  return h}
+    h+='<div class="qs"><b>3 · They\'re happy? Send the payment link</b></div><div class="row">'+pk.map(function(k){return '<a class="btn p sm" target="_blank" rel="noopener" data-qlog="paylink" data-qnote="'+esc(q.no+' '+k)+'" href="'+esc(wa(l,msgPayQ(l,q,k)))+'">Send payment link · '+(k==='premium'?'Online ordering site (deposit R3,999.50)':'Basic site R3,999')+'</a>'}).join('')+'<button class="btn sm" data-copy="'+esc(pk.map(function(k){return payUrl(l,q,k)}).join(' '))+'">Copy link</button></div><div class="muted">Both buttons log themselves. You don\'t need to log the call for them.</div>';
+  } else h+='<div class="qs muted">2 · Send the quote and 3 · Send the payment link appear here once you have made the quote.</div>';
+  return h+'</div>'}
 function makeQuote(id,pkg){var l=BYID[id], s=st(l);
   if(!DESK_KEY){toast('Not connected');return} toast('Making the quote…');
   var sp=(drafts[id]&&drafts[id].spoke)||s.spoke||'';
@@ -660,6 +664,7 @@ $('#list').addEventListener('click',function(e){
   if(pb){var key=pb.parentNode.dataset.pick, v=pb.dataset.v, d=drafts[id];
     if(key==='t'){var i=d.t.indexOf(v);if(i>-1)d.t.splice(i,1);else d.t.push(v);pb.classList.toggle('on')}
     else{d[key]=d[key]===v?'':v;$$('[data-id="'+cssq(id)+'"] [data-pick="'+key+'"] button').forEach(function(b){b.classList.toggle('on',b.dataset.v===d[key])})}
+    if(key==='o'&&v==='pay'&&d.o==='pay'){render();toast('Now tap Basic site, Online ordering site or Show both to make their quote');var qb=document.querySelector('[data-id="'+cssq(id)+'"] [data-qbox]');if(qb)qb.scrollIntoView({block:'center',behavior:'smooth'});return}
     if(key==='o'&&v==='callback'&&!d.cb){var inp=c.querySelector('[data-f="cb"]');if(inp)inp.focus()}
     return}
   if(e.target.closest('[data-save]')) logCall(id);
