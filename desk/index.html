@@ -505,7 +505,7 @@ function card(l){
 }
 /* 12 Nov: warm call script for anyone who opened their site (LEAR, never pushy) */
 function warmKit(l){var s=st(l), first=s.spoke?String(s.spoke).split(' ')[0]:'', hi=first?'Hi '+first:'Hi', fresh=opened(l);
-  var wmsg=hi+', it\'s '+me()+' from Digital Switch. I saw you had a look at the website we built for '+l.name+'. What did you think?\n\nHappy to change anything before it goes live, or I can send you the link to make it live on your own web address.';
+  var wmsg=hi+', it\'s '+me()+' from Digital Switch. I saw you had a look at the website we built for '+l.name+'. What did you think?\n\nI\'d love to walk you through it in a quick 10-minute call. Pick a time that suits you here: '+tourLink(l)+'\n\nHappy to change anything before it goes live.';
   return '<details class="kit warmkit"'+(fresh?' open':'')+'><summary>Warm lead: they opened their site '+fmtWhen(l.seen.last)+(l.seen.n>1?' ('+l.seen.n+' times)':'')+'</summary>'+
    '<p class="muted">Call first. If they don\'t pick up, send the WhatsApp below. Then follow up the next day.</p>'+
    '<ol class="warmsteps">'+
