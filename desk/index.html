@@ -422,6 +422,7 @@ function inView(l,v){
   var s=st(l), x=status(l);
   if(v==='next') return !CLOSED[x] && !l.b1 && rank(l)[0]<=3 || (l.b1 && x!=='call' && rank(l)[0]<=3);
   if(v==='due') return isDue(l)||((x==='callback'||x==='tour')&&!CLOSED[x]);
+  if(v==='wait') return (x==='asked'||x==='sent'||x==='quote'||x==='paylink')&&!CLOSED[x];
   if(v==='tours') return x==='tour';
   if(v==='warm') return (s.interest==='hot'||s.interest==='warm')&&!CLOSED[x];
   if(v==='fresh') return x==='call';
@@ -433,7 +434,7 @@ function inView(l,v){
   if(v==='closed') return !!CLOSED[x];
   return true;
 }
-var VIEWS=[['next','Up next'],['seen','Opened their site'],['due','Call-backs'],['warm','Hot & warm'],['fresh','Not called yet']].concat(CFG.extraViews||[]).concat([['closed','Closed'],['all','All']]);
+var VIEWS=[['next','Up next']].concat(CFG.market==='za'?[['wait','Waiting for a reply']]:[]).concat([['seen','Opened their site'],['due','Call-backs'],['warm','Hot & warm'],['fresh','Not called yet']]).concat(CFG.extraViews||[]).concat([['closed','Closed'],['all','All']]);
 
 function applyWho(w){WHO=w;
   if(w.role!=='admin'){var first=String(w.name||'').split(' ')[0]; if(first&&$('#myName').value!==first){$('#myName').value=first;try{localStorage.setItem('ds-name',first)}catch(e){};fillNames()} $('#myName').readOnly=true;
