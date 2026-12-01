@@ -406,11 +406,8 @@ function hoursSince(s){return s.lastAt?(Date.now()-s.lastAt)/3600000:1e9}
 function warmSeen(l){var s=st(l),x=status(l);if(!(l.seen&&l.seen.last)||CLOSED[x]||x==='pay'||x==='quote'||x==='paylink'||x==='sold')return false;
   if(s.callback&&new Date(s.callback).getTime()>Date.now()+30*60000)return false;      /* a call-back is booked: it comes back then */
   return l.seen.last>(s.lastAt||0)||(Date.now()-(s.lastAt||0))>=20*3600000}             /* 13 Nov: anyone who opened their site stays at the top of Up next */
-/* 1 Dec: a WhatsApp tap logs itself so the list refills, but the lead stays at the top until a person logs the reply (STOP, questions, interest...) */
-function pendingFb(l){var s=st(l),log=s.log||[],last=log[log.length-1],x=status(l); if(!last||CLOSED[x]) return false; return !!last.auto||(!s.attempts&&(x==='asked'||x==='sent'||x==='quote'||x==='paylink'))}
 function rank(l){
   var s=st(l), x=status(l);
-  if(CFG.market==='za'&&pendingFb(l)) return [-2,-(s.lastAt||0)];
   if(warmSeen(l)) return [-1,-l.seen.last];
   if(isDue(l)) return [0,new Date(s.callback).getTime()];
   var fu=fuInfo(l); if(fu&&fu.isDue) return [1,fu.due];
@@ -423,6 +420,7 @@ function rank(l){
 }
 function inView(l,v){
   var s=st(l), x=status(l);
+  if(v==='next'&&WHO&&WHO.role==='admin'&&s.caller) return false;   /* 1 Dec: a rep's leads never pin to the owner's Up next (they stay in All and Waiting for a reply) */
   if(v==='next') return !CLOSED[x] && !l.b1 && rank(l)[0]<=3 || (l.b1 && x!=='call' && rank(l)[0]<=3);
   if(v==='due') return isDue(l)||((x==='callback'||x==='tour')&&!CLOSED[x]);
   if(v==='wait') return (x==='asked'||x==='sent'||x==='quote'||x==='paylink')&&!CLOSED[x];
@@ -504,7 +502,7 @@ function card(l){
   var s=st(l), x=status(l), isOpen=!!open[l.id];
   var meta=CFG.market==='za'?(esc(l.area)+' · '+local(l)+(l.mobile?'':' · landline')+' · '+(l.web==='no'?'no website':l.web==='ads'?'runs ads':'has a website')):(esc(l.city)+' · '+esc(l.phone)+(l.rating?' · ★'+esc(l.rating):''));
   var why=CFG.market==='us'?whyUS(l):(s.caller&&s.by?'Called by <b>'+esc(s.by)+'</b>'+(x==='agreed'?' · <b>agreed to see it: send the link</b>':'')+(s.wa?' · WhatsApp '+esc(s.wa):''):'');
-  var badges=(CFG.market==='za'&&pendingFb(l)?'<span class="badge" style="background:#ffb020;color:#111">Log their reply</span>':'')+'<span class="badge s-'+x+'">'+(x==='call'?'To call':esc(OUT[x]||x))+'</span>'+(s.interest?'<span class="badge i-'+s.interest+'">'+INT[s.interest]+'</span>':'')+(CFG.market==='us'&&l.site?'<span class="badge site">Site built</span>':'')+(l.seen&&l.seen.last&&!CLOSED[x]?'<span class="badge i-hot">Opened their site'+(l.seen.n>1?' '+l.seen.n+'×':'')+'</span>':'');
+  var badges='<span class="badge s-'+x+'">'+(x==='call'?'To call':esc(OUT[x]||x))+'</span>'+(s.interest?'<span class="badge i-'+s.interest+'">'+INT[s.interest]+'</span>':'')+(CFG.market==='us'&&l.site?'<span class="badge site">Site built</span>':'')+(l.seen&&l.seen.last&&!CLOSED[x]?'<span class="badge i-hot">Opened their site'+(l.seen.n>1?' '+l.seen.n+'×':'')+'</span>':'');
   var last=s.note?'<div class="last">'+esc(s.note.length>140?s.note.slice(0,140)+'…':s.note)+'</div>':'';
   var fuI=fuInfo(l), fuLine=fuI&&!fuI.done?(fuI.isDue?'<div class="why" style="color:var(--warm)">Follow-up due now · touch '+fuI.touch+' of 4</div>':'<div class="why">Next follow-up '+fmtWhen(fuI.due)+' · touch '+fuI.touch+' of 4</div>'):(fuI&&fuI.done?'<div class="why">All 4 touches done: leave them alone</div>':'');
   var due=isDue(l)?'<div class="why" style="color:var(--warm)">'+(x==='tour'?'Site tour now':'Call back now')+' · '+fmtWhen(new Date(s.callback).getTime())+'</div>':(s.callback&&(x==='callback'||x==='tour')?'<div class="why"'+(x==='tour'?' style="color:var(--lilac,#c3b0ff)"':'')+'>'+(x==='tour'?'Site tour booked':'Call back')+' '+fmtWhen(new Date(s.callback).getTime())+'</div>':'');
