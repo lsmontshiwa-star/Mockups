@@ -323,7 +323,7 @@ details p.after{border-top:1px dashed var(--river);padding-top:10px;font-size:14
 (function(){
 var CFG = {
  market:'za', marketLabel:'Local', endpoint:'https://script.google.com/macros/s/AKfycbxlYzHtwp5RsRfuzF2RxP04zKlj-0x_iBFvwuCXOV94xAv66Lyf-iaNbsYNK6ekP4n_/exec', tz:'Africa/Johannesburg', clockLabel:'Joburg', hours:[8,17], days:['Mon','Tue','Wed','Thu','Fri','Sat'],
- outcomes:[['noanswer','No answer'],['nowa','No reply on WhatsApp'],['asked','Permission asked'],['agreed','Agreed to see: send on WhatsApp'],['sent','Site sent'],['tour','Tour booked'],['callback','Call back'],['interested','Interested'],['pay','Wants to buy: send the quote'],['sold','Sold'],['notnow','Not interested'],['wrong','Wrong number'],['dnc',"Don't contact"]],
+ outcomes:[['noanswer','No answer'],['nowa','No reply on WhatsApp'],['nonwa','Not on WhatsApp'],['asked','Permission asked'],['agreed','Agreed to see: send on WhatsApp'],['sent','Site sent'],['tour','Tour booked'],['callback','Call back'],['interested','Interested'],['pay','Wants to buy: send the quote'],['sold','Sold'],['notnow','Not interested'],['wrong','Wrong number'],['dnc',"Don't contact"]],
  tags:[['liked','Liked the design'],['asked-price','Asked the price'],['price','Price'],['has-site','Has a website'],['provider','Happy with current provider'],['gmaps','Google Maps is enough'],['wom','Word of mouth'],['facebook','Facebook is enough'],['busy','Busy, call back'],['not-dm','Not the decision maker'],['trust','Trust / is this a scam?'],['changes','Wants changes'],['seen','Already looked at it']],
  extraViews:[['tosend','To send'],['follow','Follow-ups due'],['tours','Tours booked']],
  segments:[['No website',function(l){return l.web==='no'}],['Has a website',function(l){return l.web!=='no'}],['Cellphone',function(l){return l.mobile}],['Landline',function(l){return !l.mobile}]],
@@ -411,6 +411,7 @@ function rank(l){
   if(warmSeen(l)) return [-1,-l.seen.last];
   if(isDue(l)) return [0,new Date(s.callback).getTime()];
   var fu=fuInfo(l); if(fu&&fu.isDue) return [1,fu.due];
+  if(x==='nonwa') return [9,s.lastAt||0];
   if(x==='agreed') return [0,s.lastAt||0];
   if(x==='call') return [l.b1?9:1, l.ix];
   if(x==='interested'||x==='sent'||x==='spoke'||x==='asked'||x==='quote'||x==='paylink') return hoursSince(s)>=20?[2,s.lastAt]:[6,s.lastAt];   /* 30 Nov: asked, quote and pay link come back the next day as a check-in */
@@ -423,6 +424,7 @@ function inView(l,v){
   if(v==='next'&&WHO&&WHO.role==='admin'&&s.caller) return false;   /* 1 Dec: a rep's leads never pin to the owner's Up next (they stay in All and Waiting for a reply) */
   if(v==='next') return !CLOSED[x] && !l.b1 && rank(l)[0]<=3 || (l.b1 && x!=='call' && rank(l)[0]<=3);
   if(v==='due') return isDue(l)||((x==='callback'||x==='tour')&&!CLOSED[x]);
+  if(v==='nonwa') return x==='nonwa';
   if(v==='wait') return (x==='asked'||x==='sent'||x==='quote'||x==='paylink')&&!CLOSED[x];
   if(v==='tours') return x==='tour';
   if(v==='warm') return (s.interest==='hot'||s.interest==='warm')&&!CLOSED[x];
@@ -435,7 +437,7 @@ function inView(l,v){
   if(v==='closed') return !!CLOSED[x];
   return true;
 }
-var VIEWS=[['next','Up next']].concat(CFG.market==='za'?[['wait','Waiting for a reply']]:[]).concat([['seen','Opened their site'],['due','Call-backs'],['warm','Hot & warm'],['fresh','Not called yet']]).concat(CFG.extraViews||[]).concat([['closed','Closed'],['all','All']]);
+var VIEWS=[['next','Up next']].concat(CFG.market==='za'?[['wait','Waiting for a reply'],['nonwa','Not on WhatsApp']]:[]).concat([['seen','Opened their site'],['due','Call-backs'],['warm','Hot & warm'],['fresh','Not called yet']]).concat(CFG.extraViews||[]).concat([['closed','Closed'],['all','All']]);
 
 function applyWho(w){WHO=w;
   if(w.role!=='admin'){var first=String(w.name||'').split(' ')[0]; if(first&&$('#myName').value!==first){$('#myName').value=first;try{localStorage.setItem('ds-name',first)}catch(e){};fillNames()} $('#myName').readOnly=true;
@@ -580,8 +582,9 @@ function whyUS(l){
 function body(l){
   var s=st(l), d=drafts[l.id]||(drafts[l.id]={o:'',i:s.interest||'',t:(s.tags||[]).slice(),n:'',cb:s.callback||'',email:s.email||'',spoke:s.spoke||''});
   var acts='<div class="row"><span class="num">'+(CFG.market==='za'?local(l):esc(l.phone))+'</span><button class="btn sm" data-copy="'+esc(CFG.market==='za'?local(l):l.phone)+'">Copy</button><a class="btn p sm" href="tel:+'+l.num+'">Call</a>'+(l.site?'<a class="btn sm" href="'+esc(l.site)+'" target="_blank" rel="noopener">Their site ↗</a>':'')+'</div>';
-  if(CFG.market==='za' && l.mobile){ var fq=fuInfo(l); var xs=status(l), la=(xs==='call'?' data-qlog="asked"':''), ls=(xs==='call'||xs==='asked'||xs==='agreed'?' data-qlog="sent"':'');
-    acts+='<div class="row"><a class="btn wa sm" target="_blank" rel="noopener"'+la+' href="'+esc(wa(l,msgFirst(l)))+'">1 · Permission message</a>'+(l.site?'<a class="btn wa sm" target="_blank" rel="noopener"'+ls+' href="'+esc(wa(l,msgLink(l)))+'">2 · Send their site</a>':'<span class="muted">Their preview is still being built</span>')+(l.site?'<a class="btn wa sm" target="_blank" rel="noopener" href="'+esc(wa(l,msgFollow(l,fq?fq.touch:2)))+'">3 · Follow-up'+(fq&&!fq.done?' (touch '+fq.touch+')':'')+'</a>':'')+'</div>';
+  if(CFG.market==='za' && l.mobile && status(l)==='nonwa'){ acts+='<div class="row"><span class="muted">Not on WhatsApp. Call them, or find another number.</span><a class="btn p sm" href="tel:+'+l.num+'">Call</a></div>'; }
+  else if(CFG.market==='za' && l.mobile){ var fq=fuInfo(l); var xs=status(l), la=(xs==='call'?' data-qlog="asked"':''), ls=(xs==='call'||xs==='asked'||xs==='agreed'?' data-qlog="sent"':'');
+    acts+='<div class="row"><a class="btn wa sm" target="_blank" rel="noopener"'+la+' href="'+esc(wa(l,msgFirst(l)))+'">1 · Permission message</a>'+(l.site?'<a class="btn wa sm" target="_blank" rel="noopener"'+ls+' href="'+esc(wa(l,msgLink(l)))+'">2 · Send their site</a>':'<span class="muted">Their preview is still being built</span>')+(l.site?'<a class="btn wa sm" target="_blank" rel="noopener" href="'+esc(wa(l,msgFollow(l,fq?fq.touch:2)))+'">3 · Follow-up'+(fq&&!fq.done?' (touch '+fq.touch+')':'')+'</a>':'')+'<button class="btn sm" type="button" data-qlog="nonwa" data-qnote="Not on WhatsApp">Not on WhatsApp</button></div>';
  }
   if(CFG.market==='za'&&!CLOSED[status(l)]) acts+=quoteKit(l);
   if(CFG.market==='us') acts+='<div class="row"><button class="btn sm" data-copytext="'+esc(usText(l))+'">Copy text for after they say yes</button></div>';
