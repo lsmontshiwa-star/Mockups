@@ -406,8 +406,11 @@ function hoursSince(s){return s.lastAt?(Date.now()-s.lastAt)/3600000:1e9}
 function warmSeen(l){var s=st(l),x=status(l);if(!(l.seen&&l.seen.last)||CLOSED[x]||x==='pay'||x==='quote'||x==='paylink'||x==='sold')return false;
   if(s.callback&&new Date(s.callback).getTime()>Date.now()+30*60000)return false;      /* a call-back is booked: it comes back then */
   return l.seen.last>(s.lastAt||0)||(Date.now()-(s.lastAt||0))>=20*3600000}             /* 13 Nov: anyone who opened their site stays at the top of Up next */
+/* 1 Dec: a WhatsApp tap logs itself so the list refills, but the lead stays at the top until a person logs the reply (STOP, questions, interest...) */
+function pendingFb(l){var s=st(l),log=s.log||[],last=log[log.length-1],x=status(l); if(!last||CLOSED[x]) return false; return !!last.auto||(!s.attempts&&(x==='asked'||x==='sent'||x==='quote'||x==='paylink'))}
 function rank(l){
   var s=st(l), x=status(l);
+  if(CFG.market==='za'&&pendingFb(l)) return [-2,-(s.lastAt||0)];
   if(warmSeen(l)) return [-1,-l.seen.last];
   if(isDue(l)) return [0,new Date(s.callback).getTime()];
   var fu=fuInfo(l); if(fu&&fu.isDue) return [1,fu.due];
@@ -501,7 +504,7 @@ function card(l){
   var s=st(l), x=status(l), isOpen=!!open[l.id];
   var meta=CFG.market==='za'?(esc(l.area)+' · '+local(l)+(l.mobile?'':' · landline')+' · '+(l.web==='no'?'no website':l.web==='ads'?'runs ads':'has a website')):(esc(l.city)+' · '+esc(l.phone)+(l.rating?' · ★'+esc(l.rating):''));
   var why=CFG.market==='us'?whyUS(l):(s.caller&&s.by?'Called by <b>'+esc(s.by)+'</b>'+(x==='agreed'?' · <b>agreed to see it: send the link</b>':'')+(s.wa?' · WhatsApp '+esc(s.wa):''):'');
-  var badges='<span class="badge s-'+x+'">'+(x==='call'?'To call':esc(OUT[x]||x))+'</span>'+(s.interest?'<span class="badge i-'+s.interest+'">'+INT[s.interest]+'</span>':'')+(CFG.market==='us'&&l.site?'<span class="badge site">Site built</span>':'')+(l.seen&&l.seen.last&&!CLOSED[x]?'<span class="badge i-hot">Opened their site'+(l.seen.n>1?' '+l.seen.n+'×':'')+'</span>':'');
+  var badges=(CFG.market==='za'&&pendingFb(l)?'<span class="badge" style="background:#ffb020;color:#111">Log their reply</span>':'')+'<span class="badge s-'+x+'">'+(x==='call'?'To call':esc(OUT[x]||x))+'</span>'+(s.interest?'<span class="badge i-'+s.interest+'">'+INT[s.interest]+'</span>':'')+(CFG.market==='us'&&l.site?'<span class="badge site">Site built</span>':'')+(l.seen&&l.seen.last&&!CLOSED[x]?'<span class="badge i-hot">Opened their site'+(l.seen.n>1?' '+l.seen.n+'×':'')+'</span>':'');
   var last=s.note?'<div class="last">'+esc(s.note.length>140?s.note.slice(0,140)+'…':s.note)+'</div>':'';
   var fuI=fuInfo(l), fuLine=fuI&&!fuI.done?(fuI.isDue?'<div class="why" style="color:var(--warm)">Follow-up due now · touch '+fuI.touch+' of 4</div>':'<div class="why">Next follow-up '+fmtWhen(fuI.due)+' · touch '+fuI.touch+' of 4</div>'):(fuI&&fuI.done?'<div class="why">All 4 touches done: leave them alone</div>':'');
   var due=isDue(l)?'<div class="why" style="color:var(--warm)">'+(x==='tour'?'Site tour now':'Call back now')+' · '+fmtWhen(new Date(s.callback).getTime())+'</div>':(s.callback&&(x==='callback'||x==='tour')?'<div class="why"'+(x==='tour'?' style="color:var(--lilac,#c3b0ff)"':'')+'>'+(x==='tour'?'Site tour booked':'Call back')+' '+fmtWhen(new Date(s.callback).getTime())+'</div>':'');
@@ -622,14 +625,14 @@ function makeQuote(id,pkg){var l=BYID[id], s=st(l);
   fetch(CFG.endpoint+'?quotemake=1&key='+encodeURIComponent(DESK_KEY)+'&id='+encodeURIComponent(id)+'&name='+encodeURIComponent(l.name)+'&pkg='+pkg+'&spoke='+encodeURIComponent(sp)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
     if(!j.ok){toast('Couldn\'t make the quote. Check your connection and try again');return}
     var ns=Object.assign({},st(l)), now=Date.now(), entry={at:now,o:'quote',i:'',t:[],n:j.number+' ('+j.pkg+')',hr:new Date().getHours(),theirHr:hourIn(CFG.tz)};
-    ns.quote={no:j.number,url:j.url,pkg:j.pkg,at:now}; ns.log=(ns.log||[]).concat([entry]).slice(-30); ns.lastAt=now; ns.reached=true; ns.name=l.name; ns.by=me();
+    ns.quote={no:j.number,url:j.url,pkg:j.pkg,at:now}; entry.auto=true; ns.log=(ns.log||[]).concat([entry]).slice(-30); ns.lastAt=now; ns.reached=true; ns.name=l.name; ns.by=me();
     if(ns.status!=='pay'&&ns.status!=='paylink'&&ns.status!=='sold') ns.status='quote';
     save(id,ns,entry); open[id]=true; render(); toast('Quote '+j.number+' is ready. Tap Send quote on WhatsApp');
   }).catch(function(){toast('Couldn\'t make the quote. Check your connection and try again')});
 }
 /* a WhatsApp button that is tapped counts as work done: it logs itself, so the list refills and nothing is forgotten */
 function quickLog(id,o,note){var l=BYID[id]; if(!l) return; var s=Object.assign({},st(l)), now=Date.now();
-  var entry={at:now,o:o,i:'',t:[],n:note||'',hr:new Date().getHours(),theirHr:hourIn(CFG.tz)};
+  var entry={at:now,o:o,i:'',t:[],n:note||'',hr:new Date().getHours(),theirHr:hourIn(CFG.tz),auto:true};
   s.log=(s.log||[]).concat([entry]).slice(-30); s.lastAt=now; s.reached=s.reached||!!REACHED[o]; s.name=l.name; s.by=me();
   if(!(o==='quote'&&(s.status==='pay'||s.status==='paylink'||s.status==='sold'))&&!(o==='asked'&&s.status&&s.status!=='call')) s.status=o;
   save(id,s,entry); setTimeout(render,600)}
