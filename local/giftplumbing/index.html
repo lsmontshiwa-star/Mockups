@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gift Plumbing · Plumbing solutions that work every time</title>
-<meta name="description" content="Gift Plumbing, Bramley, Johannesburg. Drains, geysers, leaks, shower doors, bathroom renovations and tiling. Residential and commercial, 24/7. Call 071 749 9661.">
+<title>Gift Plumbing Services · 24/7 plumber in Bramley & Sandton</title>
+<meta name="description" content="Gift Plumbing Services, Bramley, Johannesburg. All plumbing work, renovations and general maintenance for Bramley, Sandton and the northern suburbs. Open 24 hours, 7 days a week. Call 071 749 9661.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#e3221f">
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
@@ -129,17 +129,37 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
 .rows li{flex:1;display:flex;align-items:center;gap:16px;padding:0 20px 0 0;border-bottom:2px solid rgba(0,0,0,.85);cursor:pointer;position:relative;overflow:hidden}
 .rows li:before{content:"";position:absolute;inset:0;background:var(--k);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .rows li>*{position:relative}
-.rows li .s{flex:1;font-size:min(3.2vw,5.4vh);transition:color .3s,transform .45s cubic-bezier(.2,.8,.2,1);padding-left:0}
-.rows li .d{font-size:12px;max-width:240px;text-align:right;margin-left:auto;opacity:0;transform:translateY(8px);transition:.4s}
+.rows li .s small{display:block;white-space:normal;font:500 12px/1.3 var(--f);text-transform:none;letter-spacing:0;color:#fff;max-height:0;opacity:0;overflow:hidden;transition:max-height .4s,opacity .4s,margin .4s}
+.rows li.on .s small{max-height:34px;opacity:.85;margin-top:5px}
+.rows li .s{flex:1;white-space:nowrap;font-size:min(2vw,3.4vh);transition:color .3s,transform .45s cubic-bezier(.2,.8,.2,1);padding-left:0}
+.rows li .d{font-size:12px;max-width:300px;text-align:right;margin-left:auto;opacity:0;transform:translateY(8px);transition:.4s}
 .rows li .n{font:600 12px/1 var(--f);margin-left:6px;flex:0 0 auto}
 .rows li.on:before{transform:none}
 .rows li.on .s{color:var(--r);transform:translateX(14px)}
 .rows li.on .d{opacity:1;transform:none;color:#fff}
 .rows li.on .n{color:#fff}
 
+/* 4 ABOUT */
+.ab{background:var(--k);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3.4vw;align-items:center;padding:96px var(--pad) 92px}
+.apic{position:relative;height:min(calc(100svh - 188px),44vw);aspect-ratio:3/4;overflow:hidden;background:#1b1b1b}
+.apic img{width:100%;height:100%;object-fit:cover}
+.apic .sm{position:absolute;left:0;bottom:0;background:var(--r);color:var(--k);padding:8px 10px}
+.atx{display:flex;flex-direction:column;gap:2.4vh}
+.atx h2{font-size:min(3.6vw,6.4vh);max-width:18ch}
+.atx p{max-width:640px;color:#cfcfcf;font-size:min(15px,2.2vh);line-height:1.5}
+.why{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #262626}
+.why div{padding:1.6vh 14px 1.6vh 0;border-bottom:2px solid #262626;display:flex;flex-direction:column;gap:4px;transition:color .3s}
+.why div:hover b{color:var(--r)}
+.why b{font-size:min(1.7vw,3vh);transition:color .3s}
+.why span{font-size:min(13px,1.9vh);color:#a9a9a9}
+.area{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.area .sm{margin-right:6px;color:#8a8a8a}
+.area i{font:600 12px/1 var(--f);font-style:normal;text-transform:uppercase;padding:8px 10px;background:#1c1c1c;transition:background .3s,color .3s}
+.area i:hover{background:var(--r);color:var(--k)}
+
 /* 5 CONTACT: one box, little else */
 .cx{background:var(--r);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);grid-template-rows:1fr auto;column-gap:6vw;align-items:center;padding:96px var(--pad) 0}
-.cl h2{font-size:min(7.8vw,15vh);line-height:.86;margin-bottom:3vh}
+.cl h2{font-size:min(6.2vw,12vh);line-height:.88;margin-bottom:3vh}
 .cl p{max-width:380px;font-size:16px;margin-bottom:3.4vh}
 .cl .mini{display:flex;flex-direction:column;gap:12px}
 .cl .mini a,.cl .mini span{display:inline-flex;align-items:center;gap:12px;font:700 min(1.5vw,2.6vh)/1 var(--f);text-transform:uppercase;letter-spacing:-.02em;width:max-content}
@@ -208,9 +228,9 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
   .sv .rt{height:auto}
   .sv .pic{order:2}.sv .rt{display:contents}
   .sv .hd{order:1;margin:0}.sv .hd p{display:none}
-  .sv h2{font-size:9vw}
+  .sv h2{font-size:6.6vw;white-space:normal}
   .rows{order:3;align-self:stretch}
-  .rows li .s{font-size:5.6vw}
+  .rows li .s{font-size:4.6vw}
   .rows li .d{display:none}
   .wkc h2{font-size:9vw}
   .cx{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;align-items:start;padding-top:84px;row-gap:2.4vh}
@@ -219,23 +239,16 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
   .form h3{font-size:20px}
   .foot{align-self:end;padding:14px 0 84px;gap:14px}
   .rv{top:auto;left:16px;bottom:88px;width:calc(100vw - 32px)}
+  .ab{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:84px 16px 84px;gap:2vh;align-items:start;height:auto;min-height:100svh}
+  .apic{height:24svh;aspect-ratio:3/4;justify-self:start}
+  .atx h2{font-size:7.6vw}.atx p{font-size:13px}
+  .why{grid-template-columns:1fr 1fr}.why b{font-size:15px}.why span{font-size:11.5px}
   .menu{grid-template-columns:1fr}.menu .ml{display:none}
   .menu nav a{font-size:9.4vw}
   .fab .c span{display:none}.fab .c{padding:0 8px}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
-<!-- ds-og -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="Gift Plumbing · Plumbing solutions that work every time: website preview">
-<meta property="og:description" content="A preview of the new website Digital Switch built for Gift Plumbing · Plumbing solutions that work every time. Open it on your phone.">
-<meta property="og:image" content="https://digitalswitch.co.za/local/giftplumbing/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://digitalswitch.co.za/local/giftplumbing/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://digitalswitch.co.za/local/giftplumbing/og.jpg">
-<!-- /ds-og -->
 </head>
 <body class="top0">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -249,15 +262,15 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
 </g></defs></svg>
 
 <header class="top"><div class="bar">
-  <a class="brand" href="#top"><svg viewBox="20 2 210 202"><use href="#gp"/></svg>Gift Plumbing</a>
-  <nav class="quick"><a href="#ba">Before / After</a><a href="#sv">Services</a><a href="#all" class="og">Our work</a><a href="#cx">Contact</a></nav>
+  <a class="brand" href="#top"><svg viewBox="20 2 210 202"><use href="#gp"/></svg>Gift Plumbing Services</a>
+  <nav class="quick"><a href="#ba">Before / After</a><a href="#sv">Services</a><a href="#ab">About</a><a href="#all" class="og">Our work</a><a href="#cx">Contact</a></nav>
   <button class="mb" id="mb" aria-label="Menu"><i></i>Menu</button>
 </div></header>
 
 <div class="menu" id="menu">
   <div class="ml"><img class="i1" id="mi1" alt=""><img class="i2" id="mi2" alt=""><b class="U">Gift Plumbing</b></div>
   <div class="mr">
-    <nav class="U" id="mnav"><a href="#top">Home</a><a href="#ba">Before / After</a><a href="#sv">Services</a><a href="#all" class="og">Our work</a><a href="#cx">Contact</a></nav>
+    <nav class="U" id="mnav"><a href="#top">Home</a><a href="#ba">Before / After</a><a href="#sv">Services</a><a href="#ab">About</a><a href="#all" class="og">Our work</a><a href="#cx">Contact</a></nav>
     <div class="mf"><a class="btn" href="tel:+27717499661">Call 071 749 9661<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a><span class="sm">62 Homestead Rd, Bramley · 24/7 · <a href="https://maps.app.goo.gl/mCTfe2CWdXzJVum17" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.facebook.com/profile.php?id=100087195080720" target="_blank" rel="noopener">Facebook</a></span></div>
   </div>
 </div>
@@ -271,8 +284,9 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
 <!-- 1 HERO -->
 <section class="pg hero" id="hero">
   <div class="hl">
-    <h1 class="U">Plumbing solutions that work every time.</h1>
-    <a class="btn" href="tel:+27717499661">Call 071 749 9661<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a>
+    <span class="sm">Open 24 hours · 7 days a week · Bramley</span>
+    <h1 class="U">Reliable plumbing, any time of day.</h1>
+    <a class="btn" href="tel:+27717499661">Call now · 24/7<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a>
   </div>
   <div class="cf" id="cf"><span class="cfhint sm">Tap any photo to see all our work</span></div>
   <div class="word U" id="word" aria-hidden="true"></div>
@@ -291,8 +305,28 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
 <section class="pg sv" id="sv">
   <div class="pic" id="pic"><span class="sm" id="pcap"></span></div>
   <div class="rt">
-    <div class="hd"><h2 class="U">(02) What we fix.</h2></div>
+    <div class="hd"><h2 class="U">(02) All plumbing work.</h2></div>
     <ul class="rows U" id="rows"></ul>
+  </div>
+  <div class="shade"></div>
+</section>
+
+<!-- 4 ABOUT -->
+<section class="pg ab" id="ab">
+  <div class="apic"><img id="gift" alt="Gift, owner of Gift Plumbing Services, on site in a client's new shower"><span class="sm">Gift · owner &amp; plumber</span></div>
+  <div class="atx">
+    <div class="sm" style="color:var(--r)">(03) Meet your plumber</div>
+    <h2 class="U">Hands-on plumbing, run by Gift himself.</h2>
+    <p>Gift Plumbing Services is owner-run: the person you phone is the person who pitches up at your door. From Homestead Road in Bramley, Gift handles everything from emergency leaks to full bathroom renovations across Johannesburg's northern suburbs, and takes the time to explain what went wrong, what he fixed and how to stop it happening again.</p>
+    <div class="why">
+      <div><b class="U">24/7</b><span>Day or night, weekends and public holidays.</span></div>
+      <div><b class="U">Punctual</b><span>We pitch up when we say we will.</span></div>
+      <div><b class="U">Tidy</b><span>Careful, neat work, cleaned up before we go.</span></div>
+      <div><b class="U">Fair</b><span>Honest, upfront rates. No surprises.</span></div>
+      <div><b class="U">Friendly</b><span>Easy to deal with, respectful of your home.</span></div>
+      <div><b class="U">Explained</b><span>Plain language, plus tips to prevent repeats.</span></div>
+    </div>
+    <div class="area"><span class="sm">We cover</span><i>Bramley</i><i>Sandton</i><i>Morningside</i><i>Rivonia</i><i>Wynberg</i><i>+ northern suburbs</i></div>
   </div>
   <div class="shade"></div>
 </section>
@@ -300,23 +334,24 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
 <!-- 5 CONTACT -->
 <section class="pg cx" id="cx">
   <div class="cl">
-    <h2 class="U">(03) Tell us<br>what's leaking.</h2>
-    <p>Pick the job, add a line, and it opens WhatsApp ready to send. 24/7, homes and businesses.</p>
+    <h2 class="U">(04) Need a plumber? Day or night.</h2>
+    <p>From a dripping tap to a burst geyser at 2am: no job is too small, and no hour is too late.</p>
     <div class="mini">
       <a href="tel:+27717499661"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></i>071 749 9661 · 069 350 6288</a>
       <a href="mailto:nehemiamhango5@gmail.com"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 5h18v14H3z" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="#fff" stroke-width="2"/></svg></i>nehemiamhango5@gmail.com</a>
-      <span><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></i>62 Homestead Rd, Bramley</span>
+      <span><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></i>62 Homestead Rd, Bramley, 2190 · Open 24/7</span>
     </div>
     <div class="soc"><a href="https://maps.app.goo.gl/mCTfe2CWdXzJVum17" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Google Maps</a><a href="https://www.facebook.com/profile.php?id=100087195080720" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.7.2-1.2 1.2-1.2H17V2.2A23 23 0 0 0 14.5 2C12 2 10.5 3.5 10.5 6.2V8H8v3.4h2.5V22H14V11.4h2.8l.4-3.4z"/></svg>Facebook</a></div>
   </div>
   <form class="form" id="form">
-    <h3 class="U">Request your quote</h3>
+    <h3 class="U">Request a call-back</h3>
+    <p style="font-size:13px;color:#bdbdbd;margin-top:-6px">Leave your details and Gift will get back to you.</p>
     <div class="ch" id="ch"><button type="button" class="on">Blocked drain</button><button type="button">Geyser</button><button type="button">Leak</button><button type="button">Shower door</button><button type="button">Renovation</button><button type="button">Other</button></div>
-    <div class="in2"><input id="nm" placeholder="Your name"><input id="ar" placeholder="Your suburb"></div>
+    <div class="in2"><input id="nm" placeholder="Your name"><input id="ar" type="tel" placeholder="Phone number"></div>
     <textarea id="ms" placeholder="What's happening? e.g. geyser leaking from the bottom"></textarea>
     <button class="btn" type="submit">Send on WhatsApp<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></button>
   </form>
-  <div class="foot sm"><span>© Gift Plumbing and Projects</span><button id="again">↑ Back to the start</button><span>Preview by Digital Switch</span></div>
+  <div class="foot sm"><span>© 2026 Gift Plumbing Services</span><button id="again">↑ Back to the start</button><span>Preview by Digital Switch</span></div>
 </section>
 </main>
 
@@ -360,6 +395,7 @@ function layoutCF(){var vw=innerWidth,mob=vw<=860;var hl=document.querySelector(
  var top=hl.bottom+(mob?22:30),bot=wtop-(mob?34:40),h=Math.max(160,bot-top);if(!mob)h=Math.min(h,vw*.3);else h=Math.min(h,vw*.62/.8);
  cf.style.setProperty('--ct',(top+(bot-top-h)/2)+'px');cf.style.setProperty('--chh',h+'px')}
 var word=document.getElementById('word');'GIFT PLUMBING'.split('').forEach(function(c,i){var sp=document.createElement('span');if(c===' '){sp.className='gap'}else sp.textContent=c;sp.style.animationDelay=(.35+i*.045)+'s';word.appendChild(sp)});
+document.getElementById('gift').src='https://gift-plumbing-services.vercel.app/uploads/gf11.webp';
 /* before / after */
 document.getElementById('bi1').src=IMG(56,1500);document.getElementById('bi2').src=IMG(25,1500);
 var cmp=document.getElementById('cmp'),done=false,drag=false;
@@ -369,9 +405,9 @@ cmp.addEventListener('pointermove',function(e){if(drag)mv(e)});cmp.addEventListe
 function sweep(){done=true;var t0=performance.now();(function f(t){var k=clamp((t-t0)/2600,0,1),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cmp.style.setProperty('--x',(94-46*e)+'%');if(k<1)requestAnimationFrame(f)})(t0)}
 
 /* services */
-var SV=[['Blocked drains','Drains and sewer lines cleared; new copper or PVC pipes laid.',{i:16}],['Leaks & shower doors','Leaks found and fixed; shower glass fitted and repaired.',{f:'685464541036709'}],['Geysers','Electric and solar geysers installed, burst geysers replaced.',{i:18}],['Bathroom renovation','Tiling, waterproofing, damp walls, vanities and toilets.',{i:6}],['Sinks & taps','Kitchen sinks and mixers, basins, baths and resurfacing.',{u:'gps-cs-s/ANWiy9TB6ymnN_T-QCpp6v18x2Be-TUJSX5BYODSg-ja8c5UXyn4bnz3Jom5ZjwLiaCPevjErLpuhMxtMFl8EwXytjt7S8Fspt_DxnhtBPPRm5tByhaMtGDRZ5JB4f0Om_R4W-EtpPQ'}],['All plumbing problems','Mains, filters, trenches and pipework. Residential and commercial, 24/7.',{u:'gps-cs-s/ANWiy9ROJbQNPKdRizOec-a62V1CuvNTiYXmUsncjUO_LR4r5hGkY-FGXg0hFypnB2yPgogPiAqe4RTHV5ezq6453TU1hBo29ZLm0D6rGupiPULNo0ekRLxYt8UY_Z9IAZ-gq_-SdzjPzp_fAE-d'}]];
+var SV=[['Leak detection & repair','Dripping taps, damp walls or a climbing water bill: we find the leak and fix it properly.',{f:'685464541036709'}],['Burst & blocked drains','Burst pipes and blocked drains cleared quickly, with the mess cleaned up afterwards.',{i:16}],['Geyser installation & repair','New geysers installed, plus element, thermostat and burst-geyser repairs.',{i:18}],['Toilet & tap repairs','Running toilets, leaking mixers and worn taps repaired or replaced.',{u:'gps-cs-s/ANWiy9TB6ymnN_T-QCpp6v18x2Be-TUJSX5BYODSg-ja8c5UXyn4bnz3Jom5ZjwLiaCPevjErLpuhMxtMFl8EwXytjt7S8Fspt_DxnhtBPPRm5tByhaMtGDRZ5JB4f0Om_R4W-EtpPQ'}],['Water pressure & valves','Pressure-reducing valves, stopcocks and low-pressure problems sorted.',{u:'gps-cs-s/ANWiy9ROJbQNPKdRizOec-a62V1CuvNTiYXmUsncjUO_LR4r5hGkY-FGXg0hFypnB2yPgogPiAqe4RTHV5ezq6453TU1hBo29ZLm0D6rGupiPULNo0ekRLxYt8UY_Z9IAZ-gq_-SdzjPzp_fAE-d'}],['Bathroom & kitchen renovations','From new sanware to full refits: showers, baths, vanities and sinks.',{i:6}],['General maintenance','Odd jobs and preventative maintenance to keep your plumbing healthy.',{i:52}],['Emergency 24/7 call-outs','Burst pipe at 2am? Geyser flooding the ceiling? We answer around the clock.',{f:'639892185593945'}]];
 var rows=document.getElementById('rows'),pic=document.getElementById('pic'),pcap=document.getElementById('pcap'),RI=[],PI=[],cur=-1;
-SV.forEach(function(s,i){var li=document.createElement('li');li.innerHTML='<span class="s">'+s[0]+'</span><span class="d" style="text-transform:none;letter-spacing:0;font-weight:500">'+s[1]+'</span><span class="n">(0'+(i+1)+')</span>';rows.appendChild(li);RI.push(li);
+SV.forEach(function(s,i){var li=document.createElement('li');li.innerHTML='<span class="s">'+s[0]+'<small>'+s[1]+'</small></span><span class="n">(0'+(i+1)+')</span>';rows.appendChild(li);RI.push(li);
  var im=document.createElement('img');im.alt=s[0];im.loading='lazy';var full=s[2].f?FB(s[2].f):s[2].u?RAW(s[2].u,2400):IMG(s[2].i,2400);im.src=s[2].f?FB(s[2].f):s[2].u?RAW(s[2].u,1200):IMG(s[2].i,1200);im._full=full;pic.insertBefore(im,pcap);PI.push(im);
  li.addEventListener('mouseenter',function(){set(i)});li.addEventListener('click',function(){set(i)})});
 function set(i){if(i===cur)return;cur=i;RI.forEach(function(r,k){r.classList.toggle('on',k===i)});PI.forEach(function(r,k){r.classList.toggle('on',k===i)});pcap.textContent=SV[i][0]}
@@ -396,7 +432,7 @@ document.getElementById('gx').onclick=function(){gal.classList.remove('on')};
 /* form */
 var ch=[].slice.call(document.querySelectorAll('#ch button')),job='Blocked drain';
 ch.forEach(function(b){b.onclick=function(){ch.forEach(function(x){x.classList.remove('on')});b.classList.add('on');job=b.textContent}});
-document.getElementById('form').onsubmit=function(e){e.preventDefault();var g=function(id){return document.getElementById(id).value.trim()};var t='Hi Gift Plumbing, I would like a quote.\nJob: '+job+(g('nm')?'\nName: '+g('nm'):'')+(g('ar')?'\nArea: '+g('ar'):'')+(g('ms')?'\nDetails: '+g('ms'):'');window.open('https://wa.me/27717499661?text='+encodeURIComponent(t),'_blank')};
+document.getElementById('form').onsubmit=function(e){e.preventDefault();var g=function(id){return document.getElementById(id).value.trim()};var t='Hi Gift, please call me back.\nJob: '+job+(g('nm')?'\nName: '+g('nm'):'')+(g('ar')?'\nPhone: '+g('ar'):'')+(g('ms')?'\nDetails: '+g('ms'):'');window.open('https://wa.me/27717499661?text='+encodeURIComponent(t),'_blank')};
 document.getElementById('again').onclick=function(){scrollTo({top:0,behavior:'smooth'})};
 
 /* review pop-up: shows on the hero after a moment, hides once you leave it */
@@ -408,7 +444,7 @@ function update(){var vh=innerHeight;
  PG.forEach(function(p){var nx=p.nextElementSibling;var sh=p.querySelector('.shade');if(!sh||!nx||!nx.classList.contains('pg'))return;var r=nx.getBoundingClientRect();sh.style.opacity=(.55*clamp(1-r.top/vh,0,1)).toFixed(3)});
  if(!done&&PG[1].getBoundingClientRect().top<vh*.35)sweep();
  if(scrollY>vh*.5&&rv.classList.contains('on'))rv.classList.remove('on');
- var dark=false,b1=PG[1].getBoundingClientRect(),b2=PG[2].getBoundingClientRect();if(b1.top<46&&b2.top>46)dark=true;bd.classList.toggle('dk',dark);bd.classList.toggle('top0',scrollY<vh*.6)}
+ var dark=false;[1,3].forEach(function(k){var a=PG[k].getBoundingClientRect(),b=PG[k+1]?PG[k+1].getBoundingClientRect():{top:1e9};if(a.top<46&&b.top>46)dark=true});bd.classList.toggle('dk',dark);bd.classList.toggle('top0',scrollY<vh*.6)}
 function frame(t){t=t||0;if(scrollY>innerHeight*.5&&rv.classList.contains('on'))rv.classList.remove('on');var dt=Math.min(50,t-last||16);last=t;update();
  if(scrollY<innerHeight){if(!cdrag){cpos+=cvel;cvel*=.9;cpos+=(chov?.03:.11)*dt/1000}var N=CFI.length,w=CFI[0].offsetWidth,sp=w*.72;
   CFI.forEach(function(d,k){var off=((k-cpos)%N+N)%N;if(off>N/2)off-=N;var a=Math.abs(off),sc=Math.max(.45,1-a*.2),op=clamp(1-(a-1.2)/1.3,0,1);
