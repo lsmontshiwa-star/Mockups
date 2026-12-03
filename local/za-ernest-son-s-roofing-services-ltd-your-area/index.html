@@ -7,11 +7,19 @@
 <title>Ernest &amp; Son's Roofing Services | Trusses, sheeting and tiles · Est. 2009</title>
 <meta name="description" content="Ernest &amp; Son's Roofing Services, est. 2009, Daveyton, Benoni: roof trusses, metal sheeting, tiles and waterproofing. Call 073 253 0942 or 063 913 7988.">
 <meta name="theme-color" content="#1d365e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ernest &amp; Son's Roofing · Est. 2009">
+<meta property="og:description" content="Your new website, built by Digital Switch: your photos, your services, your logo. Open it on your phone.">
+<meta property="og:image" content="https://digitalswitch.co.za/local/za-ernest-son-s-roofing-services-ltd-your-area/og3.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://digitalswitch.co.za/local/za-ernest-son-s-roofing-services-ltd-your-area/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://digitalswitch.co.za/local/za-ernest-son-s-roofing-services-ltd-your-area/og3.jpg">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero.webp">
+<link rel="preload" as="image" href="img/hero2.webp">
 <style>
 
 :root{--paper:#eeece8;--paper2:#f6f5f2;--ink:#101418;--ink2:#3b434b;--steel:#2e4a62;--steel2:#7d97ad;--line:rgba(16,20,24,.12);
@@ -182,39 +190,42 @@ footer a:hover{color:#fff}
 nav .lg{gap:10px}nav .lg img{width:30px;height:30px;border-radius:50%}
 nav .q{background:var(--steel)}
 .b{background:var(--steel)}
-.hero .ph img{object-position:70% 50%}
-.hero .sh{background:linear-gradient(180deg,rgba(8,16,30,.35) 0%,rgba(8,16,30,0) 28%,rgba(8,16,30,.05) 50%,rgba(8,16,30,.72) 100%)}
-.hero .k{display:flex;align-items:center;gap:12px}
+.hero .ph{inset:0}
+.hero .ph img{object-position:50% 45%;animation:none}
+.hero .sh{background:linear-gradient(180deg,rgba(8,16,30,.28) 0%,rgba(8,16,30,0) 22%,rgba(8,16,30,0) 48%,rgba(8,16,30,.78) 100%)}
+.hero .in{bottom:clamp(28px,6vh,64px)}
+.hero .k{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.9);margin-bottom:18px}
 .hero .k img{width:44px;height:44px;border-radius:50%;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-.frag{font-size:clamp(54px,9.6vw,160px)}
+.ht{font:600 clamp(52px,7.6vw,124px)/.92 var(--d);letter-spacing:-.035em;text-shadow:0 10px 40px rgba(0,0,0,.25)}
+.hero .row{margin-top:22px;align-items:flex-end}
 .stack{position:relative}.stack>.hero{position:sticky;top:0;z-index:0}
 .storm h2 em{color:#9fc3ee}
 .storm .b.g{background:rgba(255,255,255,.12)}
-/* before / after */
-.ba{position:relative;z-index:2;background:var(--paper);padding:clamp(90px,13vh,140px) 0 clamp(60px,9vh,100px)}
-.ba .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 var(--pad);margin-bottom:30px;flex-wrap:wrap}
-.ba h2{font:600 clamp(38px,5vw,76px)/.96 var(--d);letter-spacing:-.03em;margin-top:12px}
+/* before / after: photos at their own size, roof at the top */
+.ba{position:relative;z-index:2;background:var(--paper);min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(28px,5vw,80px);padding:100px var(--pad) 90px}
+.ba .hd{display:block;padding:0;margin:0}
+.ba h2{font:600 clamp(38px,4.6vw,72px)/.96 var(--d);letter-spacing:-.03em;margin:12px 0 18px}
 .ba h2 em{font-style:normal;color:var(--steel)}
-.ba .hd p{max-width:36ch;color:var(--ink2)}
+.ba .hd p{max-width:34ch;color:var(--ink2)}
 .ba .k{color:var(--steel)}
-.cmp{border-radius:var(--r);aspect-ratio:auto;height:calc(100svh - 330px);min-height:300px;margin:0 var(--pad)}
-.ba{min-height:100svh}
-.cd .t strong{font-size:clamp(17px,1.4vw,22px)}
+.cmp{margin:0;width:min(52vw,712px,calc((100svh - 200px)*1.32));aspect-ratio:712/538;height:auto;border-radius:var(--r);background:#dfe3e8}
+.cmp img{object-position:50% 0}
 .cmp .tl{font:500 13px var(--t)}
-/* layered: three services, the middle photo changes as you scroll */
-.layer .mid img{position:absolute;inset:0;opacity:0;transform:scale(1.08);transition:opacity .8s,transform 1.2s var(--ease)}
-.layer .mid img.on{opacity:1;transform:none}
-.layer .mid:hover img.on{transform:scale(1.04)}
+/* layered: Skyline composition; the middle photo changes as you scroll */
+.layer .mid{width:min(28vw,380px)}
+.layer .mid:hover{width:min(36vw,480px)}
+.layer .mid img{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+.layer .mid img.on{opacity:1}
+.layer .mid img.tl3{object-position:72% 30%}
 .layer .mid .tg{position:absolute;z-index:2;left:14px;bottom:14px;font:500 12px var(--t);letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:8px 12px;border-radius:999px;background:rgba(15,29,51,.55);backdrop-filter:blur(8px)}
-.layer .list li{font:600 clamp(22px,2.2vw,34px)/1.15 var(--d);letter-spacing:-.02em;color:rgba(255,255,255,.35)}
-.layer .list li small{display:block;font:400 14px var(--t);letter-spacing:0;color:rgba(255,255,255,.75);max-height:0;overflow:hidden;opacity:0;transition:max-height .5s,opacity .5s}
-.layer .list li.on small{max-height:40px;opacity:1}
-.layer .dots{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:clamp(20px,4vh,36px);display:flex;gap:8px}
-.layer .dots i{width:28px;height:3px;border-radius:3px;background:rgba(255,255,255,.3);transition:background .4s}
-.layer .dots i.on{background:#fff}
+.layer .cap,.layer .list{bottom:clamp(90px,13vh,120px)}
 /* work */
 .work .k{color:var(--steel)}
-.work .more{display:flex;justify-content:center;padding:28px var(--pad) 0}
+.work{min-height:100svh;display:flex;flex-direction:column;padding:96px 0 26px}
+.work .hd{margin-bottom:22px}
+.work h2{font-size:min(5vw,8vh)}
+.cards{flex:1;height:auto;min-height:0;max-height:none}
+.work .more{display:flex;justify-content:center;padding:18px var(--pad) 0}
 .work .more .b{background:var(--steel)}
 /* all our work */
 .gal{position:fixed;inset:0;z-index:85;background:var(--paper);overflow-y:auto;clip-path:inset(100% 0 0 0);transition:clip-path .8s cubic-bezier(.76,0,.24,1);scrollbar-width:none}
@@ -249,20 +260,20 @@ footer{margin-top:0;padding-top:16px}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:65;display:flex;gap:8px;transition:opacity .4s,transform .5s var(--ease)}
 .fab a{height:50px;display:flex;align-items:center;justify-content:center;border-radius:999px;font:500 15px var(--t);box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
 .fab .fc{padding:0 22px;background:var(--steel);color:#fff}.fab .fw{width:50px;background:#fff;color:#14171c}.fab svg{width:22px;height:22px}
-body.top .fab,body.end .fab{opacity:0;transform:translateY(20px);pointer-events:none}
+body.top .fab,body.end .fab,body.cover .fab{opacity:0;transform:translateY(20px);pointer-events:none}
 @media (max-height:760px) and (min-width:861px){.quote .side>p{display:none}.quote h2{margin-bottom:6px}}
 @media (max-width:860px){
   nav .lg span{display:none}
   .hero .k img{width:36px;height:36px}
-  .frag{font-size:10.4vw}
-  .hero .in{overflow:hidden}
-  .cmp{height:62svh}
-  .layer .list{display:block;left:var(--pad);right:var(--pad);top:96px;bottom:auto;text-align:left}
-  .layer .list li{font-size:24px;padding:2px 0}
-  .layer .list li small{font-size:13px}
-  .layer .cap{display:none}
+  .ht{font-size:12vw}
+  .hero .ph img{object-position:38% 50%}
+  .layer .mid{width:62vw}.layer .mid:hover{width:66vw}
+  .layer .cap{bottom:96px}
   .layer .back:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(15,29,51,.75),rgba(15,29,51,0) 45%)}
-  .layer .mid{top:58%}
+  .layer .mid{top:42%}
+  .ba{grid-template-columns:1fr;align-content:center;padding:88px var(--pad) 90px}
+  .cmp{width:100%}
+  .work{padding-top:84px}.work h2{font-size:34px}.cards{flex:1}.cd,.cards:hover .cd,.cards .cd:hover{height:auto}
   .quote{padding:76px var(--pad) 14px;gap:12px;justify-content:flex-start}
   .quote h2{font-size:34px;margin:6px 0 8px}
   .quote .side>p{display:none}
@@ -274,17 +285,6 @@ body.top .fab,body.end .fab{opacity:0;transform:translateY(20px);pointer-events:
   .gal .gg{columns:2 140px;column-gap:8px}.gi{margin-bottom:8px;border-radius:12px}
 }
 </style>
-<!-- ds-og -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="Ernest &amp; Son&#x27;s Roofing Services: website preview">
-<meta property="og:description" content="A preview of the new website Digital Switch built for Ernest &amp; Son&#x27;s Roofing Services. Open it on your phone.">
-<meta property="og:image" content="https://digitalswitch.co.za/local/za-ernest-son-s-roofing-services-ltd-your-area/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://digitalswitch.co.za/local/za-ernest-son-s-roofing-services-ltd-your-area/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://digitalswitch.co.za/local/za-ernest-son-s-roofing-services-ltd-your-area/og.jpg">
-<!-- /ds-og -->
 </head>
 <body class="top">
 <div class="prog" aria-hidden="true"><i id="prog"></i></div>
@@ -295,17 +295,14 @@ body.top .fab,body.end .fab{opacity:0;transform:translateY(20px);pointer-events:
 </nav>
 <div class="stack">
 <header class="hero" id="top">
-  <div class="ph" id="heroPh"><img src="img/hero.webp" alt="New roof trusses and battens on a brick-pillared home against a blue sky, by Ernest &amp; Son's" fetchpriority="high"></div>
+  <div class="ph" id="heroPh"><img src="img/hero2.webp" alt="A new roof going up on a home on a hillside estate, next to a finished house, by Ernest &amp; Son's" fetchpriority="high"></div>
   <div class="sh"></div>
   <div class="in">
-    <p class="k fade" style="animation-delay:.9s"><img src="img/logo.png" alt="Ernest &amp; Son's Roofing Services logo">Est. 2009 · Daveyton, Benoni</p>
-    <h1 class="frag" aria-label="Ernest &amp; Son's Roofing">
-      <span class="w" aria-hidden="true"><span class="ghost">Ernest &amp; Son's</span><span class="s">Ernest &amp; Son's</span><span class="s">Ernest &amp; Son's</span><span class="s">Ernest &amp; Son's</span></span>
-      <span class="w" aria-hidden="true"><span class="ghost">Roofing</span><span class="s">Roofing</span><span class="s">Roofing</span><span class="s">Roofing</span></span>
-    </h1>
+    <p class="k fade" style="animation-delay:.1s"><img src="img/logo.png" alt="Ernest &amp; Son's Roofing Services logo">Est. 2009 · Daveyton, Benoni</p>
+    <h1 class="ht fade" style="animation-delay:.25s">Ernest &amp; Son's<br>Roofing</h1>
     <div class="row">
-      <p class="lead fade" style="animation-delay:1.1s">Trusses, sheeting and tiles.<br>Roofs built right, from the frame to the final sheet.</p>
-      <div class="cta fade" style="animation-delay:1.3s"><a class="b l" href="#quote">Get a quote <i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="b g" href="tel:+27732530942">Call 073 253 0942 <i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
+      <p class="lead fade" style="animation-delay:.45s">Trusses, sheeting and tiles.<br>Roofs built right, from the frame to the final sheet.</p>
+      <div class="cta fade" style="animation-delay:.6s"><a class="b l" href="#quote">Get a quote <i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="b g" href="tel:+27732530942">Call 073 253 0942 <i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a></div>
     </div>
   </div>
 </header>
@@ -331,35 +328,33 @@ body.top .fab,body.end .fab{opacity:0;transform:translateY(20px);pointer-events:
 </section>
 </div>
 <section class="ba" id="ba">
-  <div class="hd"><div><p class="k r">From frame to finish</p><h2 class="r" style="--dl:1">Bare rafters.<br><em>A roof that lasts.</em></h2></div><p class="r" style="--dl:2">Two of our bushveld jobs: a roof frame going up, and a finished lodge roof. Drag across to compare.</p></div>
+  <div class="hd"><div><p class="k r">From frame to finish</p><h2 class="r" style="--dl:1">Bare rafters.<br><em>A roof that lasts.</em></h2></div><p class="r" style="--dl:2">Two of our bushveld jobs: a roof frame going up, and a finished lodge roof.</p></div>
   <div class="cmp r" id="cmp" style="--dl:2">
-    <img src="img/rafters.webp" alt="Timber rafters going up on a round building in the bushveld" loading="lazy">
-    <img class="aft" src="img/lodge.webp" alt="A finished thatched lodge roof in the bushveld" loading="lazy">
+    <img src="img/ba-before.webp" alt="Timber rafters going up on a round building in the bushveld" loading="lazy">
+    <img class="aft" src="img/ba-after.webp" alt="A finished thatched lodge roof in the bushveld" loading="lazy">
     <span class="tl a">The frame</span><span class="tl c">The finished roof</span>
     <div class="hdl"><b>Drag</b></div>
   </div>
 </section>
 <section class="layer" id="what" aria-label="What we do">
   <div class="pin">
-    <div class="back" id="back"><img src="img/estate.webp" alt="A home under construction with its new roof structure, next to a finished house" data-zoom loading="lazy"></div>
+    <div class="back" id="back"><img src="img/sky-back.webp" alt="Our team finishing sheeted roofs under a big blue sky" data-zoom loading="lazy"></div>
     <button class="mid" id="mid" type="button" aria-label="See the photo full size">
-      <img class="on" src="img/truss.webp" alt="Roof trusses and battens against the sky" data-zoom loading="lazy">
-      <img src="img/sheet-blue.webp" alt="New metal roof sheeting with a view over the valley" data-zoom loading="lazy">
-      <img src="img/slate-crew.webp" alt="Our team laying a slate tile roof" data-zoom loading="lazy">
+      <img class="on" src="img/m-truss.webp" alt="New roof trusses and battens on brick pillars" data-zoom loading="lazy">
+      <img src="img/m-sheet.webp" alt="New metal roof sheeting with a view over the valley" data-zoom loading="lazy">
+      <img class="tl3" src="img/m-tiles.webp" alt="Slate tiles going onto a modern double-storey home" data-zoom loading="lazy">
       <span class="tg" id="tg">Trusses</span>
     </button>
-    <p class="zoomhint" aria-hidden="true">Hover or tap to look closer</p>
-    <div class="cap"><p class="k" style="color:rgba(255,255,255,.7)">What we do</p><h2>Three things, done properly.</h2><p>Plus waterproofing, repairs and the odd thatched lodge.</p></div>
+    <div class="cap"><p class="k" style="color:rgba(255,255,255,.7)">What we do</p><h2>Trusses, sheeting and tiles, done properly.</h2><p>Plus waterproofing, repairs and the odd thatched lodge.</p></div>
     <ul class="list" id="list">
-      <li class="on">Trusses<small>Designed, set out and braced square.</small></li>
-      <li>Sheeting<small>Metal sheeting, flashings and ridges.</small></li>
-      <li>Tiles<small>Slate and concrete tiles laid neatly.</small></li>
+      <li class="on">Trusses</li>
+      <li>Sheeting</li>
+      <li>Tiles</li>
     </ul>
-    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
   </div>
 </section>
 <section class="work" id="work">
-  <div class="hd"><div><p class="k r">Our work</p><h2 class="r" style="--dl:1">Roofs we've put up,<br>from Benoni to the bush.</h2></div><p class="r" style="--dl:2">Hover over a photo to open it up, and tap it to see it full size.</p></div>
+  <div class="hd"><div><p class="k r">Our work</p><h2 class="r" style="--dl:1">Roofs we've put up,<br>from Benoni to the bush.</h2></div></div>
   <div class="cards r" style="--dl:2"><button class="cd" type="button"><img src="img/gables.webp" alt="Sheeted roofs, neat gables and flashings" data-zoom loading="lazy"><span class="n">01</span><span class="t"><strong>Metal sheeting</strong><span>Neat gables, flashings and ridges.</span></span></button><button class="cd" type="button"><img src="img/lodge.webp" alt="A thatched lodge with a timber walkway in the bush" data-zoom loading="lazy"><span class="n">02</span><span class="t"><strong>Lodges</strong><span>Thatched lodges out in the bushveld.</span></span></button><button class="cd" type="button"><img src="img/ceiling.webp" alt="Exposed timber roof structure from below" data-zoom loading="lazy"><span class="n">03</span><span class="t"><strong>Timber structures</strong><span>Rafters and purlins, square and true.</span></span></button><button class="cd" type="button"><img src="img/torch.webp" alt="Torch-on waterproofing being rolled out on a flat roof" data-zoom loading="lazy"><span class="n">04</span><span class="t"><strong>Waterproofing</strong><span>Torch-on on flat roofs and parapets.</span></span></button><button class="cd" type="button"><img src="img/slate-trees.webp" alt="A slate-tiled roof among trees" data-zoom loading="lazy"><span class="n">05</span><span class="t"><strong>Slate tiles</strong><span>Tiled roofs that look the part.</span></span></button><button class="cd" type="button"><img src="img/sheet-bush.webp" alt="A sheeted roof above the bushveld" data-zoom loading="lazy"><span class="n">06</span><span class="t"><strong>Out of town</strong><span>We travel for the right job.</span></span></button></div>
   <div class="more"><button class="b" type="button" id="seeAll">See all our work (24 photos) <i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></button></div>
 </section>
@@ -401,24 +396,22 @@ var $=function(s){return document.querySelector(s)},$$=function(s){return Array.
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('#yr').textContent=new Date().getFullYear();
 var ss=function(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
-var sl=$$('.frag .w .s'),off=[[-120,0],[90,0],[-60,0],[140,0],[-100,0],[70,0]],t0=performance.now();
+var t0=performance.now();
+var fab=$('.fab'),AV='h1,h2,h3,p,li,label,input,textarea,.cd .t,.tl,.tg,.steps,.b,.cap,.lead';
+function fabCheck(){if(!fab)return;var w=fab.offsetWidth,h=fab.offsetHeight,f={left:innerWidth-16-w,right:innerWidth-16,top:innerHeight-16-h,bottom:innerHeight-16},hit=false;if(w){var els=document.querySelectorAll(AV);for(var i=0;i<els.length&&!hit;i++){var e=els[i];if(fab.contains(e))continue;var r=e.getBoundingClientRect();if(!r.width||r.bottom<f.top-6||r.top>f.bottom+6||r.right<f.left-6||r.left>f.right+6)continue;var cs=getComputedStyle(e);if(cs.visibility==='hidden'||+cs.opacity<.2)continue;var o=e.closest('.ph3');if(o&&+getComputedStyle(o).opacity<.2)continue;hit=true}}document.body.classList.toggle('cover',hit)}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
 $$('.r').forEach(function(el){if(/shot=1/.test(location.search))el.classList.add('in');else io.observe(el)});
-var layer=$('#what'),back=$('#back'),list=$$('#list li'),dots=$$('#what .dots i'),mids=$$('#mid img'),tg=$('#tg'),heroPh=$('#heroPh'),prog=$('#prog');
+var layer=$('#what'),back=$('#back'),list=$$('#list li'),mids=$$('#mid img'),tg=$('#tg'),prog=$('#prog');
 var NAMES=['Trusses','Sheeting','Tiles'],curL=-1,lastY=-1;
 function frame(now){
   var y=scrollY,vh=innerHeight,el=(now-t0)/1000;
   if(y!==lastY||el<2.4){lastY=y;
     prog.style.transform='scaleY('+Math.min(1,y/Math.max(1,document.documentElement.scrollHeight-vh)).toFixed(4)+')';
-    document.body.classList.toggle('top',y<vh*.6);document.body.classList.toggle('end',y+vh>document.documentElement.scrollHeight-vh*.5);
-    var hp=Math.min(1,y/vh);
-    if(!RM&&y<vh*1.5){heroPh.style.transform='translate3d(0,'+(hp*vh*.28).toFixed(1)+'px,0) scale('+(1+hp*.12).toFixed(4)+')';
-      var arrive=1-ss(.15,1.35,el),spread=arrive+hp*.25;
-      sl.forEach(function(s,i){var o=off[i%6],line=i<3?0:1;s.style.transform='translate3d('+(o[0]*spread*(line?-1:1)).toFixed(1)+'px,'+((i%3-1)*14*spread).toFixed(1)+'px,0) skewX('+(-8*spread).toFixed(2)+'deg)';s.style.opacity=(1-Math.min(.7,arrive*.9)).toFixed(3)})}
+    document.body.classList.toggle('top',y<vh*.6);document.body.classList.toggle('end',y+vh>document.documentElement.scrollHeight-vh*.5);fabCheck();
     var lr=layer.getBoundingClientRect();
     if(lr.top<vh&&lr.bottom>0){var q=Math.max(0,Math.min(1,-lr.top/Math.max(1,lr.height-vh))),q2=(vh-lr.top)/(lr.height+vh);
       if(!RM)back.style.transform='translate3d(0,'+((q2-.5)*-60).toFixed(1)+'px,0) scale('+(1.06-q*.06).toFixed(4)+')';
-      var li=Math.min(2,Math.floor(q*3));if(li!==curL){curL=li;[list,dots,mids].forEach(function(g){g.forEach(function(e,i){e.classList.toggle('on',i===li)})});tg.textContent=NAMES[li]}}
+      var li=Math.min(2,Math.floor(q*3));if(li!==curL){curL=li;[list,mids].forEach(function(g){g.forEach(function(e,i){e.classList.toggle('on',i===li)})});tg.textContent=NAMES[li]}}
   }
   requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
