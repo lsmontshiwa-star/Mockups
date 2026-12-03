@@ -466,8 +466,8 @@ $$('[data-ask]').forEach(function(a){a.addEventListener('click',function(e){e.pr
 $$('#chips button').forEach(function(b){b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')}});
 /* the form: opens their email (or calls) with everything filled in */
 $('#qform').addEventListener('submit',function(e){e.preventDefault();var jobs=$$('#chips button[aria-pressed=true]').map(function(b){return b.textContent}).join(', ');
-  var msg='Hi, I would like a free roof estimate.\nName: '+$('#f1').value+'\nPhone: '+$('#f2').value+'\nAddress: '+($('#f3').value||'-')+'\nJob: '+(jobs||'-')+($('#f4').value?'\nNotes: '+$('#f4').value:'');
-  if(MAILTO){$('#sent').textContent='Opening your email so you can send it.';location.href='mailto:'+MAILTO+'?subject='+encodeURIComponent('Free roof estimate request')+'&body='+encodeURIComponent(msg)}
+  var msg='Hi Thatching Roofs, I would like a free thatch quote.\nName: '+$('#f1').value+'\nPhone: '+$('#f2').value+'\nAddress: '+($('#f3').value||'-')+'\nJob: '+(jobs||'-')+($('#f4').value?'\nNotes: '+$('#f4').value:'');
+  if(MAILTO){$('#sent').textContent='Opening your email so you can send it.';location.href='mailto:'+MAILTO+'?subject='+encodeURIComponent('Free thatch quote request')+'&body='+encodeURIComponent(msg)}
   else{$('#sent').textContent='Opening your messages so you can send it.';location.href='sms:'+SMS+'?&body='+encodeURIComponent(msg)}});
 $('#again').onclick=function(){scrollTo({top:0,behavior:RM?'auto':'smooth'})};
 })();
