@@ -281,6 +281,20 @@ body.top .fab,body.end .fab{opacity:0;transform:translateY(20px);pointer-events:
 .stage .f1{bottom:auto;top:70px}.stage .f2{bottom:auto;top:150px}
 @media (max-width:860px){.stage .main{width:var(--mw,58vw);margin-left:calc(var(--mw,58vw) / -2)}.stage .f1{top:60px}.stage .f2{top:120px}}
 @media (max-width:860px){.quote h2{margin-bottom:12px}footer{flex-wrap:nowrap;justify-content:space-between}footer span{max-width:62%}footer button{white-space:nowrap}}
+
+.hero h1{font-size:var(--h1,min(9.6vw,17vh))!important}
+@media (max-width:860px){.hero h1{font-size:var(--h1,min(19vw,11vh))!important}}
+.soc{position:absolute;z-index:3;top:var(--sy,46%);display:flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 30px -16px rgba(20,30,50,.45),inset 0 1px 0 rgba(255,255,255,.8);color:var(--ink);font:400 14px/1.15 var(--t);letter-spacing:-.02em;text-align:left;animation:bob 6s ease-in-out infinite;transition:background .3s}
+.soc:hover{background:#fff}
+.soc i{width:36px;height:36px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.soc svg{width:20px;height:20px}
+.soc span{display:flex;flex-direction:column}.soc b{font-weight:600}
+.soc.s1{left:max(var(--pad),calc(50% - 600px))}.soc.s2{right:max(var(--pad),calc(50% - 600px));animation-delay:-3s;top:calc(var(--sy,46%) - 40px)}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-8px}}
+@media (max-width:860px){.soc{top:calc(var(--st) - 58px)!important;padding:5px;animation:none}.soc span{display:none}.soc.s1{left:14px}.soc.s2{right:14px}}
+@media (max-width:860px){.row.hide-m{display:flex}}
+@media (max-height:760px) and (min-width:861px){.hero p.l{display:none}.hero .tag{margin-bottom:clamp(14px,2.6vh,24px)}}
+@media (max-height:700px) and (max-width:860px){.hero p.l{display:none}.hero .tag{margin-bottom:16px}}
 </style>
 <script defer src="/assets/ds-analytics.js" id="ds-analytics"></script>
 <!-- ds-og -->
@@ -314,6 +328,8 @@ body.top .fab,body.end .fab{opacity:0;transform:translateY(20px);pointer-events:
     <p class="l fade" style="animation-delay:.4s">Patching, brushing, re-thatching, new thatch roofs and lapas, plus fire-retardant treatment. Cosmo City and across Gauteng.</p>
     <div class="cta fade" style="animation-delay:.55s"><a class="b" href="#quote">Call or enquire <i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><a class="b w" href="#work"><em><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M2 11l3.5-3.5 3 3L11 8l3 3"/></svg></em>See our work</a></div>
   </div>
+  <a class="soc s1" data-sp=".7" href="https://www.google.com/maps/search/?api=1&amp;query=THATCHING%20ROOFS&amp;query_place_id=ChIJC-LlVPDZlx4R9Ee8S-P9sxo" target="_blank" rel="noopener" aria-label="Thatching Roofs on Google Maps"><i><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#ea4335"/></svg></i><span>Find us on <b>Google Maps</b></span></a>
+  <a class="soc s2" data-sp=".55" href="https://wa.me/27746395322?text=Hi%20Thatching%20Roofs%2C%20I%20saw%20your%20website%20and%20need%20help%20with%20my%20thatch" target="_blank" rel="noopener" aria-label="WhatsApp Thatching Roofs"><i><svg viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5Z"/></svg></i><span>Chat on <b>WhatsApp</b></span></a>
   <div class="stage">
     <figure class="main" data-sp=".16"><img src="img/hero.webp" alt="A freshly thatched double-storey home finished by Thatching Roofs" fetchpriority="high"></figure>
     <figure class="fl f1" data-sp=".62"><img src="img/spray-s.webp" alt=""><figcaption><b>Fire retardant</b><small>Grass and timber treated</small></figcaption></figure>
@@ -365,7 +381,7 @@ body.top .fab,body.end .fab{opacity:0;transform:translateY(20px);pointer-events:
         <a class="row r" style="--dl:3" href="tel:+27746395322"><small>Call</small><b>074 639 5322</b></a>
         <a class="row r" style="--dl:4" href="https://wa.me/27746395322?text=Hi%20Thatching%20Roofs%2C%20I%20saw%20your%20website%20and%20need%20help%20with%20my%20thatch" target="_blank" rel="noopener"><small>WhatsApp</small><b>Send a photo</b></a>
         <a class="row r wide" style="--dl:5" href="mailto:thatchtimberprotectionservices@gmail.com"><small>Email</small><b class="em">thatchtimberprotectionservices@gmail.com</b></a>
-        <div class="row r hide-m" style="--dl:6"><small>Area</small><b>Cosmo City, Randburg &amp; Gauteng</b></div>
+        <a class="row r" style="--dl:6" href="https://www.google.com/maps/search/?api=1&amp;query=THATCHING%20ROOFS&amp;query_place_id=ChIJC-LlVPDZlx4R9Ee8S-P9sxo" target="_blank" rel="noopener"><small>Google Maps</small><b>Cosmo City &amp; Gauteng</b></a>
         <div class="row r" style="--dl:7"><small>Hours</small><b>Open 24 hours</b></div>
       </div>
     </div>
@@ -425,8 +441,12 @@ requestAnimationFrame(frame);
 function fabT(){var y=scrollY,vh=innerHeight;document.body.classList.toggle('top',y<vh*.6);document.body.classList.toggle('end',y+vh>document.documentElement.scrollHeight-vh*.5);
  if(y<vh*1.2&&!RM)$$('.hero [data-sp]').forEach(function(e){var k=+e.dataset.sp;e.style.translate='0 '+(-y*k).toFixed(1)+'px'})}
 fabT();addEventListener('scroll',fabT,{passive:true});
-function stageT(){var h=document.querySelector('.hero'),c=document.querySelector('.hero .cta');if(!c)return;var keep=c.style.translate;var hb=h.getBoundingClientRect().top,cb=c.getBoundingClientRect().bottom-hb+(parseFloat((document.querySelector('.hero .in').style.translate||'0 0').split(' ')[1])*-1||0);
- var top=cb+(innerWidth<=860?34:46),vis=innerHeight-top,mw=innerWidth<=860?Math.min(innerWidth*.62,260):Math.max(260,Math.min(400,vis*1.05,innerWidth*.3));h.style.setProperty('--st',top+'px');h.style.setProperty('--mw',mw+'px')}
+function stageT(){var h=document.querySelector('.hero'),inn=document.querySelector('.hero .in'),c=document.querySelector('.hero .cta');if(!c)return;
+ var mob=innerWidth<=860,vh=innerHeight,need=mob?Math.min(240,vh*.3):Math.min(320,vh*.34);h.style.removeProperty('--h1');
+ var top,vis,f=parseFloat(getComputedStyle(h.querySelector('h1')).fontSize);
+ for(var n=0;n<10;n++){top=inn.offsetTop+c.offsetTop+c.offsetHeight+(mob?30:40);vis=vh-top;if(vis>=need)break;f*=.9;h.style.setProperty('--h1',f+'px')}
+ var mw=mob?Math.min(innerWidth*.62,260):Math.max(240,Math.min(400,vis*1.05,innerWidth*.3));
+ h.style.setProperty('--st',top+'px');h.style.setProperty('--mw',mw+'px');h.style.setProperty('--sy',(inn.offsetTop+c.offsetTop-10)+'px')}
 stageT();addEventListener('resize',stageT);document.fonts&&document.fonts.ready.then(stageT);
 $$('.b').forEach(function(b){for(var n=b.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&n.textContent.trim()){var t=n.textContent.trim(),w=document.createElement('span');w.className='rl';w.innerHTML='<span>'+t+'</span><span aria-hidden="true">'+t+'</span>';b.replaceChild(w,n);break}}});
 /* before / after */
