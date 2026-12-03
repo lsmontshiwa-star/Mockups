@@ -274,6 +274,12 @@ body.top .fab,body.end .fab{opacity:0;transform:translateY(20px);pointer-events:
   .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chips button{flex:none}
   footer{height:48px;font-size:12px}footer span{max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+.nav{display:block}.nav .mk{flex:none}
+.stage{top:var(--st,560px);bottom:auto;height:auto}
+.stage .main{bottom:auto;top:0;width:var(--mw,360px);min-width:0;margin-left:calc(var(--mw,360px) / -2)}
+.stage .f1{bottom:auto;top:70px}.stage .f2{bottom:auto;top:150px}
+@media (max-width:860px){.stage .main{width:var(--mw,58vw);margin-left:calc(var(--mw,58vw) / -2)}.stage .f1{top:60px}.stage .f2{top:120px}}
 </style>
 <script defer src="/assets/ds-analytics.js" id="ds-analytics"></script>
 <!-- ds-og -->
@@ -292,7 +298,7 @@ body.top .fab,body.end .fab{opacity:0;transform:translateY(20px);pointer-events:
 <nav class="nav" aria-label="Main"><div class="nb">
   <a class="nm" href="#top"><span class="mk"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 17 16 5l13 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15.5V27h18V15.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 12.5l3 4M13 9l3 5M19 9l-3 5M24 12.5l-3 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Thatching Roofs</a>
   <div class="lk"><a href="#work">Our work</a><a href="#band">Services</a><a href="#quote">Contact</a></div>
-  <a class="b w sm" href="tel:+27746395322">Call 074 639 5322 <i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+  <a class="b w sm" href="tel:+27746395322">Call now <i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
 </div></nav>
 
 <div class="prog" aria-hidden="true"><i id="prog"></i></div>
@@ -418,6 +424,9 @@ requestAnimationFrame(frame);
 function fabT(){var y=scrollY,vh=innerHeight;document.body.classList.toggle('top',y<vh*.6);document.body.classList.toggle('end',y+vh>document.documentElement.scrollHeight-vh*.5);
  if(y<vh*1.2&&!RM)$$('.hero [data-sp]').forEach(function(e){var k=+e.dataset.sp;e.style.translate='0 '+(-y*k).toFixed(1)+'px'})}
 fabT();addEventListener('scroll',fabT,{passive:true});
+function stageT(){var h=document.querySelector('.hero'),c=document.querySelector('.hero .cta');if(!c)return;var keep=c.style.translate;var hb=h.getBoundingClientRect().top,cb=c.getBoundingClientRect().bottom-hb+(parseFloat((document.querySelector('.hero .in').style.translate||'0 0').split(' ')[1])*-1||0);
+ var top=cb+(innerWidth<=860?34:46),vis=innerHeight-top,mw=innerWidth<=860?Math.min(innerWidth*.62,260):Math.max(260,Math.min(400,vis*1.05,innerWidth*.3));h.style.setProperty('--st',top+'px');h.style.setProperty('--mw',mw+'px')}
+stageT();addEventListener('resize',stageT);document.fonts&&document.fonts.ready.then(stageT);
 $$('.b').forEach(function(b){for(var n=b.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&n.textContent.trim()){var t=n.textContent.trim(),w=document.createElement('span');w.className='rl';w.innerHTML='<span>'+t+'</span><span aria-hidden="true">'+t+'</span>';b.replaceChild(w,n);break}}});
 /* before / after */
 var cmp=$('#cmp'),drag=false;function setX(e){var r=cmp.getBoundingClientRect(),x=((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width;cmp.style.setProperty('--x',(Math.max(.02,Math.min(.98,x))*100).toFixed(2)+'%')}
