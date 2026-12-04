@@ -1,61 +1,51 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#071719"><link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><title>Your quote | Digital Switch</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><title>Your quote | Digital Switch</title>
 <script defer src="/assets/ds-analytics.js" id="ds-analytics"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;300&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
 <style>
-/* Quote page (30 Nov 2026): the same itemised quote as INV-011 / QUO-012, made per business by the desk (Apps Script Quotes.js). /quote/?q=<private token> */
-:root{--night:#071719;--card:#0d2629;--river:#1b4a4d;--lilac:#c3b0ff;--glow:#9b7bff;--mint:#ddf5ec;--mist:#b6d3cc;--sage:#9cc0b9;--dim:#6f9993;color-scheme:dark}
+/* Quote page. 4 Dec 2026: same layout as the PDF quote template (claude/ds-quote-template.md): Neon banner at 100px, QUOTATION left with number and date at the page middle, Item column 50% so "What's included" starts at the middle, totals bottom right, banking left and delivery right. Made per business by the desk (Apps Script Quotes.js). /quote/?q=<private token> */
+:root{color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(900px 500px at 80% 0%,rgba(155,123,255,.14),transparent 60%),var(--night);color:var(--mint);font:16px/1.55 'Inter Tight',system-ui,sans-serif;padding:0 0 48px}
-.banner{display:block;width:100%;height:auto}
-.wrap{max-width:860px;margin:0 auto;padding:22px 16px 0}
-.eyebrow{font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--lilac)}
-h1{font:200 clamp(28px,7vw,40px)/1.1 'Unbounded',sans-serif;letter-spacing:-.04em;margin:10px 0 4px}
-.meta{display:flex;flex-wrap:wrap;gap:6px 28px;color:var(--mist);font-size:14px}
-.meta b{color:var(--mint)}
-.parties{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 6px}
-.party{background:var(--card);border:1px solid var(--river);border-radius:16px;padding:16px 18px}
-.party h2{font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin:0 0 8px}
-.party p{margin:0;color:var(--mist);font-size:15px}.party p b{color:var(--mint);font-size:17px}
-.lead{margin:18px 0 6px;color:var(--mist)}
-.note{background:var(--card);border:1px solid rgba(195,176,255,.35);border-radius:16px;padding:16px 18px;margin:18px 0}
-.note b{color:var(--lilac)}
-.opt{margin:26px 0 0}
-.opt h2{font:300 22px/1.2 'Unbounded',sans-serif;letter-spacing:-.03em;margin:0 0 4px}
-.opt .tag{font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--lilac)}
-table{width:100%;border-collapse:collapse;margin:12px 0 0;border-radius:14px;overflow:hidden}
-th{font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);text-align:left;padding:10px 14px;background:rgba(27,74,77,.45)}
-td{padding:12px 14px;vertical-align:top;border-top:1px solid var(--river);color:var(--mist);font-size:15px}
-td:first-child{color:var(--mint);font-weight:600;width:34%}
-.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:16px 14px;border-top:1px solid var(--lilac);margin-top:0}
-.total span{color:var(--mist);font-size:14px}.total b{font:300 28px/1 'Unbounded',sans-serif;color:var(--lilac)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 22px;border:0;border-radius:14px;background:var(--lilac);color:var(--night);font:600 16px 'Inter Tight',sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 0 22px rgba(155,123,255,.5)}
-.btn.sec{background:transparent;color:var(--mint);border:1px solid var(--river);box-shadow:none}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
-.cta .btn{flex:1 1 220px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 0}
-.box{background:var(--card);border:1px solid var(--river);border-radius:16px;padding:16px 18px}
-.box h3{font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin:0 0 10px}
-.box p{margin:0 0 6px;color:var(--mist);font-size:15px}.box p b{color:var(--mint)}
-.foot{margin:22px 0 0;color:var(--dim);font-size:13px;text-align:center}
-.foot a{color:var(--lilac)}
-.state{padding:60px 16px;text-align:center;color:var(--mist)}
+body{margin:0;background:#fff;color:#111;font:16px/1.4 "Times New Roman",Times,serif;padding:0 0 40px}
+.sheet{max-width:860px;margin:0 auto;padding:0 16px}
+.banner{display:block;width:100%;aspect-ratio:6.8/1;height:auto;object-fit:cover;object-position:center;margin:14px 0 12px}
+h1{font-size:28px;letter-spacing:.06em;margin:0}
+.hd{display:flex;align-items:flex-end;gap:16px;margin-bottom:6px}.hd>*{width:50%}
+.meta p{margin:2px 0}
+h2{font-size:17px;margin:0 0 4px}
+.parties,.two{display:flex;gap:16px;margin:12px 0 8px}.parties>div,.two>div{width:50%}
+.parties p,.two p{margin:1px 0}
+.lead{margin:10px 0 6px}
+.note{border:1px solid #ccc;padding:10px 12px;margin:14px 0}
+.opt{margin:22px 0 0}
+.opt .tag{font-weight:bold;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+th{text-align:left;border-bottom:1.5px solid #111;padding:6px;font-size:15px}
+td{border-bottom:1px solid #ccc;padding:3px 6px;vertical-align:top;font-size:15px}
+td.i,th.i{width:50%} td.p,th.p{width:14%;text-align:right}
+.tl{display:flex;justify-content:flex-end;gap:30px;font-size:17px;padding:4px 6px}.tl span:last-child{min-width:100px;text-align:right}.disc{color:#0a6b3a;font-weight:bold}
+.total{display:flex;justify-content:flex-end;gap:30px;font-size:20px;font-weight:bold;border-top:1.5px solid #111;padding:8px 6px;margin-top:2px}.total span:last-child{min-width:100px;text-align:right}
+.vat{text-align:right;font-size:14px;color:#444;margin:0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border:0;border-radius:6px;background:#111;color:#fff;font:600 16px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.sec{background:#fff;color:#111;border:1px solid #111}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;justify-content:flex-end}
+.cta .btn{flex:1 1 220px;max-width:340px}
+.foot{margin:22px 0 0;color:#555;font-size:14px;text-align:center}
+.foot a{color:#111}
+.state{padding:60px 16px;text-align:center;color:#444}
 @media (max-width:640px){
- .parties,.two{grid-template-columns:1fr}
+ .hd,.parties,.two{flex-direction:column;gap:8px}.hd>*,.parties>div,.two>div{width:100%}
  table,tbody,tr,td{display:block;width:100%}thead{display:none}
- tr{border-top:1px solid var(--river);padding:10px 0}td{border:0;padding:2px 14px}td:first-child{width:100%}
+ tr{border-top:1px solid #ccc;padding:8px 0}td{border:0;padding:1px 6px}td.i,td:first-child{width:100%;font-weight:bold}td.p{display:none}
 }
 @media print{
- :root{color-scheme:light}
- body{background:#fff;color:#111}.banner{max-height:110px;width:auto;margin:0 auto}
- .party,.note,.box{background:#fff;border:1px solid #cfd8d6}.party p,.party p b,.meta,.meta b,td,td:first-child,.box p,.box p b,.lead,.total span{color:#111}
- th{background:#eef3f2;color:#444}.total b,.eyebrow,.opt .tag,.note b{color:#4b2fb3}.total{border-top:1px solid #4b2fb3}
- .cta,.foot a,.noprint{display:none!important}h1,.opt h2{color:#111}
- td{border-top:1px solid #dfe6e4}
+ @page{size:A4;margin:8mm 15mm}
+ body{font-size:10.5pt;padding:0}.sheet{max-width:none;padding:0}
+ .banner{margin:0 0 12px}h1{font-size:19pt}
+ td,th{font-size:9.5pt;padding:1.5px 6px}.noprint,.cta,.foot{display:none!important}
 }
 </style></head><body>
-<img class="banner" src="/brand/ds-header-banner-neon.png" alt="Digital Switch">
-<main class="wrap" id="app"><div class="state">Opening your quote…</div></main>
+<div class="sheet"><img class="banner" src="/brand/ds-header-banner-neon.png" alt="Digital Switch"><main id="app"><div class="state">Opening your quote…</div></main></div>
 <script>
 (function(){
 var ENDPOINT='https://script.google.com/macros/s/AKfycbxlYzHtwp5RsRfuzF2RxP04zKlj-0x_iBFvwuCXOV94xAv66Lyf-iaNbsYNK6ekP4n_/exec';
@@ -88,26 +78,30 @@ var PREMIUM=[
  ['Domain, email and hosting','Your .co.za domain with SSL, a professional email and hosting. Free for the first year'],
  ['Live within 24 hours','Your web app goes live within 24 hours of your final payment'],
  ['Unlimited revisions','Unlimited changes to words, photos and layout in your first month']];
-function table(rows){return '<table><thead><tr><th>Item</th><th>What\'s included</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'}).join('')+'</tbody></table>'}
-function payHref(q,k){var a=k==='premium'?q.prices.premium/2:q.prices.starter;return '/pay/?b='+encodeURIComponent(q.business)+'&a='+a+'&q='+encodeURIComponent(q.number)+'&p='+k}
+function table(rows){return '<table><thead><tr><th class="i">Item</th><th>What\'s included</th><th class="p">Price</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td class="i">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td class="p"></td></tr>'}).join('')+'</tbody></table>'}
+/* optional discount from the desk: q.discount = {total: 1999} replaces the Starter price and shows full price, discount and total */
+function amount(q,k){var d=q.discount&&Number(q.discount.total)>0?Number(q.discount.total):0; return k==='premium'?q.prices.premium:(d||q.prices.starter)}
+function payHref(q,k){var a=k==='premium'?q.prices.premium/2:amount(q,k);return '/pay/?b='+encodeURIComponent(q.business)+'&a='+a+'&q='+encodeURIComponent(q.number)+'&p='+k}
+function totals(q,k){
+  var full=k==='premium'?q.prices.premium:q.prices.starter, total=amount(q,k), h='';
+  if(total<full){var off=full-total, pct=Math.round(off/full*100); h+='<div class="tl"><span>Full price</span><span>'+money(full)+'</span></div><div class="tl disc"><span>'+pct+'% discount</span><span>-'+money(off)+'</span></div>'}
+  return h+'<div class="total"><span>Total (once-off)</span><span>'+money(total)+'</span></div><p class="vat">VAT included. No monthly fees.'+(k==='premium'?' 50% deposit, 50% before launch.':'')+'</p>'}
 function option(q,k,label,both){
-  var rows=k==='premium'?PREMIUM:STARTER, total=k==='premium'?q.prices.premium:q.prices.starter;
+  var rows=k==='premium'?PREMIUM:STARTER, total=amount(q,k);
   return '<section class="opt">'+(both?'<div class="tag">'+label+'</div>':'')+'<h2>'+(k==='premium'?'Custom web app for '+esc(q.business):'Custom website for '+esc(q.business))+'</h2>'+
    '<p class="lead">'+(k==='premium'?'Where your customers order and pay online, any time, on their phone or laptop. Your own .co.za domain, professional email and hosting are free for the first year.':'With your own .co.za domain, professional email and hosting, free for the first year.')+'</p>'+
-   table(rows)+
-   '<div class="total"><span>Total (ZAR) · Once-off, VAT included'+(k==='premium'?'. 50% deposit, 50% before launch':'')+'</span><b>'+money(total)+'</b></div>'+
-   '<div class="cta noprint"><a class="btn" href="'+payHref(q,k)+'">'+(k==='premium'?'Pay the 50% deposit · '+money(total/2):'Pay securely · '+money(total))+'</a></div></section>'}
+   table(rows)+totals(q,k)+
+   '<div class="cta noprint"><a class="btn" href="'+payHref(q,k)+'">'+(k==='premium'?'Pay the 50% deposit · '+money(q.prices.premium/2):'Pay securely · '+money(total))+'</a></div></section>'}
 function render(q){
   document.title='Quote '+q.number+' | Digital Switch';
-  var both=q.pkg==='both', h='<div class="eyebrow">Digital Switch</div><h1>Quotation</h1>'+
-   '<div class="meta"><span>Quotation number: <b>'+esc(q.number)+'</b></span><span>Date: <b>'+esc(q.date)+'</b></span></div>'+
-   '<div class="parties"><div class="party"><h2>Billed to</h2><p><b>'+esc(q.business)+'</b>'+(q.contact?'<br>'+esc(q.contact):'')+'</p></div>'+
-   '<div class="party"><h2>Service provider</h2><p><b>Digital Switch</b><br>hello@digitalswitch.co.za<br>digitalswitch.co.za · WhatsApp 076 129 3926</p></div></div>';
+  var both=q.pkg==='both', h='<div class="hd"><h1>QUOTATION</h1><div class="meta"><p><b>Quotation Number:</b> '+esc(q.number)+'</p><p><b>Quotation Date:</b> '+esc(q.date)+'</p></div></div>'+
+   '<div class="parties"><div><h2>Quoted To</h2><p>'+esc(q.business)+'</p>'+(q.contact?'<p>'+esc(q.contact)+'</p>':'')+'</div>'+
+   '<div><h2>Service Provider</h2><p>Digital Switch</p><p>hello@digitalswitch.co.za</p><p>digitalswitch.co.za · WhatsApp 076 129 3926</p></div></div>';
   if(both) h+='<div class="note"><b>Two ways to switch on.</b> Both include your own .co.za domain, professional email and hosting free for the first year, and we submit you to Google. <b>Starter</b> gets you found, and customers contact and order through WhatsApp. <b>Premium</b> lets customers order and pay on your site, so you wake up to payments. Choose the one that fits.</div>';
   h+=both?option(q,'starter','Option 1 · Starter',true)+option(q,'premium','Option 2 · Premium',true):option(q,q.pkg==='premium'?'premium':'starter','',false);
   var prem=q.pkg==='premium';
-  h+='<div class="two"><div class="box"><h3>Banking details</h3><p>Account holder: <b>Digital Switch</b></p><p>Bank: <b>GoTyme Bank</b></p><p>Branch code: <b>678910</b></p><p>Account number: <b>53002669108</b></p><p>Reference: <b>'+esc(q.number)+'</b></p></div>'+
-   '<div class="box"><h3>Delivery</h3><p>'+(both?'<b>Starter:</b> within 24 hours of payment your site goes live and you receive a brief of everything that has been done, with your details. <b>Premium:</b> we start building once your 50% deposit ('+money(q.prices.premium/2)+') is paid. When you are happy, you pay the other 50% and your web app goes live within 24 hours. Online payments switch on once your payment account is approved.':prem?'We start building once your 50% deposit ('+money(q.prices.premium/2)+') is paid. When you are happy, you pay the other 50% and your web app goes live within 24 hours, with a brief of all the work and your details. Online payments switch on once your payment account is approved. Send us your logo, photos and details as you have them.':'Within 24 hours of payment, your site goes live and you receive a brief with everything that has been done and all your details.')+'</p></div></div>'+
+  h+='<div class="two"><div><h2>Banking Details</h2><p>Account Holder: Digital Switch</p><p>Bank: GoTyme Bank</p><p>Branch Code: 678910</p><p>Account Number: 53002669108</p><p>Reference: '+esc(q.number)+'</p></div>'+
+   '<div><h2>Delivery</h2><p>'+(both?'<b>Starter:</b> within 24 hours of payment your site goes live and you receive a brief of everything that has been done, with your details. <b>Premium:</b> we start building once your 50% deposit ('+money(q.prices.premium/2)+') is paid. When you are happy, you pay the other 50% and your web app goes live within 24 hours. Online payments switch on once your payment account is approved.':prem?'We start building once your 50% deposit ('+money(q.prices.premium/2)+') is paid. When you are happy, you pay the other 50% and your web app goes live within 24 hours, with a brief of all the work and your details. Online payments switch on once your payment account is approved. Send us your logo, photos and details as you have them.':'Within 24 hours of payment, your site goes live and you receive a brief with everything that has been done and all your details.')+'</p></div></div>'+
    '<div class="cta noprint" style="margin-top:22px"><button class="btn sec" onclick="window.print()">Save or print as PDF</button><a class="btn sec" href="https://wa.me/27761293926?text='+encodeURIComponent('Hi Digital Switch, I have a question about quote '+q.number+' for '+q.business+'.')+'">Ask a question on WhatsApp</a></div>'+
    '<p class="foot">Questions? <a href="mailto:hello@digitalswitch.co.za">hello@digitalswitch.co.za</a> · <a href="/terms/">Client terms</a></p>';
   app.innerHTML=h;
