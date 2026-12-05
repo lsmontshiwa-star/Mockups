@@ -36,6 +36,7 @@ em,.it{font-family:var(--d);font-style:italic;font-weight:400}
 .rail a{display:flex;gap:14px;opacity:.45;transition:opacity .4s}
 .rail a b{font:400 13px var(--d);font-style:italic;width:22px}
 .rail a.on{opacity:1}
+.rail{transition:opacity .5s}body.end .rail{opacity:0;pointer-events:none}
 
 /* 1 hero: stars, gold geometry, a window into the painting that opens as you scroll */
 .hero{height:260svh;position:relative}
@@ -59,7 +60,7 @@ em,.it{font-family:var(--d);font-style:italic;font-weight:400}
 @keyframes up{to{transform:none}}
 .ht .sub{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:20px;opacity:0;animation:fade 1.4s .9s forwards}
 @keyframes fade{to{opacity:1}}
-.ht .sub p{font:400 clamp(17px,1.5vw,21px)/1.4 var(--d);font-style:italic;color:var(--gold2)}
+.ht .sub p{font:400 clamp(19px,1.7vw,24px)/1.4 var(--d);font-style:italic;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.95),0 0 40px rgba(0,0,0,.8)}
 .ht .btns{display:flex;gap:10px;pointer-events:auto;flex-wrap:wrap;justify-content:center}
 .b{display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 24px;border-radius:999px;font:500 14px var(--t);letter-spacing:.01em;transition:transform .5s var(--ease),background .3s,color .3s}
 .b.g{background:var(--gold);color:var(--ink)}.b.g:hover{background:var(--gold2)}
@@ -412,7 +413,7 @@ function frame(now){
     ht.style.opacity=(1-ss(0,.3,hp)).toFixed(3);ht.style.transform='translateY('+(-ss(0,.3,hp)*60).toFixed(1)+'px)';
     cue.style.opacity=(1-ss(0,.1,hp))*.7;
     ht2.style.opacity=ss(.65,.85,hp).toFixed(3);
-    document.body.classList.toggle('hide-fab',y<vh*.6||y+vh>document.documentElement.scrollHeight-vh*.6);
+    var endz=y+vh>document.documentElement.scrollHeight-vh*.6;document.body.classList.toggle('hide-fab',y<hero.offsetHeight-vh*.6||endz);document.body.classList.toggle('end',endz);
     /* welcome words */
     var r=say.getBoundingClientRect(),q=ss(vh*.85,vh*.25,r.top+r.height*.5);var on=Math.round(q*words.length);
     for(var j=0;j<words.length;j++)words[j].classList.toggle('on',j<on);
@@ -436,13 +437,13 @@ $$('.r').forEach(function(el){if(/shot=1/.test(location.search))el.classList.add
 /* Voice of Deliverance orbs: real messages from the YouTube channel */
 var P='https://upload.wikimedia.org/wikipedia/commons/thumb/';
 var ORBS=[
- ['You cannot be anointed and be ordinary','Short message',P+'b/b5/Transfigurazione_%28Raffaello%29_September_2015-1a.jpg/640px-Transfigurazione_%28Raffaello%29_September_2015-1a.jpg'],
- ['The blessings of obedience','Full sermon · 52 min',P+'9/9c/Carl_Bloch_-_The_Sermon_on_the_Mount.jpg/640px-Carl_Bloch_-_The_Sermon_on_the_Mount.jpg'],
- ['Those who gather against you shall scatter','Short message',P+'f/f3/Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg/640px-Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg'],
+ ['You cannot be anointed and be ordinary','Short message',P+'b/b5/Transfigurazione_%28Raffaello%29_September_2015-1a.jpg/960px-Transfigurazione_%28Raffaello%29_September_2015-1a.jpg'],
+ ['The blessings of obedience','Full sermon · 52 min',P+'9/9c/Carl_Bloch_-_The_Sermon_on_the_Mount.jpg/960px-Carl_Bloch_-_The_Sermon_on_the_Mount.jpg'],
+ ['Those who gather against you shall scatter','Short message',P+'f/f3/Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg/960px-Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg'],
  ['You are a royal priesthood','Short message',P+'4/4a/Raphaels_Disputation_of_the_Holy_Sacrament.jpg/960px-Raphaels_Disputation_of_the_Holy_Sacrament.jpg'],
  ['Greater miracles ahead of you','Short message',P+'9/95/Adoration_of_the_shepherds%2C_by_Gerard_van_Honthorst.jpg/960px-Adoration_of_the_shepherds%2C_by_Gerard_van_Honthorst.jpg'],
  ['God is giving you the anointing to rule','Short message',P+'5/5b/Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg/960px-Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg'],
- ['Prophetic declaration','Apostle Evans O. Samuel',P+'9/93/Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg/640px-Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg']];
+ ['Prophetic declaration','Apostle Evans O. Samuel',P+'9/93/Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg/960px-Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg']];
 var YT='https://www.youtube.com/@APOSTLEAMBEVANSSAMUEL/videos';
 var html=ORBS.concat(ORBS).map(function(o){return '<a class="orb" href="'+YT+'" target="_blank" rel="noopener"><div class="c"><img src="'+o[2]+'" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><h4>'+o[0]+'</h4><span>'+o[1]+'</span></a>'}).join('');
 $('#orbs').innerHTML=html;
