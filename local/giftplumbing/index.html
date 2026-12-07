@@ -112,6 +112,17 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
 .cmp .h svg{width:24px}
 .cmp .t{position:absolute;top:12px;padding:7px 9px;border-radius:5px;background:var(--k);color:#fff}
 .cmp .t.a{left:12px}.cmp .t.b{right:12px;background:var(--r)}
+.cmp img{transition:opacity .5s}.cmp.sw img{opacity:0}
+.bsw{display:flex;gap:8px;margin-top:3vh}
+.bsw button{font:600 11px/1.2 var(--f);letter-spacing:.02em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:5px;padding:9px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .3s,border-color .3s,color .3s}
+.bsw button:hover{border-color:rgba(255,255,255,.5)}
+.bsw button.on{background:var(--r);border-color:var(--r)}
+.bsw .bv{display:none}.bsw svg{width:10px;height:10px}
+.wt{position:relative;display:block;margin-top:3vh;height:min(26vh,230px);aspect-ratio:9/16;overflow:hidden;cursor:zoom-in;background:#1a1a1a}
+.wt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.wt:hover video{transform:scale(1.05)}
+.wt .sm{white-space:nowrap;position:absolute;left:0;bottom:0;background:var(--k);color:#fff;padding:7px 9px;display:flex;align-items:center;gap:6px}
+.wt svg{width:9px;height:9px}
 .ba .rr{align-self:end;justify-self:end;margin-bottom:96px;text-align:right;display:flex;flex-direction:column;gap:22px}
 .ba .rr b{display:block;font-size:min(4.4vw,8vh);color:var(--r)}
 
@@ -221,9 +232,11 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
   .hl{top:92px}.hl h1{font-size:5.4vw;max-width:20ch}
   .wk .hd{flex-direction:column;align-items:flex-start;gap:8px}.wk .hd p{display:none}.wk h2{font-size:9.6vw}
   .ba{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:2vh;padding-top:86px;justify-items:center;padding-bottom:90px}
-  .ba h2{font-size:10vw;text-align:center}.ba h2 em{display:inline}
-  .ba .l p,.ba .rr{display:none}
-  .cmp{height:auto;width:min(86vw,calc((100svh - 230px) * .75))}
+  .ba h2{font-size:10vw;text-align:center}.ba h2 em{display:block}
+  .ba .l p,.ba .rr,.wt{display:none}
+  .ba .l{display:flex;flex-direction:column;align-items:center}
+  .bsw{margin-top:1.6vh;justify-content:center}.bsw .bv{display:inline-flex}
+  .cmp{height:auto;width:min(86vw,calc((100svh - 300px) * .75))}
   .sv{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;padding-top:86px;padding-bottom:90px;gap:2vh;align-items:start}
   .sv .pic{height:28svh;width:auto;justify-self:start}
   .sv .rt{height:auto}
@@ -311,7 +324,7 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
 
 <!-- 2 BEFORE / AFTER -->
 <section class="pg ba" id="ba">
-  <div class="l"><div class="sm" style="color:var(--r);margin-bottom:2vh">(01) Before / after</div><h2 class="U">Same shower.<em>One job.</em></h2><p>Floral wallpaper and an old panel out. Marble tile, new glass and a pebble floor in. Drag the handle.</p></div>
+  <div class="l"><div class="sm" style="color:var(--r);margin-bottom:2vh">(01) Before / after</div><h2 class="U">Same room. <em>One job.</em></h2><p>Beige tile, a dated screen and an old basin out. Marble tile, black fittings, a framed glass screen and a wall-hung toilet in.</p><div class="bsw" id="bsw"><button class="on" data-p="0">Shower</button><button data-p="1">Bathroom</button><button class="bv" id="bv"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>Video</button></div><a class="wt" id="wt" href="img/walkthrough.mp4" aria-label="Watch the finished bathroom"><video muted loop playsinline preload="none" poster="img/walkthrough-poster.webp" src="img/walkthrough.mp4"></video><span class="sm"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>0:48</span></a></div>
   <div class="cmp" id="cmp"><img id="bi1" alt="Before: the old shower"><img class="af" id="bi2" alt="After: the new marble shower"><span class="t a sm">Before</span><span class="t b sm">After</span><div class="h"><b><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></b></div></div>
   <div class="rr"><div><b class="U">24/7</b><span class="sm">Call-outs, day or night</span></div><div><b class="U">4 ★</b><span class="sm">Google rating</span></div></div>
   <div class="shade"></div>
@@ -384,7 +397,7 @@ var POS=function(i){return G+M[i].u+'=w700-k-no'};
 var FB=function(n){return 'img/fb-'+n+'.jpg'};
 var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))},ss=function(a,b,x){x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 var bd=document.body,lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbv=lb.querySelector('video'),gal=document.getElementById('gal');
-function zoom(src,isv){lb.classList.toggle('v',!!isv);if(isv){lbv.src=src;lbv.play().catch(function(){})}else{lbv.pause();lbi.src=src}lb.classList.add('on')}
+function zoom(src,isv,snd){lb.classList.toggle('v',!!isv);if(isv){lbv.muted=!snd;lbv.src=src;lbv.play().catch(function(){})}else{lbv.pause();lbi.src=src}lb.classList.add('on')}
 lb.onclick=function(e){if(e.target===lbv)return;lb.classList.remove('on');lbv.pause()};
 addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('on');lbv.pause();gal.classList.remove('on');bd.classList.remove('mo')}});
 
@@ -413,7 +426,13 @@ function layoutCF(){var vw=innerWidth,mob=vw<=860;var hl=document.querySelector(
 var word=document.getElementById('word');'GIFT PLUMBING'.split('').forEach(function(c,i){var sp=document.createElement('span');if(c===' '){sp.className='gap'}else sp.textContent=c;sp.style.animationDelay=(.35+i*.045)+'s';word.appendChild(sp)});
 document.getElementById('gift').src='https://gift-plumbing-services.vercel.app/uploads/gf11.webp';
 /* before / after */
-document.getElementById('bi1').src=IMG(56,1500);document.getElementById('bi2').src=IMG(25,1500);
+var BAP=[['img/ba-shower-before.webp','img/ba-shower-after.webp','shower'],['img/ba-bath-before.webp','img/ba-bath-after.webp','bathroom']],bi1=document.getElementById('bi1'),bi2=document.getElementById('bi2'),bp=0;
+function setBA(n){bi1.src=BAP[n][0];bi2.src=BAP[n][1];bi1.alt='Before: the old '+BAP[n][2];bi2.alt='After: the new marble '+BAP[n][2]}
+setBA(0);BAP.forEach(function(p){new Image().src=p[0];new Image().src=p[1]});
+[].forEach.call(document.querySelectorAll('#bsw [data-p]'),function(b){b.onclick=function(){var n=+b.dataset.p;if(n===bp)return;bp=n;[].forEach.call(document.querySelectorAll('#bsw [data-p]'),function(x){x.classList.toggle('on',x===b)});var c=document.getElementById('cmp');c.classList.add('sw');setTimeout(function(){setBA(n);c.classList.remove('sw');sweep()},500)}});
+function playWT(e){if(e)e.preventDefault();zoom('img/walkthrough.mp4',true,true)}
+document.getElementById('wt').onclick=playWT;document.getElementById('bv').onclick=playWT;
+(function(){var v=document.querySelector('#wt video');if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&innerWidth>860){v.preload='auto';v.play().catch(function(){})}else v.pause()})}).observe(v)})();
 var cmp=document.getElementById('cmp'),done=false,drag=false;
 function mv(e){var r=cmp.getBoundingClientRect();cmp.style.setProperty('--x',clamp((e.clientX-r.left)/r.width*100,2,98)+'%')}
 cmp.addEventListener('pointerdown',function(e){drag=true;done=true;cmp.setPointerCapture(e.pointerId);mv(e)});
@@ -433,11 +452,12 @@ var auto=setInterval(function(){var r=document.getElementById('sv').getBoundingC
 function fitWord(){word.style.setProperty('--wf','100px');var w=word.lastChild.getBoundingClientRect().right-word.firstChild.getBoundingClientRect().left,av=innerWidth-2*Math.max(16,Math.min(40,innerWidth*.026));var f=100*av/w;if(innerWidth>860)f=Math.min(f,innerHeight*.26);word.style.setProperty('--wf',f+'px');layoutCF()}
 fitWord();addEventListener('resize',fitWord);if(document.fonts)document.fonts.ready.then(fitWord);
 /* gallery */
-var ALL=[];M.forEach(function(m,i){if(i===0||i===65||i===22)return;ALL.push(m.v?{v:i}:{i:i})});['355052757411224','639892185593945','685464541036709'].forEach(function(f){ALL.push({f:f})});
+var ALL=[{s:'img/ba-bath-after2.webp'},{s:'img/ba-shower-after.webp'},{s:'img/ba-basin.webp'},{s:'img/ba-bath-after.webp'}];M.forEach(function(m,i){if(i===0||i===65||i===22)return;ALL.push(m.v?{v:i}:{i:i})});['355052757411224','639892185593945','685464541036709'].forEach(function(f){ALL.push({f:f})});
 document.getElementById('gcnt').textContent=ALL.length;
 var grid=document.getElementById('grid'),built=false;
 function buildGal(){if(built)return;built=true;ALL.forEach(function(a){var f=document.createElement('figure');var full,isv=false;
  if(a.v!=null){f.innerHTML='<video muted loop playsinline autoplay preload="none" poster="'+POS(a.v)+'" src="'+VID(a.v,'m18')+'"></video>';full=VID(a.v,'m37');isv=true}
+ else if(a.s){f.innerHTML='<img loading="lazy" alt="Gift Plumbing bathroom renovation" src="'+a.s+'">';full=a.s}
  else if(a.f){f.innerHTML='<img loading="lazy" alt="Gift Plumbing job" src="'+FB(a.f)+'">';full=FB(a.f)}
  else{f.innerHTML='<img loading="lazy" alt="Gift Plumbing job" src="'+IMG(a.i,600)+'">';full=IMG(a.i,2400)}
  f.onclick=function(){zoom(full,isv)};grid.appendChild(f)})}
