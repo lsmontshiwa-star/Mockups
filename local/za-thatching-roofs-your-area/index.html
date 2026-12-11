@@ -295,6 +295,30 @@ body.top .fab,body.end .fab{opacity:0;transform:translateY(20px);pointer-events:
 @media (max-width:860px){.row.hide-m{display:flex}}
 @media (max-height:760px) and (min-width:861px){.hero p.l{display:none}.hero .tag{margin-bottom:clamp(14px,2.6vh,24px)}}
 @media (max-height:700px) and (max-width:860px){.hero p.l{display:none}.hero .tag{margin-bottom:16px}}
+
+/* phone pages: every page fills the screen exactly, no chin (11 Dec 2026) */
+.pgA,.pgB{display:contents}
+@media (max-width:860px){
+ html{scroll-snap-type:y proximity}
+ .hero,.storm,.pgA,.pgB,.quote{scroll-snap-align:start}
+ @supports (height:100lvh){
+  .hero{height:100lvh}
+  .storm .pin{height:100lvh}
+  .storm .steps{bottom:auto;top:76px}
+ }
+ .storm{height:300svh}
+ .storm .steps{bottom:auto;top:76px}
+ .work{padding:0}
+ .pgA,.pgB{display:flex;flex-direction:column;height:100svh;padding:84px 0 84px;overflow:hidden}
+ @supports (height:100lvh){.pgA,.pgB{height:100lvh;padding-bottom:calc(84px + 100lvh - 100svh)}}
+ .pgA .hd{margin-bottom:18px}
+ .pgA .cmp{flex:1;min-height:0;aspect-ratio:auto!important;margin:0 var(--pad)}
+ .pgB{justify-content:center}
+ .pgB .ask{margin:0 var(--pad) 18px}
+ .pgB .card{width:min(72vw,calc((100svh - 300px) * .75))}
+ .quote{min-height:calc(100svh - 48px)}
+ @supports (height:100lvh){.quote{min-height:calc(100lvh - 48px);padding-bottom:calc(12px + 100lvh - 100svh)}}
+}
 </style>
 <script defer src="/assets/ds-analytics.js" id="ds-analytics"></script>
 <!-- ds-og -->
@@ -360,13 +384,16 @@ body.top .fab,body.end .fab{opacity:0;transform:translateY(20px);pointer-events:
 </div>
 
 <section class="work" id="work">
+<div class="pgA">
   <div class="hd"><h2 class="r">Old grass out.<br><em>New thatch in.</em></h2><p class="r" style="--dl:1">One of our re-thatching jobs, halfway through: tired grey thatch on the lapa, fresh golden grass going onto the main roof.</p></div>
   <figure class="cmp one r" id="cmp" style="--dl:2">
     <img src="img/rethatch.webp" alt="The Thatching Roofs team re-thatching a lapa beside a pool, with bundles of new thatching grass on the ground" loading="lazy">
     <span class="lb a">Old thatch</span><span class="lb c">New thatch</span>
   </figure>
+</div><div class="pgB">
 <div class="ask"><h3 class="r">What does your thatch need? Tap the one that's you.</h3></div>
   <div class="band r" id="band" style="--dl:2"><div class="track" id="track"><button class="card" type="button" data-msg="My thatch roof is leaking or thin in places. Can you take a look?" data-chip="Leak"><img src="img/patch-s.webp" alt="A thatcher patching a lapa roof from a ladder" loading="lazy" draggable="false"><span>Leaking or thin?<i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></span></button><button class="card" type="button" data-msg="I would like fire-retardant treatment on my thatch roof. Can you quote?" data-chip="Fire retardant"><img src="img/spray-s.webp" alt="Fire retardant being sprayed onto a lapa" loading="lazy" draggable="false"><span>Fire retardant?<i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></span></button><button class="card" type="button" data-msg="Our thatch is old and grey. What would a re-thatch cost?" data-chip="Re-thatch"><img src="img/rethatch-s.webp" alt="Re-thatching a lapa with new grass" loading="lazy" draggable="false"><span>Time to re-thatch?<i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></span></button><button class="card" type="button" data-msg="I am planning a new thatch roof. Can we talk about it?" data-chip="New thatch roof"><img src="img/house.webp" alt="A new thatch roof on a double-storey home" loading="lazy" draggable="false"><span>New thatch roof?<i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></span></button><button class="card" type="button" data-msg="Our lapa needs work. Can you come and look?" data-chip="Lapa"><img src="img/lapa-s.webp" alt="A round thatched lapa" loading="lazy" draggable="false"><span>Lapa needs work?<i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></span></button><button class="card" type="button" data-msg="Our thatch needs patching and brushing. Can you quote?" data-chip="Patching"><img src="img/patch-s.webp" alt="Thatch being brushed and patched" loading="lazy" draggable="false"><span>Patching &amp; brushing?<i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></span></button></div></div>
+</div>
 </section>
 
 

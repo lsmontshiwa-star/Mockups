@@ -276,6 +276,27 @@ body.top .fab,body.end .fab,body.cover .fab{opacity:0;transform:translateY(20px)
   footer{font-size:11px;gap:8px;padding-top:10px}footer .dsby{display:none}
   .gal .gg{columns:2 140px;column-gap:8px}.gi{margin-bottom:8px;border-radius:12px}
 }
+
+/* phone pages: every page fills the screen exactly, no chin (11 Dec 2026) */
+@media (max-width:860px){
+ html{scroll-snap-type:y proximity}
+ .hero,.storm,.ba,.layer,.work,.quote{scroll-snap-align:start}
+ .storm{height:300svh}
+ .layer{height:200svh}
+ .storm .steps{bottom:auto;top:70px}
+ .storm h2{font-size:40px}
+ .ba .cmp{aspect-ratio:1/1}
+ .work{min-height:calc(100svh + 28px)}
+ .hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,17,0) 38%,rgba(11,14,17,.7) 100%);pointer-events:none}
+ @supports (height:100lvh){
+  .hero{height:100lvh}
+  .storm .pin,.layer .pin{height:100lvh}
+  .ba{min-height:100lvh}.work{min-height:calc(100lvh + 28px)}
+  .ba{padding-bottom:calc(90px + 100lvh - 100svh)}
+  .work{padding-bottom:calc(26px + 100lvh - 100svh)}
+  .quote{min-height:calc(100lvh - var(--fh,0px));padding-bottom:calc(14px + 100lvh - 100svh)}
+ }
+}
 </style>
 <!-- ds-og -->
 <meta property="og:type" content="website">
