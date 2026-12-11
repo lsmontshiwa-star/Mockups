@@ -1,458 +1,561 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<title>Christ And His Church Ministries Int'l · Selby, Johannesburg</title>
-<meta name="description" content="Christ And His Church Ministries International, founded by Apostle Amb. Evans O. Samuel. 39 Webber Street, Selby, Johannesburg. Worship with us and see God in action.">
-<meta name="theme-color" content="#0b0a08">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap">
+<title>Christ And His Church Ministries International · Selby, Johannesburg</title>
+<meta name="description" content="Christ And His Church Ministries International, led by Apostle Amb. Evans O. Samuel. A house of deliverance, prophecy and the Word at 39 Webber Street, Selby, Johannesburg.">
+<meta name="theme-color" content="#0d0b09">
+<!-- ds-og -->
+<meta property="og:title" content="Christ And His Church Ministries International">
+<meta property="og:description" content="A house of deliverance, prophecy and the Word in Selby, Johannesburg. There is a seat saved for you.">
+<meta property="og:image" content="https://digitalswitch.co.za/local/christandhischurch/og2.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /ds-og -->
+<link rel="preload" href="fonts/cg-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pinyon.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--ink:#0b0a08;--ink2:#161411;--gold:#c9a24a;--gold2:#e8cf8f;--cream:#f2ede2;--cream2:#e7dfcf;--wine:#5c1a22;--mute:#8a8170;
---d:'Instrument Serif',Georgia,serif;--t:'Inter Tight',system-ui,sans-serif;--pad:clamp(20px,4.4vw,64px);--ease:cubic-bezier(.16,1,.3,1)}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cg-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cg-500i.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Pinyon Script";src:url(fonts/pinyon.woff2) format("woff2");font-weight:400;font-display:swap}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+
+/* ONE TYPE SCALE: every text role uses one of these, nothing else */
+:root{
+ --serif:"Cormorant Garamond",Georgia,serif;--sans:Jost,"Helvetica Neue",Arial,sans-serif;--script:"Pinyon Script",cursive;
+ --t-display:clamp(54px,7.2vw,124px);
+ --t-h2:clamp(40px,4.4vw,70px);
+ --t-h3:clamp(24px,1.9vw,30px);
+ --t-body:17px;
+ --t-btn:14px;
+ --t-nav:13px;
+ --t-label:12px;
+ --t-cap:13px;
+ --night:#0d0b09;--ink:#15110d;--cream:#f4ede0;--dark:#1d1813;--gold:#c9a45c;--gold2:#e8cf98;--goldd:#94702f;
+ --mute:rgba(244,237,224,.7);--muted:rgba(29,24,19,.72);
+ --px:clamp(24px,7vw,128px);--pt:118px;
+ --ease:cubic-bezier(.2,.8,.2,1);
+}
+@media (max-width:760px){:root{--t-body:16px;--pt:92px}}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--ink);color:var(--cream);font:400 16px/1.6 var(--t);letter-spacing:-.005em;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+html{scrollbar-width:none;-webkit-text-size-adjust:100%}
+html::-webkit-scrollbar{display:none}
+body{background:var(--night);color:var(--cream);font:400 var(--t-body)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
-::selection{background:var(--gold);color:var(--ink)}
-.k{font:500 11px/1.2 var(--t);letter-spacing:.22em;text-transform:uppercase}
-.serif{font-family:var(--d);font-weight:400}
-em,.it{font-family:var(--d);font-style:italic;font-weight:400}
-
-/* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--pad);mix-blend-mode:difference;color:#fff}
-.nav .br{display:flex;align-items:center;gap:12px;font:500 13px/1.1 var(--t);letter-spacing:.02em}
-.nav .br svg{width:26px;height:26px}
-.nav .br small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin-top:3px}
-.nav .lk{display:flex;gap:28px;font:400 13px var(--t)}
-.nav .lk a{opacity:.8;transition:opacity .3s}.nav .lk a:hover{opacity:1}
-.nav .cta{padding:10px 18px;border:1px solid currentColor;border-radius:999px;font:500 13px var(--t);transition:background .3s,color .3s}
-.nav .cta:hover{background:#fff;color:#000}
-.rail{position:fixed;left:var(--pad);bottom:28px;z-index:49;display:flex;flex-direction:column;gap:4px;font:400 12px/1.3 var(--t);mix-blend-mode:difference;color:#fff}
-.rail a{display:flex;gap:14px;opacity:.45;transition:opacity .4s}
-.rail a b{font:400 13px var(--d);font-style:italic;width:22px}
-.rail a.on{opacity:1}
-.rail{transition:opacity .5s}body.end .rail{opacity:0;pointer-events:none}
-
-/* 1 hero: stars, gold geometry, a window into the painting that opens as you scroll */
-.hero{height:260svh;position:relative}
-.hero .st{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#17130d 0%,#0b0a08 60%)}
-#stars{position:absolute;inset:0;width:100%;height:100%}
-.geo{position:absolute;left:50%;top:50%;width:min(150vh,150vw);height:min(150vh,150vw);transform:translate(-50%,-50%);pointer-events:none}
-.geo *{fill:none;stroke:var(--gold);stroke-width:.6;vector-effect:non-scaling-stroke}
-.geo .draw{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw 3.2s var(--ease) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.geo .spin{transform-origin:50% 50%;animation:spin 140s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.win{position:absolute;left:50%;top:50%;width:var(--ww,min(34vh,30vw));height:var(--wh,min(52vh,46vw));transform:translate(-50%,-50%);border-radius:999px 999px 0 0;overflow:hidden;will-change:width,height,border-radius;box-shadow:0 0 0 1px rgba(201,162,74,.55),0 0 80px rgba(201,162,74,.12)}
-.win img{position:absolute;left:50%;top:50%;height:100%;width:auto;max-width:none;min-width:100%;transform:translate(-50%,-50%) scale(var(--ws,1.25));object-fit:cover}
-.win:after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,transparent 40%,rgba(11,10,8,.55));opacity:var(--wv,1)}
-.ht{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;padding:0 var(--pad)}
-.ht h1{font:400 clamp(56px,11.5vw,200px)/.86 var(--d);letter-spacing:-.02em;color:var(--cream);text-shadow:0 10px 60px rgba(0,0,0,.6)}
-.ht h1 em{color:var(--gold2)}
-.ht h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
-.ht h1 .l>span{display:inline-block;transform:translateY(105%);animation:up 1.4s var(--ease) forwards}
-.ht h1 .l:nth-child(2)>span{animation-delay:.14s}
-@keyframes up{to{transform:none}}
-.ht .sub{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:20px;opacity:0;animation:fade 1.4s .9s forwards}
-@keyframes fade{to{opacity:1}}
-.ht .sub p{font:400 clamp(19px,1.7vw,24px)/1.4 var(--d);font-style:italic;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.95),0 0 40px rgba(0,0,0,.8)}
-.ht .btns{display:flex;gap:10px;pointer-events:auto;flex-wrap:wrap;justify-content:center}
-.b{display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 24px;border-radius:999px;font:500 14px var(--t);letter-spacing:.01em;transition:transform .5s var(--ease),background .3s,color .3s}
-.b.g{background:var(--gold);color:var(--ink)}.b.g:hover{background:var(--gold2)}
-.b.o{border:1px solid rgba(232,207,143,.45);color:var(--cream)}.b.o:hover{background:rgba(232,207,143,.1)}
-.b:hover{transform:translateY(-2px)}
-.b svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
-.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--gold2);opacity:.7}
-.cue i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:cue 2.4s ease-in-out infinite;transform-origin:top}
-@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-.ht2{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(30px,7vh,80px);display:flex;justify-content:space-between;align-items:flex-end;gap:30px;opacity:0;pointer-events:none}
-.ht2 p{max-width:30ch;font:400 clamp(24px,2.6vw,40px)/1.1 var(--d);color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6)}
-.ht2 small{font:400 11px/1.4 var(--t);letter-spacing:.06em;color:rgba(255,255,255,.75);text-align:right;max-width:28ch}
-
-/* 2 welcome statement (cream) */
-.cr{background:var(--cream);color:var(--ink)}
-.wel{position:relative;padding:clamp(110px,18vh,200px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);gap:clamp(24px,4vw,70px)}
-.wel .k{color:var(--wine);padding-top:14px}
-.wel h2{font:400 clamp(36px,5vw,84px)/1.02 var(--d);letter-spacing:-.015em}
-.wel h2 .w{opacity:.12;transition:opacity .6s}
-.wel h2 .w.on{opacity:1}
-.wel h2 em{color:var(--wine)}
-.wel .cols{grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,48px);margin-top:clamp(40px,7vh,80px);border-top:1px solid rgba(11,10,8,.16);padding-top:26px}
-.wel .cols b{display:block;font:400 26px/1 var(--d);font-style:italic;color:var(--wine);margin-bottom:10px}
-.wel .cols p{font-size:15px;color:#3b362e}
-
-/* 3 the Apostle */
-.ap{position:relative;padding:clamp(100px,16vh,180px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,6vw,110px);align-items:center;overflow:hidden}
-.ap:before{content:"";position:absolute;left:-10%;top:10%;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(closest-side,rgba(201,162,74,.16),transparent);pointer-events:none}
-.ap .fr{position:relative;justify-self:center;width:min(420px,80vw);aspect-ratio:3/4;border-radius:999px 999px 6px 6px;padding:10px;background:linear-gradient(160deg,#e8cf8f,#8a6a24 40%,#e8cf8f 60%,#7a5a1a);box-shadow:0 40px 100px -30px rgba(201,162,74,.35)}
-.ap .fr .in{position:relative;width:100%;height:100%;border-radius:999px 999px 2px 2px;overflow:hidden;background:#f4f2ee}
-.ap .fr img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.08);transition:transform 1.6s var(--ease)}
-.ap .fr:hover img{transform:scale(1.12)}
-.ap .fr .tag{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);white-space:nowrap;padding:9px 16px;border-radius:999px;background:var(--ink);border:1px solid rgba(201,162,74,.5);color:var(--gold2)}
-.ap h2{font:400 clamp(44px,5.6vw,92px)/.95 var(--d);letter-spacing:-.02em;margin:18px 0 26px}
-.ap h2 em{color:var(--gold2)}
-.ap .k{color:var(--gold)}
-.ap p{max-width:46ch;color:#cfc6b4;margin-bottom:14px}
-.ap blockquote{margin-top:30px;padding-left:22px;border-left:1px solid var(--gold);font:400 clamp(24px,2.4vw,34px)/1.15 var(--d);font-style:italic;color:var(--cream)}
-.ap blockquote small{display:block;margin-top:10px;font:500 11px var(--t);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
-
-/* 4 gallery walk: four pillars as framed paintings, horizontal */
-.walk{position:relative;height:420svh;background:var(--ink2)}
-.walk .st{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.walk .hd{position:absolute;left:var(--pad);top:clamp(88px,13vh,120px);right:var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
-.walk .hd h2{font:400 clamp(34px,4vw,64px)/1 var(--d)}
-.walk .hd h2 em{color:var(--gold2)}
-.walk .hd .k{color:var(--gold)}
-.walk .ct{font:400 13px var(--t);color:var(--mute)}
-.walk .ct b{color:var(--gold2);font-weight:500}
-.track{display:flex;gap:clamp(30px,6vw,110px);padding:0 var(--pad) 0 calc(50vw - min(19vw,190px));margin-top:clamp(60px,9vh,90px);will-change:transform}
-.pc{flex:none;display:grid;grid-template-columns:auto minmax(0,320px);gap:clamp(20px,3vw,44px);align-items:end}
-.pc .pf{position:relative;height:min(58vh,560px);aspect-ratio:var(--ar,4/5);padding:12px;background:linear-gradient(150deg,#e8cf8f,#7a5a1a 35%,#d9b968 55%,#6a4c14);box-shadow:0 50px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.6) inset;transform:perspective(1200px) rotateY(var(--ry,0deg));transition:transform .9s var(--ease)}
-.pc .pf:after{content:"";position:absolute;inset:12px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.5),inset 0 0 40px rgba(0,0,0,.45);pointer-events:none}
-.pc .pf img{width:100%;height:100%;object-fit:cover;background:#1d1a15}
-.pc .n{font:400 clamp(60px,7vw,110px)/.8 var(--d);font-style:italic;color:var(--gold)}
-.pc h3{font:400 clamp(30px,3vw,46px)/1 var(--d);margin:14px 0 12px}
-.pc p{font-size:15px;color:#bdb4a2;max-width:32ch}
-.pc small{display:block;margin-top:18px;font:400 11px/1.4 var(--t);color:var(--mute);letter-spacing:.02em}
-.walk .bar{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(26px,5vh,46px);height:1px;background:rgba(201,162,74,.2)}
-.walk .bar i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(var(--p,0))}
-
-/* 5 see God in action: their photos */
-.act{position:relative;padding:clamp(100px,15vh,170px) var(--pad) clamp(80px,12vh,140px);overflow:hidden}
-.act .k{color:var(--wine)}
-.act h2{font:400 clamp(48px,8vw,140px)/.9 var(--d);letter-spacing:-.025em;margin-top:14px;position:relative;z-index:2}
-.act h2 em{color:var(--wine)}
-.act .grid{display:grid;grid-template-columns:1.15fr .85fr .9fr;gap:clamp(12px,1.6vw,22px);margin-top:clamp(-40px,-3vw,-20px);align-items:start}
-.act figure{position:relative;overflow:hidden;border-radius:4px;will-change:transform}
-.act figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
-.act figure:hover img{transform:scale(1.05)}
-.act figure:nth-child(1){aspect-ratio:4/3;margin-top:clamp(90px,12vw,170px)}
-.act figure:nth-child(2){aspect-ratio:4/5}
-.act figure:nth-child(3){aspect-ratio:3/4;margin-top:clamp(140px,16vw,240px)}
-.act figcaption{position:absolute;left:12px;bottom:12px;padding:7px 12px;border-radius:999px;background:rgba(242,237,226,.88);font:500 11px var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
-.act .note{max-width:38ch;margin-top:30px;color:#3b362e}
-
-/* 6 Voice of Deliverance: orbs */
-.vod{position:relative;padding:clamp(100px,15vh,160px) 0 clamp(80px,12vh,130px);overflow:hidden}
-.vod .hd{padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:end}
-.vod h2{font:400 clamp(44px,6vw,104px)/.92 var(--d);letter-spacing:-.02em;margin-top:14px}
-.vod h2 em{color:var(--gold2)}
-.vod .k{color:var(--gold)}
-.vod .hd p{color:#bdb4a2;max-width:40ch;justify-self:end}
-.orbs{display:flex;gap:clamp(16px,2vw,28px);padding:clamp(50px,8vh,80px) var(--pad);width:max-content;animation:drift 70s linear infinite}
-.orbs:hover{animation-play-state:paused}
-@keyframes drift{to{transform:translateX(-50%)}}
-.orb{flex:none;width:clamp(200px,20vw,290px);text-align:center}
-.orb .c{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(201,162,74,.35);transition:transform .8s var(--ease),box-shadow .5s}
-.orb .c img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter .6s;filter:saturate(.9)}
-.orb .c:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.22),transparent 45%),radial-gradient(circle at 50% 50%,transparent 55%,rgba(0,0,0,.45))}
-.orb .pl{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(11,10,8,.6);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:2;opacity:0;transform:scale(.8);transition:opacity .4s,transform .5s var(--ease)}
-.orb .pl svg{width:18px;height:18px;fill:var(--gold2);margin-left:3px}
-.orb:hover .c{transform:translateY(-8px);box-shadow:0 0 0 1px var(--gold),0 30px 60px -20px rgba(201,162,74,.35)}
-.orb:hover .c img{transform:scale(1.08)}
-.orb:hover .pl{opacity:1;transform:none}
-.orb h4{font:400 20px/1.15 var(--d);margin-top:18px;padding:0 8px}
-.orb span{display:block;margin-top:6px;font:500 10px var(--t);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
-.socials{display:flex;gap:10px;flex-wrap:wrap;padding:0 var(--pad)}
-.so{display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:999px;border:1px solid rgba(201,162,74,.28);transition:background .3s,border-color .3s}
-.so:hover{background:rgba(201,162,74,.08);border-color:var(--gold)}
-.so i{width:34px;height:34px;border-radius:50%;background:var(--cream);color:var(--ink);display:grid;place-items:center}
-.so i svg{width:16px;height:16px;fill:currentColor}
-.so b{display:block;font:500 14px var(--t)}.so small{display:block;font-size:12px;color:var(--mute)}
-
-/* 7 visit: one screen */
-.visit{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(90px,12vh,110px) var(--pad) 0;overflow:hidden}
-.visit .bg{position:absolute;inset:0;z-index:0}
-.visit .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:sepia(.2) brightness(.32)}
-.visit .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,.7),rgba(11,10,8,.35) 40%,rgba(11,10,8,.92))}
-.visit .gr{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,5vw,80px);align-items:center}
-.visit .gr>*{min-width:0}.f input,.f textarea,.f select{width:100%;min-width:0}.row2>*{min-width:0}
-.visit h2{font:400 min(6vw,10vh)/.95 var(--d);letter-spacing:-.02em;margin:14px 0 20px}
-.visit h2 em{color:var(--gold2)}
-.visit .k{color:var(--gold)}
-.visit .lead{color:#d6ccb8;max-width:42ch;margin-bottom:22px}
-.info{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(201,162,74,.22);border:1px solid rgba(201,162,74,.22);border-radius:14px;overflow:hidden}
-.info a,.info div{background:rgba(11,10,8,.72);backdrop-filter:blur(8px);padding:14px 16px;display:block;transition:background .3s}
-.info a:hover{background:rgba(40,32,18,.85)}
-.info small{display:block;font:500 10px var(--t);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
-.info b{font:400 15px/1.35 var(--t)}
-.info .w{grid-column:1/-1}
-form{background:rgba(242,237,226,.96);color:var(--ink);border-radius:18px;padding:clamp(20px,2.4vw,30px)}
-form h3{font:400 30px/1 var(--d);margin-bottom:4px}
-form h3 em{color:var(--wine)}
-form>p{font-size:14px;color:#5b5446;margin-bottom:16px}
-.f{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
-.f label{font:500 10px var(--t);letter-spacing:.18em;text-transform:uppercase;color:#6d6455}
-.f input,.f textarea,.f select{font:400 15px var(--t);padding:11px 13px;border:1px solid rgba(11,10,8,.16);border-radius:10px;background:#fff;color:var(--ink);outline:0;transition:border-color .3s}
-.f input:focus,.f textarea:focus,.f select:focus{border-color:var(--wine)}
-.f textarea{min-height:70px;resize:vertical}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-form .b{width:100%;justify-content:center;background:var(--wine);color:var(--cream);margin-top:4px}
-form .b:hover{background:#7a2530}
-footer{position:relative;z-index:1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(22px,4vh,40px);padding:18px 0 20px;border-top:1px solid rgba(201,162,74,.18);font:400 12px var(--t);color:var(--mute)}
-footer a{text-decoration:underline;text-underline-offset:3px}
-
-/* floating call / WhatsApp */
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:8px;transition:opacity .4s,transform .5s var(--ease)}
-.fab a{height:50px;display:flex;align-items:center;justify-content:center;border-radius:999px;font:500 14px var(--t);box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
-.fab .fc{padding:0 22px;background:var(--gold);color:var(--ink)}
-.fab .fw{width:50px;background:var(--cream);color:var(--ink)}
-.fab svg{width:22px;height:22px}
-body.hide-fab .fab{opacity:0;transform:translateY(20px);pointer-events:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.012em}
+h2{font-size:var(--t-h2);line-height:1.04}
+h3{font-size:var(--t-h3);line-height:1.15}
+p{font-size:var(--t-body)}
+.lab{font:500 var(--t-label)/1.2 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.cap{font:400 var(--t-cap)/1.45 var(--sans);color:var(--mute)}
+.s{font-family:var(--script);font-weight:400;font-style:normal;color:var(--gold2);font-size:1.2em;line-height:.7;letter-spacing:0;padding:0 .06em 0 .02em}
+[data-theme=lt] .s{color:var(--goldd)}
+section,header{position:relative}
 
 /* reveal */
-.r{opacity:0;transform:translateY(30px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--dl,0)*.1s)}
-.r.in{opacity:1;transform:none}
+[data-r]{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--d,0)*.09s)}
+[data-r].in{opacity:1;transform:none}
 
-@media (max-width:900px){
-  .nav .lk,.rail{display:none}
-  .nav .br span{display:none}
-  .wel{grid-template-columns:1fr}.wel .cols{grid-column:1;grid-template-columns:1fr}
-  .ap{grid-template-columns:1fr}
-  .walk{height:auto}.walk .st{position:relative;height:auto;padding:110px 0 70px}
-  .walk .hd{position:relative;top:0;left:0;right:0;padding:0 var(--pad);flex-direction:column;align-items:flex-start}
-  .track{flex-direction:column;padding:0 var(--pad);margin-top:44px;gap:60px;transform:none!important}
-  .pc{grid-template-columns:1fr}.pc .pf{height:auto;width:100%}
-  .walk .bar{display:none}
-  .act .grid{grid-template-columns:1fr 1fr}.act figure:nth-child(1){grid-column:1/-1;margin-top:20px}.act figure:nth-child(3){margin-top:60px}
-  .vod .hd{grid-template-columns:1fr}.vod .hd p{justify-self:start}
-  .visit{padding-top:80px}
-  .visit .gr{grid-template-columns:1fr;gap:16px}
-  .visit h2{font-size:42px;margin:8px 0 10px}.visit .lead{display:none}
-  .info b{font-size:13px}.info a,.info div{padding:10px 12px}.info .hm{display:none}
-  form{padding:16px}form h3{font-size:24px}form>p{display:none}.f{margin-bottom:7px}.f textarea{min-height:46px}
-  footer{margin-top:14px;padding:12px 0 14px;font-size:11px}
-  .ht2 small{display:none}
+/* ---------- buttons ---------- */
+.mg{position:relative;display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border-radius:999px;font:500 var(--t-btn)/1 var(--sans);letter-spacing:.06em;color:#fff;isolation:isolate;will-change:transform;box-shadow:0 10px 34px -10px rgba(201,164,92,.55);transition:box-shadow .4s}
+.mg .ring{position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),rgba(232,207,152,.15) 0%,var(--gold2) 20%,rgba(232,207,152,.15) 50%,rgba(232,207,152,.15) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 3.2s linear infinite;z-index:-1}
+.mg .face{position:absolute;inset:1.5px;border-radius:inherit;background:radial-gradient(150px circle at var(--mx,50%) var(--my,50%),rgba(232,207,152,.34),transparent 72%) ,linear-gradient(180deg,#1d1710,#100c08);z-index:-2;transition:background .2s}
+.mg:hover{box-shadow:0 14px 44px -10px rgba(201,164,92,.75)}
+.mg svg{width:14px;height:14px;transition:transform .5s var(--ease)}
+.mg:hover svg{transform:translateX(3px)}
+@keyframes spin{to{--a:360deg}}
+.gl{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:999px;font:500 var(--t-btn)/1 var(--sans);letter-spacing:.06em;color:var(--cream);background:linear-gradient(150deg,#ffffff30,#ffffff08 42%,#ffffff1f);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);box-shadow:inset 0 1px 1px #ffffffb0,inset 0 -1px 1px #ffffff40,inset 0 9px 12px -8px #00000055,inset 0 -9px 9px -7px #ffffff26,0 1px 1px #00000028,0 12px 22px -10px #00000060;transition:transform .55s cubic-bezier(.34,1.56,.64,1),background .4s}
+.gl:hover{transform:translateY(-2px) scale(1.03);background:linear-gradient(150deg,#ffffff40,#ffffff12 42%,#ffffff2c)}
+.gl:active{transform:scale(.97)}
+[data-theme=lt] .gl,.lt-ui .gl{color:var(--dark);background:linear-gradient(150deg,#ffffffd0,#ffffff70 42%,#ffffffb0);box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px #ffffffaa,0 1px 1px #0000001a,0 12px 22px -12px #00000040}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;z-index:60;top:18px;left:var(--px);right:var(--px);display:flex;align-items:center;justify-content:space-between;gap:20px;pointer-events:none;transition:color .5s,transform .7s var(--ease),opacity .5s}
+body.nav-up .nav{transform:translateY(calc(-100% - 30px));opacity:0}
+.nav>*{pointer-events:auto}
+.br{display:flex;align-items:center;gap:12px;font:500 20px/1 var(--serif);letter-spacing:.01em}
+.br svg{width:34px;height:34px;flex:none;color:var(--gold)}
+.br small{display:block;font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:5px}
+.pill{position:relative;display:inline-flex;padding:6px;border-radius:999px;background:linear-gradient(150deg,#ffffff26,#ffffff08 42%,#ffffff1a);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);box-shadow:inset 0 1px 1px #ffffff90,inset 0 -1px 1px #ffffff30,0 10px 30px -12px #00000080;transition:background .5s,box-shadow .5s}
+.goo{position:absolute;inset:0;filter:url(#goo);pointer-events:none}
+.goo i{position:absolute;top:6px;left:0;height:calc(100% - 12px);border-radius:999px;background:var(--gold);will-change:transform,width}
+.pill a{position:relative;z-index:1;padding:11px 18px;border-radius:999px;font:500 var(--t-nav)/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--cream);transition:color .25s}
+.pill a.on{color:var(--night)}
+.mb{display:none}
+body.lt .nav{color:var(--dark)}
+body.lt .pill{background:linear-gradient(150deg,#ffffffd8,#ffffff80 42%,#ffffffc0);box-shadow:inset 0 1px 1px #fff,0 10px 30px -14px #00000040}
+body.lt .pill a{color:var(--dark)}body.lt .pill a.on{color:var(--cream)}
+body.lt .goo i{background:var(--goldd)}
+body.lt .nav .mg{color:#fff}
+.nav .mg{padding:14px 24px}
+
+/* ---------- table of contents ---------- */
+.toc{position:fixed;z-index:55;left:26px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .6s}
+body.toc-on .toc{opacity:1;pointer-events:auto}
+.toc a{display:flex;align-items:center;gap:10px;height:24px}
+.toc i{display:block;width:12px;height:2px;border-radius:2px;background:rgba(244,237,224,.35);transition:width .45s cubic-bezier(.34,1.4,.64,1),background .45s}
+.toc a.nb i{width:18px}.toc a.on i{width:26px;background:var(--gold2)}
+.toc span{font:500 var(--t-label)/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:0;transform:translateX(-6px);transition:opacity .35s,transform .45s var(--ease);padding:6px 10px;border-radius:999px;background:rgba(13,11,9,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);white-space:nowrap}
+.toc:hover span{opacity:1;transform:none}
+body.lt .toc i{background:rgba(29,24,19,.3)}body.lt .toc a.on i{background:var(--goldd)}
+body.lt .toc span{background:rgba(244,237,224,.85);color:var(--dark)}
+
+/* ---------- hero ---------- */
+.hero{height:230svh}
+.hero .st{position:sticky;top:0;height:100svh;overflow:hidden}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.archbox{position:absolute;right:var(--px);top:calc(50% + 24px);transform:translateY(-50%);height:min(64svh,46vw);aspect-ratio:3/4;pointer-events:none}
+.geo{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);color:var(--gold);opacity:.55;pointer-events:none}
+.geo circle,.geo path{fill:none;stroke:currentColor;stroke-width:.6;stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 3.2s var(--ease) forwards}
+.geo g{transform-origin:200px 200px;animation:rot 90s linear infinite}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes rot{to{transform:rotate(360deg)}}
+.win{position:absolute;inset:0;overflow:hidden;cursor:zoom-in;will-change:clip-path}
+.win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;will-change:transform}
+.win .scrim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(13,11,9,.25),rgba(13,11,9,.85));opacity:0}
+.frame{position:absolute;border:1px solid rgba(232,207,152,.75);border-radius:999px 999px 0 0;pointer-events:none;box-shadow:0 0 0 7px rgba(13,11,9,.0),0 0 0 8px rgba(201,164,92,.28)}
+.ht{position:absolute;left:var(--px);top:50%;transform:translateY(-50%);max-width:min(50vw,720px);will-change:transform,opacity}
+.ht .lab{margin-bottom:26px}
+h1{font-size:var(--t-display);line-height:.98;letter-spacing:-.02em}
+h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .l>span{display:block;transform:translateY(105%);animation:up 1.3s var(--ease) forwards}
+h1 .l:nth-child(2)>span{animation-delay:.12s}
+@keyframes up{to{transform:none}}
+.ht p{color:var(--mute);max-width:440px;margin:26px 0 34px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.fade-in{opacity:0;animation:fi 1.2s .6s var(--ease) forwards}@keyframes fi{to{opacity:1}}
+.vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1000px,calc(100vw - 2*var(--px)));text-align:center;opacity:0;pointer-events:none}
+.vs h2{text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.vs .lab{margin-top:26px;display:block;color:var(--gold2)}
+.credit{position:absolute;left:var(--px);bottom:24px;opacity:0}
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px}
+.cue i{display:block;width:1px;height:46px;background:linear-gradient(var(--gold),transparent);transform-origin:top;animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- welcome + apostle ---------- */
+.wel{background:var(--cream);color:var(--dark);min-height:100svh;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,6vw,110px);align-items:center;padding:var(--pt) var(--px) 72px}
+.wel>div{min-width:0}
+.wel h2{margin:22px 0 26px;max-width:640px}
+.wel p{color:var(--muted);max-width:540px}
+.wel .lab{color:var(--goldd)}
+.ap{position:relative;border:1px solid rgba(148,112,47,.45);border-radius:999px 999px 6px 6px;padding:clamp(70px,9svh,110px) clamp(28px,3.4vw,54px) clamp(34px,5svh,52px);text-align:center;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.15))}
+.ap .geo{width:130%;top:0;color:var(--goldd);opacity:.28}
+.ap>*:not(.geo){position:relative}
+.ap h3{margin:14px 0 14px}
+.ap p{margin:0 auto;max-width:400px}
+.ap blockquote{font:italic 500 var(--t-h3)/1.25 var(--serif);margin-top:28px;padding-top:26px;border-top:1px solid rgba(148,112,47,.35)}
+
+/* ---------- pillars walk ---------- */
+.walk{height:330svh;background:var(--night)}
+.walk .st{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;padding:var(--pt) 0 54px}
+.walk .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 var(--px);margin-bottom:clamp(24px,4svh,48px)}
+.walk .hd h2{margin-top:18px}
+.ct{font:500 var(--t-label)/1 var(--sans);letter-spacing:.22em;color:var(--mute);white-space:nowrap}
+.ct b{color:var(--gold2);font-weight:500}
+.track{display:flex;gap:clamp(40px,6vw,110px);padding:0 var(--px);flex:1;min-height:0;will-change:transform;perspective:1400px}
+.pc{flex:none;display:flex;align-items:center;gap:clamp(28px,3.4vw,56px);height:100%;min-height:0}
+.pf{height:100%;aspect-ratio:var(--ar);position:relative;flex:none;padding:10px;background:linear-gradient(135deg,#7a5c26,#e8cf98 30%,#8d6a2c 55%,#d9b46a 80%,#6e521f);box-shadow:0 30px 60px -20px #000;cursor:zoom-in;transform-style:preserve-3d;will-change:transform}
+.pf .in{position:relative;width:100%;height:100%;overflow:hidden;background:#000;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)}
+.pf img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.pf:hover img{transform:scale(1.05)}
+.pt{width:min(380px,30vw)}
+.pt .n{font:italic 500 var(--t-h3)/1 var(--serif);color:var(--gold)}
+.pt h3{margin:12px 0 14px}
+.pt p{color:var(--mute)}
+.pt .cap{margin-top:18px;display:block}
+.prog{position:absolute;left:var(--px);right:var(--px);bottom:30px;height:1px;background:rgba(244,237,224,.15)}
+.prog i{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+
+/* ---------- watch ---------- */
+.watch{background:var(--ink);min-height:100svh;padding:var(--pt) var(--px) 64px;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(32px,5vw,90px);align-items:center}
+.watch h2{margin:22px 0 24px}
+.watch .l p{color:var(--mute);max-width:440px}
+.soc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px;max-width:460px}
+.soc .gl{justify-content:flex-start;padding:14px 18px;border-radius:18px;flex-direction:column;align-items:flex-start;gap:6px}
+.soc .gl .cap{line-height:1}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2vw,30px)}
+.vc{display:block;cursor:pointer;text-align:left;min-width:0}
+.vt{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;border-radius:6px;box-shadow:0 24px 50px -24px #000}
+.vt img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.vc:hover .vt img{transform:scale(1.06)}
+.vt .gl{position:absolute;left:50%;top:50%;width:64px;height:64px;padding:0;margin:-32px 0 0 -32px}
+.vt .gl svg{width:18px;height:18px;margin-left:3px}
+.vc h3{margin:18px 0 6px}
+.more{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid rgba(244,237,224,.15);padding-top:20px}
+
+/* ---------- visit ---------- */
+.visit{min-height:100svh;height:100svh;overflow:hidden;background:var(--night);display:flex;flex-direction:column;padding:var(--pt) var(--px) 0}
+.glow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.glow i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(circle,rgba(201,164,92,.2),transparent 62%);animation:drift 26s ease-in-out infinite alternate}
+.glow i:nth-child(2){right:-20vmax;bottom:-30vmax;animation-duration:32s;animation-direction:alternate-reverse;background:radial-gradient(circle,rgba(232,207,152,.13),transparent 60%)}
+.glow i:first-child{left:-25vmax;top:-25vmax}
+@keyframes drift{to{transform:translate(12vmax,8vmax) scale(1.15)}}
+.vg{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:1fr minmax(0,460px);gap:clamp(32px,6vw,110px);align-items:center}
+.vg>div,.vg>form{min-width:0}
+.visit h2{margin:22px 0 22px}
+.visit .lead{color:var(--mute);max-width:480px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;max-width:560px}
+.info a{display:block;padding:16px 18px;border-radius:16px;background:linear-gradient(150deg,#ffffff18,#ffffff05);box-shadow:inset 0 1px 1px #ffffff40,inset 0 0 0 1px #ffffff12;transition:background .4s,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.info a:hover{background:linear-gradient(150deg,#ffffff26,#ffffff0a);transform:translateY(-2px)}
+.info .w{grid-column:1/-1}
+.info .lab{display:block;margin-bottom:8px}
+.info b{font-weight:400;font-size:var(--t-body);display:block;overflow-wrap:anywhere}
+form{padding:clamp(24px,3vw,36px);border-radius:24px;background:linear-gradient(150deg,#ffffff1c,#ffffff06 45%,#ffffff12);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1px 1px #ffffff60,inset 0 0 0 1px #ffffff14,0 30px 60px -30px #000}
+form h3{margin-bottom:8px}
+form>p{color:var(--mute);margin-bottom:20px}
+.f{margin-bottom:14px}
+.f label,.f .lab{display:block;margin-bottom:8px}
+input,textarea{width:100%;font:400 var(--t-body)/1.4 var(--sans);color:var(--cream);background:rgba(13,11,9,.45);border:1px solid rgba(244,237,224,.16);border-radius:12px;padding:12px 14px;outline:none;transition:border-color .3s}
+input:focus,textarea:focus{border-color:var(--gold)}
+textarea{height:84px;resize:none}
+::placeholder{color:rgba(244,237,224,.4)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 var(--t-cap)/1 var(--sans);letter-spacing:.04em;padding:10px 14px;border-radius:999px;border:1px solid rgba(244,237,224,.2);transition:background .3s,border-color .3s,color .3s}
+.chips button:hover{border-color:var(--gold)}
+.chips button.on{background:var(--gold);border-color:var(--gold);color:var(--night)}
+form .mg{width:100%;justify-content:center;margin-top:6px}
+.foot{position:relative;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 0 22px;border-top:1px solid rgba(244,237,224,.12);margin-top:22px}
+.foot a{color:var(--gold2)}
+.foot .m-only{display:none}
+
+/* ---------- floating call ---------- */
+.fab{position:fixed;z-index:58;right:20px;bottom:20px;display:flex;gap:8px;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .45s,transform .6s var(--ease)}
+body.fab-on .fab{opacity:1;transform:none;pointer-events:auto}
+.fab .gl{padding:14px 20px}
+.fab .gl svg{width:16px;height:16px}
+.fab .wa{padding:0;width:46px;height:46px}
+
+/* ---------- lightbox / menu ---------- */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(13,11,9,.94);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s;cursor:zoom-out;padding:4vh 4vw}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:92vw;max-height:88vh;object-fit:contain;transform:scale(.97);transition:transform .6s var(--ease)}
+.lb.on img{transform:none}
+.lb .yt{width:min(1100px,92vw);aspect-ratio:16/9;display:none}
+.lb.v .yt{display:block}.lb.v img{display:none}
+.lb iframe{width:100%;height:100%;border:0}
+.lb .x{position:absolute;top:18px;right:18px}
+.menu{position:fixed;inset:0;z-index:59;background:var(--night);display:flex;flex-direction:column;justify-content:center;padding:0 var(--px);opacity:0;pointer-events:none;transition:opacity .5s}
+body.mo .menu{opacity:1;pointer-events:auto}
+.menu a{font:500 var(--t-h2)/1.25 var(--serif);opacity:0;transform:translateY(20px);transition:opacity .6s,transform .7s var(--ease)}
+body.mo .menu a{opacity:1;transform:none}
+.menu a:nth-child(2){transition-delay:.05s}.menu a:nth-child(3){transition-delay:.1s}.menu a:nth-child(4){transition-delay:.15s}.menu a:nth-child(5){transition-delay:.2s}
+.menu a.on{color:var(--gold2)}
+.menu .lab{margin-bottom:24px}
+
+/* ---------- responsive ---------- */
+@media (min-width:761px) and (max-height:720px){
+ :root{--pt:100px}
+ .visit h2,.watch h2,.wel h2{margin:14px 0 16px}
+ .info{margin-top:18px;gap:8px}.info a{padding:11px 16px}.info .lab{margin-bottom:5px}
+ form{padding:22px}form>p{margin-bottom:12px}.f{margin-bottom:10px}textarea{height:52px}input,textarea{padding:10px 12px}
+ .foot{margin-top:10px;padding:12px 0 14px}
+ .ap{padding-top:56px;padding-bottom:28px}.ap blockquote{margin-top:18px;padding-top:16px}
+ .soc{margin-top:22px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ht h1 .l>span{transform:none}.ht .sub{opacity:1}}
+@media (max-width:1100px){.toc{display:none}}
+@media (max-width:1023px){
+ .pill,.nav .mg{display:none}
+ .mb{display:inline-flex;padding:12px 20px}
+ .br{font-size:18px}.br svg{width:30px;height:30px}
+}
+@media (max-width:760px){
+ .nav{top:14px}
+ .archbox{right:auto;left:50%;top:84px;transform:translateX(-50%);height:min(34svh,96vw)}
+ .dk-only{display:none}
+ .ht{left:var(--px);right:var(--px);top:auto;bottom:max(32px,4svh);transform:none;max-width:none}
+ .ht .lab{margin-bottom:14px}
+ .ht p{margin:14px 0 20px}
+ .btns .gl,.btns .mg{padding:14px 20px}
+ .cue{display:none}
+ .credit{bottom:16px}
+ .wel{grid-template-columns:1fr;gap:22px;align-items:start;padding-bottom:30px}
+ .wel h2{margin:14px 0 14px}
+ .ap{padding:60px 16px 24px;border-radius:120px 120px 6px 6px}
+ .ap blockquote{margin-top:18px;padding-top:16px}
+ .walk .st{padding-bottom:44px}
+ .walk .hd{margin-bottom:22px}
+ .ct{display:none}
+ .track{gap:64px}
+ .pc{flex-direction:column;align-items:flex-start;width:calc(100vw - 2*var(--px));gap:18px}
+ .pf{height:auto;width:auto;flex:1;min-height:0;max-width:100%;padding:7px}
+ .pt{width:auto}
+ .pt h3{margin:8px 0 8px}
+ .pt .cap{margin-top:10px}
+ .prog{bottom:22px}
+ .watch{grid-template-columns:1fr;gap:26px;align-items:start}
+ .watch h2{margin:14px 0 14px}
+ .soc{margin-top:22px;gap:8px}
+ .soc .gl{padding:12px 14px}
+ .vids{grid-template-columns:repeat(2,78vw);overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--px));padding:0 var(--px);scrollbar-width:none}
+ .vids::-webkit-scrollbar{display:none}
+ .vc{scroll-snap-align:start}
+ .vc h3{margin:12px 0 4px}
+ .more{display:none}
+ .vg{grid-template-columns:1fr;gap:18px;align-items:start;align-content:start}
+ .visit h2{margin:12px 0 0}
+ .visit .lead,form>p{display:none}
+ .info{margin-top:16px;gap:8px}
+ .info a{padding:11px 14px;border-radius:14px}
+ .info .lab{margin-bottom:5px}
+ form{padding:18px;border-radius:20px}
+ .f{margin-bottom:10px}
+ textarea{height:58px}
+ input,textarea{padding:10px 12px}
+ .foot{margin-top:12px;padding:12px 0 16px;gap:4px 14px}
+ .foot span:nth-child(2){display:none}
+ .info .w:last-child{display:none}.foot .m-only{display:inline}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
+ textarea{height:50px}
+ .fab{right:14px;bottom:14px}
+ .visit{height:auto}
+}
+@media (max-width:760px) and (max-height:720px){.ht>p:not(.lab){display:none}.ht .btns{margin-top:18px}.archbox{height:min(30svh,96vw)}}
+@media (prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ [data-r]{opacity:1;transform:none}
+}
 </style>
-<!-- ds-og -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="Christ And His Church Ministries Int&#x27;l · Selby, Johannesburg: website preview">
-<meta property="og:description" content="A preview of the new website Digital Switch built for Christ And His Church Ministries Int&#x27;l · Selby, Johannesburg. Open it on your phone.">
-<meta property="og:image" content="https://digitalswitch.co.za/local/christandhischurch/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://digitalswitch.co.za/local/christandhischurch/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://digitalswitch.co.za/local/christandhischurch/og.jpg">
-<!-- /ds-og -->
 </head>
-<body class="hide-fab">
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"/></filter></defs></svg>
 
 <nav class="nav" aria-label="Main">
-  <a class="br" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1"/><path d="M16 6v20M10 12.5h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Christ And His Church<small>Ministries Int'l</small></span></a>
-  <div class="lk"><a href="#apostle">The Apostle</a><a href="#pillars">What we stand on</a><a href="#watch">Watch</a><a href="#visit">Visit</a></div>
-  <a class="cta" href="#visit">Plan your visit</a>
+  <a class="br" href="#top" aria-label="Christ And His Church, home"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="20" cy="20" r="18.5"/><circle cx="20" cy="20" r="14" opacity=".5"/><path d="M20 8v24M13 16h14"/></svg><span>Christ And His Church<small>Ministries Int'l</small></span></a>
+  <div class="pill" id="pill"><div class="goo"><i id="bl1"></i><i id="bl2"></i></div>
+    <a href="#top" data-k="top">Home</a><a href="#welcome" data-k="welcome">Welcome</a><a href="#pillars" data-k="pillars">Pillars</a><a href="#watch" data-k="watch">Watch</a><a href="#visit" data-k="visit">Visit</a>
+  </div>
+  <a class="mg" href="#visit"><span class="ring"></span><span class="face"></span>Plan your visit<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <button class="gl mb" id="mb" aria-expanded="false">Menu</button>
 </nav>
-<div class="rail" aria-hidden="true">
-  <a href="#welcome" data-s="welcome"><b>I</b>Welcome</a>
-  <a href="#apostle" data-s="apostle"><b>II</b>The Apostle</a>
-  <a href="#pillars" data-s="pillars"><b>III</b>What we stand on</a>
-  <a href="#action" data-s="action"><b>IV</b>In action</a>
-  <a href="#watch" data-s="watch"><b>V</b>Watch</a>
-  <a href="#visit" data-s="visit"><b>VI</b>Visit</a>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#welcome" data-k="welcome"><i></i><span>Welcome</span></a>
+  <a href="#pillars" data-k="pillars"><i></i><span>Pillars</span></a>
+  <a href="#watch" data-k="watch"><i></i><span>Watch</span></a>
+  <a href="#visit" data-k="visit"><i></i><span>Visit</span></a>
+</nav>
+
+<div class="menu" id="menu"><p class="lab">Christ And His Church</p>
+  <a href="#top" data-k="top">Home</a><a href="#welcome" data-k="welcome">Welcome</a><a href="#pillars" data-k="pillars">Pillars</a><a href="#watch" data-k="watch">Watch</a><a href="#visit" data-k="visit">Visit</a>
 </div>
 
-<header class="hero" id="top">
+<header class="hero" id="top" data-theme="dk" data-k="top">
   <div class="st">
     <canvas id="stars" aria-hidden="true"></canvas>
-    <svg class="geo" viewBox="0 0 1000 1000" aria-hidden="true">
-      <g class="spin"><circle class="draw" style="--l:3142" cx="500" cy="500" r="500"/><circle class="draw" style="--l:2513;animation-delay:.2s" cx="500" cy="500" r="400"/></g>
-      <circle class="draw" style="--l:1885;animation-delay:.35s" cx="500" cy="500" r="300"/>
-      <circle class="draw" style="--l:1885;animation-delay:.5s;opacity:.6" cx="500" cy="327" r="300"/>
-      <circle class="draw" style="--l:1885;animation-delay:.5s;opacity:.6" cx="500" cy="673" r="300"/>
-      <line class="draw" style="--l:1000;animation-delay:.6s" x1="500" y1="0" x2="500" y2="1000"/>
-      <line class="draw" style="--l:1000;animation-delay:.7s" x1="0" y1="430" x2="1000" y2="430"/>
-      <rect class="draw" style="--l:2400;animation-delay:.8s;opacity:.5" x="320" y="230" width="360" height="560"/>
-    </svg>
-    <div class="win" id="win"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg/1920px-Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg" alt="The Creation of Adam by Michelangelo: the hand of God reaching towards Adam" fetchpriority="high"></div>
+    <div class="archbox" id="archbox"><svg class="geo" viewBox="0 0 400 400" aria-hidden="true"><g><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="150"/><circle cx="200" cy="105" r="95"/><circle cx="200" cy="295" r="95"/><circle cx="118" cy="152" r="95"/><circle cx="282" cy="152" r="95"/><circle cx="118" cy="248" r="95"/><circle cx="282" cy="248" r="95"/><path d="M200 10v380M10 200h380"/></g></svg></div>
+    <div class="win" id="win"><img id="heroimg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Carl_Bloch_-_The_Sermon_on_the_Mount.jpg/1920px-Carl_Bloch_-_The_Sermon_on_the_Mount.jpg" alt="Carl Bloch, The Sermon on the Mount: Jesus teaching the people on a hillside" fetchpriority="high"><div class="scrim" id="scrim"></div></div>
+    <div class="frame" id="frame"></div>
     <div class="ht" id="ht">
-      <div>
-        <p class="k" style="color:var(--gold2);margin-bottom:22px;opacity:0;animation:fade 1.2s .4s forwards">Ministries International · Selby, Johannesburg</p>
-        <h1><span class="l"><span>Christ <em>and</em></span></span><span class="l"><span>His Church</span></span></h1>
-        <div class="sub">
-          <p>Worship with us, and see God in action.</p>
-          <div class="btns"><a class="b g" href="#visit">Plan your visit <svg viewBox="0 0 16 16"><path d="M3 13L13 3M5 3h8v8"/></svg></a><a class="b o" href="#watch">Watch Voice of Deliverance</a></div>
-        </div>
-      </div>
+      <p class="lab fade-in"><span class="dk-only">Ministries International · </span>Selby, Johannesburg</p>
+      <h1><span class="l"><span>Christ</span></span><span class="l"><span><span class="s">and</span> His Church</span></span></h1>
+      <p class="fade-in">A house of deliverance, prophecy and the Word, led by Apostle Amb. Evans O. Samuel. Come as you are.</p>
+      <div class="btns fade-in"><a class="mg" href="#visit"><span class="ring"></span><span class="face"></span>Plan your visit<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="gl" href="#watch">Watch a message</a></div>
     </div>
-    <div class="ht2" id="ht2"><p>"Ask, and it shall be given you; seek, and ye shall find."</p><small>Michelangelo, The Creation of Adam (c. 1512), Sistine Chapel. Public domain.</small></div>
-    <div class="cue" id="cue"><span class="k">Scroll</span><i></i></div>
+    <div class="vs" id="vs"><h2>“Come unto me, all ye that labour and are heavy laden, and I will give you <span class="s">rest.</span>”</h2><span class="lab">Matthew 11:28</span></div>
+    <p class="cap credit" id="credit">Carl Bloch, The Sermon on the Mount, 1877</p>
+    <div class="cue" id="cue"><span class="lab">Scroll</span><i></i></div>
   </div>
 </header>
 
-<section class="cr wel" id="welcome">
-  <p class="k">I · Welcome</p>
+<section class="wel" id="welcome" data-theme="lt" data-k="welcome">
   <div>
-    <h2 id="say">A house of <em>deliverance</em>, prophecy and the Word, in the heart of Johannesburg. Come as you are. Leave with God's answer.</h2>
-    <div class="cols">
-      <div class="r"><b>Deliverance</b><p>Prayer that breaks what has held you and your family back for years.</p></div>
-      <div class="r" style="--dl:1"><b>Prophecy</b><p>A prophetic word for your season, spoken with care and rooted in Scripture.</p></div>
-      <div class="r" style="--dl:2"><b>The Word</b><p>Teaching that builds, empowers, restores and recovers all God has allocated for you.</p></div>
-    </div>
+    <p class="lab" data-r>Welcome</p>
+    <h2 data-r style="--d:1">A house of <span class="s">deliverance</span> in the heart of Johannesburg.</h2>
+    <p data-r style="--d:2">We meet in Selby, two minutes from Standard Bank Headquarters. Every service brings lively praise, a prophetic word, prayer for deliverance and healing, and a family that knows you by name.</p>
+  </div>
+  <div class="ap" data-r style="--d:2">
+    <svg class="geo" viewBox="0 0 400 400" aria-hidden="true"><g><circle cx="200" cy="200" r="190"/><circle cx="200" cy="105" r="95"/><circle cx="118" cy="152" r="95"/><circle cx="282" cy="152" r="95"/><circle cx="200" cy="200" r="95"/></g></svg>
+    <p class="lab">Founder &amp; General Overseer</p>
+    <h3>Apostle Amb. Evans O. Samuel</h3>
+    <p>A teacher of the Word, a prophet and a mentor to many. Born in Ekpon, Edo State, Nigeria, he also founded Voice of Deliverance TV.</p>
+    <blockquote>“You can't carry glory and not <span class="s">shine.</span>”</blockquote>
   </div>
 </section>
 
-<section class="ap" id="apostle">
-  <div class="fr r"><div class="in"><img src="https://scontent-jnb2-1.xx.fbcdn.net/v/t39.30808-6/866523211_1556043836558075_5120827539851674547_n.jpg?stp=dst-jpg_tt6&cstp=mx842x841&ctp=s842x841&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=GOk_mO8FN0EQ7kNvwGod15N&_nc_oc=AdrOrBWebLBVbBp1a6I-qiF5kjtzV2CzGNwOqYtFTTS8N_bpLzWML6cHz2B8blDpcEk&_nc_zt=23&_nc_ht=scontent-jnb2-1.xx&_nc_gid=EePvcnVAr1pdSjoi9FNtEA&_nc_ss=79389&oh=00_AQVbm-zuyun9xV67w-87Aqq3kQbIET17Z7dtGZ-F9uQkdw&oe=6B197E2E" alt="Apostle Amb. Evans O. Samuel in white and gold vestments" loading="lazy" referrerpolicy="no-referrer"></div><span class="tag k">Founder &amp; General Overseer</span></div>
-  <div>
-    <p class="k r">II · The Apostle</p>
-    <h2 class="r" style="--dl:1">Apostle Amb.<br><em>Evans O. Samuel</em></h2>
-    <p class="r" style="--dl:2">Apostle Evans O. Samuel founded Christ And His Church Ministries International in Johannesburg, and leads it as General Overseer. He is a teacher of the Word, a prophet and a spiritual mentor to many.</p>
-    <p class="r" style="--dl:3">Born in Ekpon, Edo State, Nigeria, he also founded Voice of Deliverance TV, carrying the message of deliverance to thousands of people far beyond the church walls.</p>
-    <blockquote class="r" style="--dl:4">"You can't carry glory and not shine."<small>Apostle Evans O. Samuel</small></blockquote>
-  </div>
-</section>
-
-<section class="walk" id="pillars">
+<section class="walk" id="pillars" data-theme="dk" data-k="pillars">
   <div class="st">
-    <div class="hd"><div><p class="k">III · What we stand on</p><h2>Four pillars of <em>this house</em></h2></div><p class="ct"><b id="pn">I</b> / IV</p></div>
+    <div class="hd"><div><p class="lab" data-r>What we stand on</p><h2 data-r style="--d:1">Three pillars of <span class="s">this house</span></h2></div><p class="ct"><b id="pn">I</b> &nbsp;/&nbsp; III</p></div>
     <div class="track" id="track">
-      <article class="pc"><div class="pf" style="--ar:3002/3731"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg/1280px-Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg" alt="Rembrandt, Christ in the Storm on the Sea of Galilee" loading="lazy"></div><div><p class="n">I</p><h3>Deliverance</h3><p>Whatever storm you are in, Jesus is in the boat. We pray until chains break and peace comes.</p><small>Rembrandt, Christ in the Storm on the Sea of Galilee, 1633</small></div></article>
-      <article class="pc"><div class="pf" style="--ar:3269/4763"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Transfigurazione_%28Raffaello%29_September_2015-1a.jpg/1280px-Transfigurazione_%28Raffaello%29_September_2015-1a.jpg" alt="Raphael, The Transfiguration" loading="lazy" style="object-position:50% 0"></div><div><p class="n">II</p><h3>Prophecy</h3><p>God still speaks. We listen for His word over your life, your family and your future.</p><small>Raphael, The Transfiguration, 1516–20</small></div></article>
-      <article class="pc"><div class="pf" style="--ar:6599/7200"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Carl_Bloch_-_The_Sermon_on_the_Mount.jpg/1280px-Carl_Bloch_-_The_Sermon_on_the_Mount.jpg" alt="Carl Bloch, The Sermon on the Mount" loading="lazy"></div><div><p class="n">III</p><h3>The Word</h3><p>Sound teaching from Scripture that builds faith you can stand on, Monday to Monday.</p><small>Carl Bloch, The Sermon on the Mount, 1877</small></div></article>
-      <article class="pc"><div class="pf" style="--ar:6347/8140"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg/1280px-Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg" alt="Rembrandt, The Return of the Prodigal Son" loading="lazy"></div><div><p class="n">IV</p><h3>Restoration</h3><p>No one is too far gone. The Father runs to meet you, and this family will too.</p><small>Rembrandt, The Return of the Prodigal Son, c. 1669</small></div></article>
+      <article class="pc"><div class="pf" style="--ar:3002/3731" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg/1920px-Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg"><div class="in"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg/1280px-Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg" alt="Rembrandt, Christ in the Storm on the Sea of Galilee" loading="lazy"></div></div>
+        <div class="pt"><p class="n">I</p><h3>Deliverance</h3><p>Whatever storm you are in, Jesus is in the boat. We pray until chains break and peace comes.</p><span class="cap">Rembrandt, Christ in the Storm on the Sea of Galilee, 1633</span></div></article>
+      <article class="pc"><div class="pf" style="--ar:4000/4990" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg/1920px-Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg"><div class="in"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg/1280px-Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg" alt="Rembrandt, Moses with the Ten Commandments" loading="lazy"></div></div>
+        <div class="pt"><p class="n">II</p><h3>The Word &amp; prophecy</h3><p>God still speaks. Sound teaching from Scripture and a prophetic word for your season, your family and your future.</p><span class="cap">Rembrandt, Moses with the Ten Commandments, 1659</span></div></article>
+      <article class="pc"><div class="pf" style="--ar:6347/8140" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg/1920px-Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg"><div class="in"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg/1280px-Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg" alt="Rembrandt, The Return of the Prodigal Son" loading="lazy"></div></div>
+        <div class="pt"><p class="n">III</p><h3>Restoration</h3><p>No one is too far gone. The Father runs to meet you, and this family will too.</p><span class="cap">Rembrandt, The Return of the Prodigal Son, c. 1669</span></div></article>
     </div>
-    <div class="bar"><i id="bar"></i></div>
+    <div class="prog"><i id="prog"></i></div>
   </div>
 </section>
 
-<section class="cr act" id="action">
-  <p class="k r">IV · In action</p>
-  <h2 class="r" style="--dl:1">See God<br><em>in action.</em></h2>
-  <div class="grid">
-    <figure class="r" data-sp="-.05"><img src="https://scontent-jnb2-1.xx.fbcdn.net/v/t39.30808-6/911033591_1578177124344746_218548840758309704_n.avif?stp=dst-jpg_tt6&cstp=mx720x540&ctp=s720x540&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=DT_TObiaEosQ7kNvwHeCirR&_nc_oc=AdrNgFn2aDGc6AcGCw8TAdxOhwQW1w3oPBwNr5YBNxnTMAPozJaqRBelO7aalhP2jDk&_nc_zt=23&_nc_ht=scontent-jnb2-1.xx&_nc_gid=uyzN_WrR-d--kntYMAEAUQ&_nc_ss=79389&oh=00_AQUtkCf8cJhf33xbJkVI54hqwhUqJ8OhnPsjKeam3VdqBA&oe=6B1985EE" alt="The congregation worshipping with hands raised" loading="lazy" referrerpolicy="no-referrer"><figcaption>Sunday worship</figcaption></figure>
-    <figure class="r" style="--dl:1" data-sp=".06"><img src="https://scontent-jnb2-1.xx.fbcdn.net/v/t39.30808-6/869276867_1560807766081682_7018138472674294678_n.jpg?stp=dst-jpg_tt6&cstp=mx863x1081&ctp=s863x1081&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=btj0Ru7NIvAQ7kNvwF5FEMB&_nc_oc=Adpxcf63UUAsB96JwYk3868gVoEptR3O5rz3TcepbNrj3_Nig4AQ04GSkCAcqVGImSA&_nc_zt=23&_nc_ht=scontent-jnb2-1.xx&_nc_gid=H9EFsL2pDRoQz_W0f1fnFQ&_nc_ss=79389&oh=00_AQVK10ru0pVYh-Glfq7Wt5PMF_SD4pL9kt287vkrTaxF8g&oe=6B199D30" alt="Apostle Evans O. Samuel ministering at the altar" loading="lazy" referrerpolicy="no-referrer"><figcaption>The Word preached</figcaption></figure>
-    <figure class="r" style="--dl:2" data-sp="-.1"><img src="https://scontent-jnb2-1.xx.fbcdn.net/v/t39.30808-6/873734069_1560807822748343_7647613960369077626_n.jpg?stp=dst-jpg_tt6&cstp=mx692x864&ctp=s692x864&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=3Jp6aN0756kQ7kNvwG2rQy7&_nc_oc=AdrTPsuxThQX2cmE-FbjBGLyP5O1fSQM5c38EAK5R-V8VjBKNeVkbc9-DcpEDf1AzrU&_nc_zt=23&_nc_ht=scontent-jnb2-1.xx&_nc_gid=jgqeGYH6NvjHXI2juBYrmA&_nc_ss=79389&oh=00_AQX42Kaaa4hOudeFSMPILbZuOj6IieYrZJ6aNtxxbaYuow&oe=6B1998A7" alt="Members praising God in the service" loading="lazy" referrerpolicy="no-referrer"><figcaption>Praise</figcaption></figure>
+<section class="watch" id="watch" data-theme="dk" data-k="watch">
+  <div class="l">
+    <p class="lab" data-r>Voice of Deliverance TV</p>
+    <h2 data-r style="--d:1">Watch the <span class="s">Word</span>, wherever you are.</h2>
+    <p data-r style="--d:2">Full sermons, prophetic declarations and testimonies from Apostle Evans O. Samuel, posted every week.</p>
+    <div class="soc" data-r style="--d:3">
+      <a class="gl" href="https://www.tiktok.com/@apevans44" target="_blank" rel="noopener">TikTok<span class="cap">36.7K followers</span></a>
+      <a class="gl" href="https://www.youtube.com/@APOSTLEAMBEVANSSAMUEL" target="_blank" rel="noopener">YouTube<span class="cap">263 messages</span></a>
+      <a class="gl" href="https://www.facebook.com/people/Apostle-Amb-Evans-O-Samuel/100064574204986/" target="_blank" rel="noopener">Facebook<span class="cap">Live services</span></a>
+      <a class="gl" href="https://www.instagram.com/apevanssamuel/" target="_blank" rel="noopener">Instagram<span class="cap">@apevanssamuel</span></a>
+    </div>
   </div>
-  <p class="note r">Every service is a meeting with God: lively praise, a prophetic word, prayer for deliverance and healing, and a family that welcomes you by name.</p>
-</section>
-
-<section class="vod" id="watch">
-  <div class="hd"><div><p class="k r">V · Watch</p><h2 class="r" style="--dl:1">Voice of <em>Deliverance</em> TV</h2></div><p class="r" style="--dl:2">Can't make it on Sunday? Short messages every week, full sermons and prophetic declarations from Apostle Evans O. Samuel, wherever you are.</p></div>
-  <div style="overflow:hidden"><div class="orbs" id="orbs"></div></div>
-  <div class="socials r">
-    <a class="so" href="https://www.tiktok.com/@apevans44" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6Z"/></svg></i><span><b>TikTok</b><small>36.7K followers</small></span></a>
-    <a class="so" href="https://www.youtube.com/@APOSTLEAMBEVANSSAMUEL" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg></i><span><b>YouTube</b><small>263 messages</small></span></a>
-    <a class="so" href="https://www.facebook.com/people/Apostle-Amb-Evans-O-Samuel/100064574204986/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.3 2 10.5 3.9 10.5 6v2H8v3h2.5v11H14V11h2.6l.4-3Z"/></svg></i><span><b>Facebook</b><small>Live services &amp; reels</small></span></a>
-    <a class="so" href="https://www.instagram.com/apevanssamuel/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3Zm0 7.8a3.1 3.1 0 1 1 3.1-3.1 3.1 3.1 0 0 1-3.1 3.1Zm6-8a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1ZM12 3.6c2.7 0 3 0 4.1.1 2.7.1 4 1.4 4.1 4.1.1 1.1.1 1.4.1 4.1s0 3-.1 4.1c-.1 2.7-1.4 4-4.1 4.1-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1.1-.1-1.4-.1-4.1s0-3 .1-4.1c.1-2.7 1.4-4 4.1-4.1 1.1-.1 1.4-.1 4.1-.1M12 2c-2.7 0-3.1 0-4.1.1C4.2 2.3 2.3 4.2 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 3.7 2.1 5.6 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.7-.2 5.6-2.1 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-3.7-2.1-5.6-5.8-5.8C15.1 2 14.7 2 12 2Z"/></svg></i><span><b>Instagram</b><small>@apevanssamuel</small></span></a>
+  <div class="vids">
+    <button class="vc" data-yt="I7YMdtMD5Jw" data-r style="--d:2"><div class="vt"><img src="https://i.ytimg.com/vi/I7YMdtMD5Jw/sddefault.jpg" alt="Prophetic declaration, Apostle Evans O. Samuel" loading="lazy" referrerpolicy="no-referrer"><span class="gl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></div><h3>Prophetic declaration</h3><span class="cap">Apostle Evans O. Samuel · YouTube</span></button>
+    <button class="vc" data-yt="LRoroZJ0S5U" data-r style="--d:3"><div class="vt"><img src="https://i.ytimg.com/vi/LRoroZJ0S5U/sddefault.jpg" alt="Testimonies from Christ And His Church" loading="lazy" referrerpolicy="no-referrer"><span class="gl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></div><h3>Testimonies</h3><span class="cap">Christ And His Church · YouTube</span></button>
+    <div class="more" data-r style="--d:4"><span class="cap">263 messages on the channel, with new ones every week</span><a class="gl" href="https://www.youtube.com/@APOSTLEAMBEVANSSAMUEL/videos" target="_blank" rel="noopener">All messages</a></div>
   </div>
 </section>
 
-<section class="visit" id="visit">
-  <div class="bg"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Adoration_of_the_shepherds%2C_by_Gerard_van_Honthorst.jpg/1920px-Adoration_of_the_shepherds%2C_by_Gerard_van_Honthorst.jpg" alt="" loading="lazy"></div>
-  <div class="gr">
+<section class="visit" id="visit" data-theme="dk" data-k="visit">
+  <div class="glow" aria-hidden="true"><i></i><i></i></div>
+  <div class="vg">
     <div>
-      <p class="k r">VI · Visit</p>
-      <h2 class="r" style="--dl:1">There is a seat<br><em>saved for you.</em></h2>
-      <p class="lead r" style="--dl:2">We meet two minutes from Standard Bank Headquarters in Selby. Call or WhatsApp us for this week's service times, or if you'd like someone to pray with you.</p>
-      <div class="info r" style="--dl:3">
-        <a class="w" href="https://www.google.com/maps/search/?api=1&amp;query=39+Webber+Street%2C+Selby%2C+Johannesburg%2C+2001" target="_blank" rel="noopener"><small>Find us</small><b>39 Webber Street, Selby, Johannesburg, 2001</b></a>
-        <a href="tel:+27623298966"><small>Call</small><b>062 329 8966</b></a>
-        <a href="https://wa.me/27623298966" target="_blank" rel="noopener"><small>WhatsApp</small><b>Message us</b></a>
-        <a class="w" href="mailto:christchurch31@yahoo.co.za"><small>Email</small><b>christchurch31@yahoo.co.za</b></a>
+      <p class="lab" data-r>Visit</p>
+      <h2 data-r style="--d:1">There is a seat<br><span class="s">saved for you.</span></h2>
+      <p class="lead" data-r style="--d:2">Call or WhatsApp us for this week's service times, or if you'd like someone to pray with you.</p>
+      <div class="info" data-r style="--d:3">
+        <a class="w" href="https://www.google.com/maps/search/?api=1&amp;query=39+Webber+Street%2C+Selby%2C+Johannesburg%2C+2001" target="_blank" rel="noopener"><span class="lab">Find us</span><b>39 Webber Street, Selby, Johannesburg</b></a>
+        <a href="tel:+27623298966"><span class="lab">Call</span><b>062 329 8966</b></a>
+        <a href="https://wa.me/27623298966" target="_blank" rel="noopener"><span class="lab">WhatsApp</span><b>Message us</b></a>
+        <a class="w" href="mailto:christchurch31@yahoo.co.za"><span class="lab">Email</span><b>christchurch31@yahoo.co.za</b></a>
       </div>
     </div>
-    <form id="pf" class="r" style="--dl:2" novalidate>
-      <h3>Prayer &amp; <em>visit</em> requests</h3>
-      <p>Tell us what you need. It goes straight to the church on WhatsApp.</p>
-      <div class="row2">
-        <div class="f"><label for="fn">Your name</label><input id="fn" autocomplete="name"></div>
-        <div class="f"><label for="ft">I'd like to</label><select id="ft"><option>Visit on Sunday</option><option>Request prayer</option><option>Request deliverance prayer</option><option>Speak to the Apostle</option><option>Arrange transport</option></select></div>
-      </div>
-      <div class="f"><label for="fm">Message</label><textarea id="fm" placeholder="Share as much or as little as you like"></textarea></div>
-      <button class="b" type="submit">Send on WhatsApp</button>
+    <form id="pf" novalidate data-r style="--d:2">
+      <h3>Prayer &amp; visit requests</h3>
+      <p>It goes straight to the church on WhatsApp.</p>
+      <div class="f"><label class="lab" for="fn">Your name</label><input id="fn" autocomplete="name"></div>
+      <div class="f"><span class="lab">I'd like to</span><div class="chips" id="chips"><button type="button" class="on">Visit on Sunday</button><button type="button">Request prayer</button><button type="button">Speak to the Apostle</button><button type="button">Arrange transport</button></div></div>
+      <div class="f"><label class="lab" for="fm">Message</label><textarea id="fm" placeholder="Share as much or as little as you like"></textarea></div>
+      <button class="mg" type="submit"><span class="ring"></span><span class="face"></span>Send on WhatsApp</button>
     </form>
   </div>
-  <footer><span>© <span id="yr"></span> Christ And His Church Ministries Int'l · Voice of Deliverance TV</span><span>Paintings: public domain, via Wikimedia Commons</span><span>Website by <a href="https://digitalswitch.co.za" target="_blank" rel="noopener">Digital Switch</a></span></footer>
+  <div class="foot cap"><span>© <span id="yr"></span> Christ And His Church Ministries Int'l</span><span>Paintings: public domain, via Wikimedia Commons</span><span class="m-only"><a href="mailto:christchurch31@yahoo.co.za">christchurch31@yahoo.co.za</a></span><span>Website by <a href="https://digitalswitch.co.za" target="_blank" rel="noopener">Digital Switch</a></span></div>
 </section>
 
-<div class="fab"><a class="fc" href="tel:+27623298966">Call the church</a><a class="fw" href="https://wa.me/27623298966" target="_blank" rel="noopener" aria-label="WhatsApp the church"><svg viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5Z"/></svg></a></div>
+<div class="fab" id="fab"><a class="gl" href="tel:+27623298966"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a><a class="gl wa" href="https://wa.me/27623298966" target="_blank" rel="noopener" aria-label="WhatsApp the church"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Viewer"><img alt=""><div class="yt" id="yt"></div><button class="gl x" id="lbx">Close</button></div>
 
 <script>
 (function(){
-var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
-var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-$('#yr').textContent=new Date().getFullYear();
-
-/* stars: twinkling dust and a few four-point stars */
-var cv=$('#stars'),cx=cv.getContext('2d'),S=[],W=0,H=0,DPR=Math.min(2,devicePixelRatio||1);
-function sz(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);S=[];var n=Math.round(W*H/2600);
-  for(var i=0;i<n;i++)S.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.1+.2,p:Math.random()*6.28,s:.4+Math.random()*1.4,big:Math.random()<.025})}
-sz();addEventListener('resize',sz);
-function star(x,y,r,a){cx.globalAlpha=a;cx.fillStyle='#f6e7bd';cx.beginPath();cx.arc(x,y,r,0,6.283);cx.fill()}
-function sparkle(x,y,l,a){cx.globalAlpha=a;cx.strokeStyle='#f6e7bd';cx.lineWidth=.8;cx.beginPath();cx.moveTo(x-l,y);cx.lineTo(x+l,y);cx.moveTo(x,y-l);cx.lineTo(x,y+l);cx.stroke();star(x,y,1.3,a)}
-
-/* scroll-linked scenes */
-var hero=$('#top'),win=$('#win'),ht=$('#ht'),ht2=$('#ht2'),cue=$('#cue');
-var walk=$('#pillars'),track=$('#track'),bar=$('#bar'),pn=$('#pn'),cards=$$('.pc .pf'),ROM=['I','II','III','IV'];
-var say=$('#say');
-/* split the welcome statement into words that light up as you read */
-(function(){var out='';say.childNodes.forEach(function(n){if(n.nodeType===3)n.textContent.split(/(\s+)/).forEach(function(w){out+=/\S/.test(w)?'<span class="w">'+w+'</span>':w});else out+='<span class="w">'+n.outerHTML+'</span>'});say.innerHTML=out})();
-var words=$$('#say .w');
-var ss=function(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
-var mob=function(){return innerWidth<=900};
-var t0=performance.now(),lastY=-1;
-function frame(now){
-  var y=scrollY,vh=innerHeight,t=(now-t0)/1000;
-  /* stars */
-  if(y<hero.offsetHeight){cx.clearRect(0,0,W,H);for(var i=0;i<S.length;i++){var s=S[i],a=.25+.75*Math.abs(Math.sin(t*s.s+s.p));var yy=(s.y-y*.08*s.r+H)%H;if(s.big)sparkle(s.x,yy,4+s.r*4,a*.9);else star(s.x,yy,s.r,a*.8)}}
-  if(y!==lastY){lastY=y;
-    /* hero: the window opens into the painting */
-    var hp=Math.max(0,Math.min(1,y/(hero.offsetHeight-vh))),o=ss(.05,.7,hp);
-    var w0=Math.min(vh*.34,innerWidth*.3),h0=Math.min(vh*.52,innerWidth*.46);if(mob()){w0=innerWidth*.56;h0=vh*.42}
-    win.style.setProperty('--ww',(w0+(innerWidth-w0)*o).toFixed(1)+'px');
-    win.style.setProperty('--wh',(h0+(vh-h0)*o).toFixed(1)+'px');
-    win.style.borderRadius=(999*(1-o)).toFixed(0)+'px '+(999*(1-o)).toFixed(0)+'px 0 0';
-    win.style.setProperty('--ws',(1.25-.2*o).toFixed(3));win.style.setProperty('--wv',(1-o*.6).toFixed(3));
-    ht.style.opacity=(1-ss(0,.3,hp)).toFixed(3);ht.style.transform='translateY('+(-ss(0,.3,hp)*60).toFixed(1)+'px)';
-    cue.style.opacity=(1-ss(0,.1,hp))*.7;
-    ht2.style.opacity=ss(.65,.85,hp).toFixed(3);
-    var endz=y+vh>document.documentElement.scrollHeight-vh*.6;document.body.classList.toggle('hide-fab',y<hero.offsetHeight-vh*.6||endz);document.body.classList.toggle('end',endz);
-    /* welcome words */
-    var r=say.getBoundingClientRect(),q=ss(vh*.85,vh*.25,r.top+r.height*.5);var on=Math.round(q*words.length);
-    for(var j=0;j<words.length;j++)words[j].classList.toggle('on',j<on);
-    /* gallery walk */
-    if(!mob()){var wr=walk.getBoundingClientRect(),wp=Math.max(0,Math.min(1,-wr.top/(walk.offsetHeight-vh)));
-      var max=track.scrollWidth-innerWidth+parseFloat(getComputedStyle(track).paddingLeft)*0;var tx=-wp*(track.scrollWidth-innerWidth*.62);
-      track.style.transform='translate3d('+tx.toFixed(1)+'px,0,0)';bar.parentNode.style.setProperty('--p',wp.toFixed(4));
-      var mid=innerWidth/2,best=0,bd=1e9;cards.forEach(function(c,k){var b=c.getBoundingClientRect(),cc=b.left+b.width/2,d=cc-mid;c.style.setProperty('--ry',Math.max(-14,Math.min(14,d/innerWidth*-24)).toFixed(2)+'deg');if(Math.abs(d)<bd){bd=Math.abs(d);best=k}});pn.textContent=ROM[best]}
-    /* rail */
-    $$('.rail a').forEach(function(a){var s=document.getElementById(a.dataset.s);if(!s)return;var b=s.getBoundingClientRect();a.classList.toggle('on',b.top<vh*.5&&b.bottom>vh*.5)});
-    /* parallax photos */
-    $$('[data-sp]').forEach(function(f){var b=f.getBoundingClientRect();f.style.transform='translate3d(0,'+((b.top+b.height/2-vh/2)*+f.dataset.sp).toFixed(1)+'px,0)'});
-  }
-  requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
+var d=document,b=d.body,W=innerWidth,H=innerHeight,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var cl=function(v,a,z){return Math.min(z,Math.max(a,v))},E=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+d.getElementById('yr').textContent=new Date().getFullYear();
+addEventListener('resize',function(){W=innerWidth;H=innerHeight;measure();sizeStars();placePill(true)});
 
 /* reveal */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-$$('.r').forEach(function(el){if(/shot=1/.test(location.search))el.classList.add('in');else io.observe(el)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+d.querySelectorAll('[data-r]').forEach(function(el){io.observe(el)});
 
-/* Voice of Deliverance orbs: real messages from the YouTube channel */
-var P='https://upload.wikimedia.org/wikipedia/commons/thumb/';
-var ORBS=[
- ['You cannot be anointed and be ordinary','Short message',P+'b/b5/Transfigurazione_%28Raffaello%29_September_2015-1a.jpg/960px-Transfigurazione_%28Raffaello%29_September_2015-1a.jpg'],
- ['The blessings of obedience','Full sermon · 52 min',P+'9/9c/Carl_Bloch_-_The_Sermon_on_the_Mount.jpg/960px-Carl_Bloch_-_The_Sermon_on_the_Mount.jpg'],
- ['Those who gather against you shall scatter','Short message',P+'f/f3/Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg/960px-Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg'],
- ['You are a royal priesthood','Short message',P+'4/4a/Raphaels_Disputation_of_the_Holy_Sacrament.jpg/960px-Raphaels_Disputation_of_the_Holy_Sacrament.jpg'],
- ['Greater miracles ahead of you','Short message',P+'9/95/Adoration_of_the_shepherds%2C_by_Gerard_van_Honthorst.jpg/960px-Adoration_of_the_shepherds%2C_by_Gerard_van_Honthorst.jpg'],
- ['God is giving you the anointing to rule','Short message',P+'5/5b/Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg/960px-Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg'],
- ['Prophetic declaration','Apostle Evans O. Samuel',P+'9/93/Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg/960px-Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg']];
-var YT='https://www.youtube.com/@APOSTLEAMBEVANSSAMUEL/videos';
-var html=ORBS.concat(ORBS).map(function(o){return '<a class="orb" href="'+YT+'" target="_blank" rel="noopener"><div class="c"><img src="'+o[2]+'" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><h4>'+o[0]+'</h4><span>'+o[1]+'</span></a>'}).join('');
-$('#orbs').innerHTML=html;
+/* stars */
+var cv=d.getElementById('stars'),cx=cv.getContext('2d'),S=[],dpr=Math.min(2,devicePixelRatio||1);
+function sizeStars(){cv.width=W*dpr;cv.height=H*dpr;S=[];var n=Math.round(W*H/9000);for(var i=0;i<n;i++)S.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.1+.25,p:Math.random()*6.28,s:.4+Math.random()*1.2,v:.02+Math.random()*.06})}
+sizeStars();
+function drawStars(t){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);for(var i=0;i<S.length;i++){var s=S[i];s.y-=s.v;if(s.y<-2)s.y=H+2;var a=.25+.55*(.5+.5*Math.sin(t*.001*s.s+s.p));cx.globalAlpha=a;cx.fillStyle='#f1dfb3';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}}
 
-/* prayer & visit request: opens WhatsApp */
-$('#pf').addEventListener('submit',function(e){e.preventDefault();var n=$('#fn').value.trim()||'a visitor';
-  var m='Hello Christ And His Church, my name is '+n+'. I would like to: '+$('#ft').value+'.'+($('#fm').value.trim()?' '+$('#fm').value.trim():'');
-  window.open('https://wa.me/27623298966?text='+encodeURIComponent(m),'_blank')});
+/* hero geometry */
+var hero=d.getElementById('top'),ab=d.getElementById('archbox'),win=d.getElementById('win'),img=d.getElementById('heroimg'),fr=d.getElementById('frame'),ht=d.getElementById('ht'),vs=d.getElementById('vs'),sc=d.getElementById('scrim'),cr=d.getElementById('credit'),cue=d.getElementById('cue');
+var A={};function measure(){var r=ab.getBoundingClientRect();A={t:r.top,l:r.left,r:W-r.right,b:H-r.bottom,w:r.width};secs=[].map.call(d.querySelectorAll('[data-k].hero,[data-k].wel,[data-k].walk,[data-k].watch,[data-k].visit'),function(s){return s});walkM()}
+
+/* pillars */
+var walk=d.getElementById('pillars'),track=d.getElementById('track'),pcs=track.querySelectorAll('.pc'),pfs=track.querySelectorAll('.pf'),pn=d.getElementById('pn'),prog=d.getElementById('prog'),WM={};
+function walkM(){WM.max=Math.max(0,track.scrollWidth-W)}
+var secs=[];measure();
+
+/* smoothed scroll loop */
+var sy=scrollY,last=-1,py=scrollY;
+function frame(t){
+ var ty=scrollY;sy+= (ty-sy)*(RM?1:.13);if(Math.abs(ty-sy)<.2)sy=ty;
+ var hh=hero.offsetHeight-H,p=cl(sy/hh,0,1),e=E(cl(p/.62,0,1));
+ if(sy<hero.offsetHeight){
+  var k=1-e,R=A.w/2*k;
+  var ci='inset('+(A.t*k).toFixed(1)+'px '+(A.r*k).toFixed(1)+'px '+(A.b*k).toFixed(1)+'px '+(A.l*k).toFixed(1)+'px round '+R.toFixed(1)+'px '+R.toFixed(1)+'px 0 0)';
+  win.style.clipPath=ci;win.style.webkitClipPath=ci;
+  img.style.transform='scale('+(1.14-.14*e).toFixed(4)+')';
+  fr.style.cssText='top:'+(A.t*k)+'px;left:'+(A.l*k)+'px;right:'+(A.r*k)+'px;bottom:'+(A.b*k)+'px;border-radius:'+R+'px '+R+'px 0 0;opacity:'+cl(1-e*1.6,0,1);
+  ab.style.opacity=cl(1-p*3,0,1);
+  var to=cl(1-p/.22,0,1);ht.style.opacity=to;ht.style.visibility=to<.01?'hidden':'visible';ht.style.translate='0 '+(-50*cl(p/.22,0,1)).toFixed(1)+'px';
+  var vo=cl((p-.7)/.18,0,1);vs.style.opacity=vo;vs.style.translate='0 '+(22*(1-vo)).toFixed(1)+'px';
+  sc.style.opacity=cl((p-.5)/.3,0,1);cr.style.opacity=vo*.9;cue.style.opacity=cl(1-p*8,0,1);
+  drawStars(t);
+ }
+ /* walk */
+ var wr=walk.getBoundingClientRect(),wt=walk.offsetTop,wh=walk.offsetHeight-H,wp=cl((sy-wt)/wh,0,1);
+ if(wr.bottom>0&&wr.top<H){var n=pcs.length-1,tt=wp*n,ii=Math.min(n-1,Math.floor(tt)),ff=cl((tt-ii-.22)/.56,0,1),x=-WM.max*((ii+ff*ff*(3-2*ff))/n);track.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';
+  for(var i=0;i<pfs.length;i++){var q=pfs[i].getBoundingClientRect(),c=(q.left+q.width/2-W/2)/W;pfs[i].style.transform='rotateY('+cl(-c*14,-12,12).toFixed(2)+'deg)'}
+  prog.style.transform='scaleX('+wp.toFixed(4)+')';pn.textContent=['I','II','III'][Math.min(2,Math.round(wp*2))]}
+ if(Math.abs(sy-last)>.5){state();last=sy}
+ var dy=ty-py;if(Math.abs(dy)>6){b.classList.toggle('nav-up',dy>0&&ty>H*.5&&!b.classList.contains('mo'));py=ty}
+ stepPill();
+ requestAnimationFrame(frame)}
+
+/* section state: theme, active, fab, toc */
+var navLinks=d.querySelectorAll('.pill a,.toc a,.menu a'),cur='',fab=d.getElementById('fab'),fabOK=true,txt=[];
+function state(){var mid=H*.45,act='top',th='dk';
+ secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)act=s.dataset.k;if(r.top<=40&&r.bottom>40)th=s.dataset.theme});
+ b.classList.toggle('lt',th==='lt');
+ if(act!==cur){cur=act;navLinks.forEach(function(a){a.classList.toggle('on',a.dataset.k===act)});
+  var tl=[].slice.call(d.querySelectorAll('.toc a')),ix=tl.findIndex(function(a){return a.dataset.k===act});tl.forEach(function(a,i){a.classList.toggle('nb',ix>=0&&Math.abs(i-ix)===1)});
+  if(!hov)pillTo(act)}
+ var inHero=scrollY<hero.offsetHeight-H*.6,vr=d.getElementById('visit').getBoundingClientRect(),atEnd=vr.top<H*.6;
+ b.classList.toggle('toc-on',!inHero&&!atEnd);
+ var show=!inHero&&!atEnd;
+ if(show){var f=fab.getBoundingClientRect();if(!b.classList.contains('fab-on')){f={left:W-(W<=760?150:170),right:W-14,top:H-70,bottom:H-14}}
+  show=!txt.some(function(el){var r=el.getBoundingClientRect();return r.width&&r.right>f.left-8&&r.left<f.right+8&&r.bottom>f.top-8&&r.top<f.bottom+8&&getComputedStyle(el).opacity>.05})}
+ b.classList.toggle('fab-on',show)}
+txt=[].slice.call(d.querySelectorAll('main h2,section h2,section h3,section p,section .lab,section .cap,section .gl,section .mg,section blockquote,.vt,.pf'));
+
+/* gooey pill */
+var pill=d.getElementById('pill'),b1=d.getElementById('bl1'),b2=d.getElementById('bl2'),items=pill.querySelectorAll('a'),hov=false;
+var G={tx:6,tw:60,x1:6,w1:60,v1:0,vw1:0,x2:6,w2:60,v2:0,vw2:0,on:false};
+function pillTo(k){var a=pill.querySelector('[data-k="'+k+'"]');if(!a)return;G.tx=a.offsetLeft;G.tw=a.offsetWidth}
+function placePill(now){pillTo(cur||'top');if(now){G.x1=G.x2=G.tx;G.w1=G.w2=G.tw}}
+items.forEach(function(a){a.addEventListener('mouseenter',function(){hov=true;G.tx=a.offsetLeft;G.tw=a.offsetWidth})});
+pill.addEventListener('mouseleave',function(){hov=false;pillTo(cur)});
+var lt=0;function stepPill(){var t=performance.now(),dt=Math.min(.032,(t-(lt||t))/1000)||.016;lt=t;
+ function sp(x,v,tg,k,c){var a=-k*(x-tg)-c*v;v+=a*dt;x+=v*dt;return[x,v]}
+ var r=sp(G.x1,G.v1,G.tx,350,28);G.x1=r[0];G.v1=r[1];r=sp(G.w1,G.vw1,G.tw,350,28);G.w1=r[0];G.vw1=r[1];
+ r=sp(G.x2,G.v2,G.tx,150,20);G.x2=r[0];G.v2=r[1];r=sp(G.w2,G.vw2,G.tw,150,20);G.w2=r[0];G.vw2=r[1];
+ b1.style.transform='translateX('+G.x1.toFixed(2)+'px)';b1.style.width=G.w1.toFixed(2)+'px';
+ b2.style.transform='translateX('+(G.x2+G.w2*.1).toFixed(2)+'px)';b2.style.width=(G.w2*.8).toFixed(2)+'px'}
+if(d.fonts)d.fonts.ready.then(function(){measure();placePill(true)});
+placePill(true);
+
+/* magnetic glow buttons */
+d.querySelectorAll('.mg').forEach(function(m){var tx=0,ty=0,x=0,y=0,run=false;
+ function loop(){x+=(tx-x)*.18;y+=(ty-y)*.18;m.style.transform='translate('+x.toFixed(2)+'px,'+y.toFixed(2)+'px)';if(Math.abs(tx-x)>.05||Math.abs(ty-y)>.05)requestAnimationFrame(loop);else run=false}
+ function go(){if(!run){run=true;requestAnimationFrame(loop)}}
+ m.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=m.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);tx=dx*.28;ty=dy*.38;m.style.setProperty('--mx',(e.clientX-r.left)+'px');m.style.setProperty('--my',(e.clientY-r.top)+'px');go()});
+ m.addEventListener('pointerleave',function(){tx=0;ty=0;m.style.removeProperty('--mx');m.style.removeProperty('--my');go()})});
+
+/* lightbox */
+var lb=d.getElementById('lb'),lbi=lb.querySelector('img'),yt=d.getElementById('yt');
+function openImg(src,alt){lb.classList.remove('v');lbi.src=src;lbi.alt=alt||'';lb.classList.add('on')}
+function closeLb(){lb.classList.remove('on');setTimeout(function(){yt.innerHTML=''},450)}
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.id==='lbx'||e.target===lbi)closeLb()});
+addEventListener('keydown',function(e){if(e.key==='Escape'){closeLb();b.classList.remove('mo')}});
+pfs.forEach(function(f){f.addEventListener('click',function(){openImg(f.dataset.full,f.querySelector('img').alt)})});
+win.addEventListener('click',function(){openImg(img.src,img.alt)});
+d.querySelectorAll('.vc').forEach(function(v){var im=v.querySelector('img');im.addEventListener('error',function(){if(!/hqdefault/.test(im.src))im.src='https://i.ytimg.com/vi/'+v.dataset.yt+'/hqdefault.jpg'},{once:false});
+ v.addEventListener('click',function(){lb.classList.add('v');yt.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Sermon video"></iframe>';lb.classList.add('on')})});
+
+/* mobile menu */
+var mb=d.getElementById('mb');mb.addEventListener('click',function(){var o=b.classList.toggle('mo');mb.textContent=o?'Close':'Menu';mb.setAttribute('aria-expanded',o)});
+d.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){b.classList.remove('mo');mb.textContent='Menu'})});
+
+/* form */
+var chips=d.querySelectorAll('#chips button'),want='Visit on Sunday';
+chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.classList.toggle('on',x===c)});want=c.textContent})});
+d.getElementById('pf').addEventListener('submit',function(e){e.preventDefault();var n=d.getElementById('fn').value.trim(),m=d.getElementById('fm').value.trim();
+ var msg='Hello Christ And His Church, '+(n?'my name is '+n+'. ':'')+'I would like to: '+want+'.'+(m?'\n\n'+m:'');open('https://wa.me/27623298966?text='+encodeURIComponent(msg),'_blank')});
+
+requestAnimationFrame(frame);
 })();
 </script>
 </body>
