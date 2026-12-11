@@ -62,7 +62,8 @@ p{font-size:var(--t-body)}
 @media (max-width:760px){
  html{scroll-snap-type:y proximity}
  .pg{scroll-snap-align:start;height:100svh}
- @supports (height:100lvh){.pg{height:100lvh;padding-bottom:calc(var(--pb) + 100lvh - 100svh)}}
+ .hero{height:170svh;scroll-snap-align:start}.hero>.st{scroll-snap-align:none}
+ @supports (height:100lvh){.pg{height:100lvh;padding-bottom:calc(var(--pb) + 100lvh - 100svh)}.hero>.st{height:100lvh}}
 }
 
 /* reveal */
@@ -113,7 +114,13 @@ body.toc-on .toc{opacity:1;pointer-events:auto}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .28 0 0 0 0 .35 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* ---------- hero ---------- */
-.hero{padding-bottom:0}
+.hero{position:relative;height:220svh}
+.hero>.st{position:sticky;top:0;padding-bottom:0;height:100svh}
+.win{position:absolute;inset:0;z-index:1;overflow:hidden;cursor:zoom-in;will-change:clip-path;clip-path:inset(50% 50% 50% 50%)}
+.win img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kb 22s ease-in-out infinite alternate}
+.win:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);transform:translateX(-100%);animation:sheen 7s 2s ease-in-out infinite}
+.wcap{position:absolute;z-index:3;left:var(--px);bottom:24px;padding:9px 14px;opacity:0;pointer-events:none}
+.ht{position:relative;z-index:2}.mq{z-index:2}
 .hg{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:4vw;align-items:center}
 .ht .lab{margin-bottom:24px}
 h1{font-size:var(--t-display);line-height:.98;letter-spacing:-.02em}
@@ -124,17 +131,17 @@ h1 .l:nth-child(2)>span{animation-delay:.12s}
 .ht>p{color:var(--mute);max-width:460px;margin:24px 0 32px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .fade-in{opacity:0;animation:fi 1.2s .6s var(--ease) forwards}@keyframes fi{to{opacity:1}}
-.arch{position:relative;justify-self:center;height:min(62svh,44vw);aspect-ratio:3/4;will-change:transform}
-.arch .geo{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);color:var(--gold);opacity:.5;pointer-events:none}
+.arch{position:relative;justify-self:center;height:min(62svh,44vw);aspect-ratio:3/4}
+.arch .geo{position:absolute;z-index:0;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);color:var(--gold);opacity:.5;pointer-events:none}
 .geo circle,.geo path{fill:none;stroke:currentColor;stroke-width:.6;stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 3.2s var(--ease) forwards}
 .geo g{transform-origin:200px 200px;animation:rot 90s linear infinite}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes rot{to{transform:rotate(360deg)}}
-.aw{position:absolute;inset:0;border-radius:999px 999px 4px 4px;overflow:hidden;background:var(--sky);box-shadow:0 0 0 10px rgba(255,255,255,.55),0 0 0 11px rgba(180,134,58,.45),0 40px 80px -30px rgba(31,29,51,.45);cursor:zoom-in}
+.aw{position:absolute;z-index:2;inset:0;border-radius:999px 999px 4px 4px;pointer-events:none;box-shadow:0 0 0 10px rgba(255,255,255,.55),0 0 0 11px rgba(180,134,58,.45),0 40px 80px -30px rgba(31,29,51,.45)}
 .aw img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kb 22s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
 .aw:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);transform:translateX(-100%);animation:sheen 7s 2s ease-in-out infinite}
 @keyframes sheen{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-.tag{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);white-space:nowrap;padding:8px 14px}
+.tag{z-index:3;position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);white-space:nowrap;padding:8px 14px}
 .tag:hover{transform:translateX(-50%)}
 .mq{position:relative;margin:0 calc(-1*var(--px));border-top:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0 18px}
 .mq div{display:inline-flex;animation:mq 38s linear infinite}
@@ -358,23 +365,24 @@ body.mo .menu a{opacity:1;transform:none}
   <a href="#top" data-k="top">Home</a><a href="#welcome" data-k="welcome">Welcome</a><a href="#pillars" data-k="pillars">Pillars</a><a href="#watch" data-k="watch">Watch</a><a href="#give" data-k="give">Visit &amp; give</a>
 </div>
 
-<header class="pg hero" id="top" data-k="top">
+<header class="hero" id="top" data-k="top"><div class="pg st" id="hst">
   <div class="skyfb"></div><canvas class="sky" id="sky" aria-hidden="true"></canvas><div class="grain"></div>
+  <div class="win" id="win" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Carl_Bloch_-_The_Sermon_on_the_Mount.jpg/1920px-Carl_Bloch_-_The_Sermon_on_the_Mount.jpg"><img id="wimg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Carl_Bloch_-_The_Sermon_on_the_Mount.jpg/1920px-Carl_Bloch_-_The_Sermon_on_the_Mount.jpg" alt="Carl Bloch, The Sermon on the Mount: Jesus teaching the people on a hillside" fetchpriority="high"></div>
   <div class="hg">
     <div class="ht">
-      <p class="lab fade-in"><span class="dk-only">Ministries International · </span>Selby, Johannesburg</p>
       <h1><span class="l"><span>Christ</span></span><span class="l"><span><span class="s">and</span> His Church</span></span></h1>
       <p class="fade-in">A house of deliverance, prophecy and the Word, led by Apostle Amb. Evans O. Samuel. Come as you are.</p>
       <div class="btns fade-in"><a class="mg" href="#give"><span class="ring"></span><span class="face"></span>Plan your visit<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="gl" href="#watch">Watch a message</a></div>
     </div>
     <div class="arch" id="arch">
       <svg class="geo" viewBox="0 0 400 400" aria-hidden="true"><g><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="150"/><circle cx="200" cy="105" r="95"/><circle cx="200" cy="295" r="95"/><circle cx="118" cy="152" r="95"/><circle cx="282" cy="152" r="95"/><circle cx="118" cy="248" r="95"/><circle cx="282" cy="248" r="95"/><path d="M200 10v380M10 200h380"/></g></svg>
-      <div class="aw" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Carl_Bloch_-_The_Sermon_on_the_Mount.jpg/1920px-Carl_Bloch_-_The_Sermon_on_the_Mount.jpg"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Carl_Bloch_-_The_Sermon_on_the_Mount.jpg/1280px-Carl_Bloch_-_The_Sermon_on_the_Mount.jpg" alt="Carl Bloch, The Sermon on the Mount: Jesus teaching the people on a hillside" fetchpriority="high"></div>
+      <div class="aw" id="aw"></div>
       <span class="gl tag cap">Carl Bloch, The Sermon on the Mount, 1877</span>
     </div>
   </div>
   <div class="mq" aria-hidden="true"><div><span>Deliverance</span><span class="s">Prophecy</span><span>The Word</span><span class="s">Restoration</span><span>Worship</span><span class="s">Healing</span><span>Deliverance</span><span class="s">Prophecy</span><span>The Word</span><span class="s">Restoration</span><span>Worship</span><span class="s">Healing</span></div></div>
-</header>
+  <p class="gl cap wcap" id="wcap">Carl Bloch, The Sermon on the Mount, 1877</p>
+</div></header>
 
 <section class="pg wel" id="welcome" data-k="welcome">
   <div class="wg">
@@ -496,10 +504,16 @@ var t0=performance.now(),drawn=false;
 function sky(t){if(!gl||!vis)return;if(RM&&drawn)return;gl.uniform1f(uT,RM?12:(t-t0)/1000+12);gl.uniform2f(uR,cv.width,cv.height);gl.drawArrays(gl.TRIANGLES,0,3);drawn=true}
 
 /* loop */
-var arch=d.getElementById('arch'),sy=scrollY,py=scrollY,last=-1,secs=[].slice.call(d.querySelectorAll('.pg[data-k]')),cardEls=d.querySelectorAll('.card');
+var arch=d.getElementById('arch'),hero=d.getElementById('top'),hst=d.getElementById('hst'),win=d.getElementById('win'),wimg=d.getElementById('wimg'),aw=d.getElementById('aw'),ht=d.querySelector('.ht'),mq=d.querySelector('.mq'),tagE=d.querySelector('.tag'),geo=arch.querySelector('.geo'),wcap=d.getElementById('wcap'),A={};
+ function measure(){var a=arch.getBoundingClientRect(),h=hst.getBoundingClientRect();A={t:a.top-h.top,l:a.left-h.left,r:h.right-a.right,b:h.bottom-a.bottom,w:a.width}}
+ measure();addEventListener('resize',measure);if(d.fonts)d.fonts.ready.then(measure);
+ var E=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},cl=function(v,a,z){return Math.min(z,Math.max(a,v))};
+ var sy=scrollY,py=scrollY,last=-1,secs=[].slice.call(d.querySelectorAll('.pg[data-k],header.hero')),cardEls=d.querySelectorAll('.card');
 function frame(t){
  var ty=scrollY;sy+=(ty-sy)*(RM?1:.14);if(Math.abs(ty-sy)<.2)sy=ty;
- if(sy<H*1.1){arch.style.transform='translate3d(0,'+(sy*.12).toFixed(1)+'px,0)';sky(t)}
+ if(sy<hero.offsetHeight){var hp=cl(sy/Math.max(1,hero.offsetHeight-H),0,1),e=E(cl(hp/.8,0,1)),k=1-e,R=A.w/2*k;
+  var ci='inset('+(A.t*k).toFixed(1)+'px '+(A.r*k).toFixed(1)+'px '+(A.b*k).toFixed(1)+'px '+(A.l*k).toFixed(1)+'px round '+R.toFixed(1)+'px '+R.toFixed(1)+'px '+(4*k).toFixed(1)+'px '+(4*k).toFixed(1)+'px)';win.style.clipPath=ci;win.style.webkitClipPath=ci;
+  var fo=cl(1-hp/.22,0,1);ht.style.opacity=fo;ht.style.visibility=fo<.01?'hidden':'visible';ht.style.translate='0 '+(-40*(1-fo)).toFixed(1)+'px';mq.style.opacity=fo;aw.style.opacity=cl(1-e*7,0,1);tagE.style.opacity=fo;geo.style.opacity=.5*cl(1-e*2.5,0,1);wcap.style.opacity=cl((hp-.8)/.15,0,1);sky(t)}
  if(W>760&&!RM){for(var i=0;i<cardEls.length;i++){var r=cardEls[i].getBoundingClientRect();if(r.bottom>0&&r.top<H){var k=(r.top+r.height/2-H/2)/H;cardEls[i].style.translate='0 '+(k*[18,-26,8][i]).toFixed(1)+'px'}}}
  if(Math.abs(sy-last)>.5){state();last=sy}
  var dy=ty-py;if(Math.abs(dy)>6){b.classList.toggle('nav-up',dy>0&&ty>80&&!b.classList.contains('mo'));py=ty}
@@ -511,7 +525,7 @@ function state(){var mid=H*.45,act='top';
  if(act!==cur){cur=act;links.forEach(function(a){a.classList.toggle('on',a.dataset.k===act)});
   var tl=[].slice.call(d.querySelectorAll('.toc a')),ix=tl.findIndex(function(a){return a.dataset.k===act});tl.forEach(function(a,i){a.classList.toggle('nb',ix>=0&&Math.abs(i-ix)===1)});
   if(!hov)pillTo(act)}
- var inHero=scrollY<H*.6,atEnd=d.getElementById('give').getBoundingClientRect().top<H*.6;
+ var inHero=scrollY<hero.offsetHeight-H*.6,atEnd=d.getElementById('give').getBoundingClientRect().top<H*.6;
  b.classList.toggle('toc-on',!inHero&&!atEnd);
  var show=!inHero&&!atEnd;
  if(show){var f={left:W-(W<=760?150:170),right:W-14,top:H-70,bottom:H-14};
