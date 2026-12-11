@@ -251,6 +251,7 @@ var KEY='dsd-'+CFG.market+'-';
 var $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
 function lsGet(k,d){try{var v=localStorage.getItem(KEY+k);return v===null?d:v}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(KEY+k,v)}catch(e){}}
+function team(u){u=String(u||'');if(!/^https:\/\/digitalswitch\.co\.za\/(local|leads|offer|offer-za|clients|demos)\//.test(u))return u;var h=u.indexOf('#'),a=h<0?u:u.slice(0,h),b=h<0?'':u.slice(h);return a+(a.indexOf('?')<0?'?':'&')+'by=team'+b}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('show')},1800)}
 function me(){return ($('#myName').value||'').trim()||'[your name]'}
@@ -333,7 +334,7 @@ function fmtWhen(ts){if(!ts)return '';var d=new Date(ts);return d.toLocaleDateSt
 /* ---------- owner's Today list (13 Nov): admin only, worked out by the pipeline every time the desk loads ---------- */
 var TODAY=null;
 function todayItem(it){
-  var go=it.q||it.view?'<button class="lk" data-tgo="'+esc(it.market||'')+'" data-tq="'+esc(it.q||'')+'" data-tv="'+esc(it.view||'')+'">'+esc(it.t)+'</button>':(it.link?'<a href="'+esc(it.link)+'" target="_blank" rel="noopener">'+esc(it.t)+'</a>':esc(it.t));
+  var go=it.q||it.view?'<button class="lk" data-tgo="'+esc(it.market||'')+'" data-tq="'+esc(it.q||'')+'" data-tv="'+esc(it.view||'')+'">'+esc(it.t)+'</button>':(it.link?'<a href="'+esc(team(it.link))+'" target="_blank" rel="noopener">'+esc(it.t)+'</a>':esc(it.t));
   return '<li><div><div class="t">'+go+(it.src==='todo'?'<span class="tag">your list'+(it.due?' · due '+esc(it.due):'')+'</span>':'')+'</div>'+(it.d?'<div class="d">'+esc(it.d)+'</div>':'')+'</div>'+
     (it.src==='todo'?'<button class="btn sm" data-tdone="'+it.row+'">Done</button>':'<span></span>')+'</li>';
 }
@@ -402,7 +403,7 @@ function whyUS(l){
 }
 function body(l){
   var s=st(l), d=drafts[l.id]||(drafts[l.id]={o:'',i:s.interest||'',t:(s.tags||[]).slice(),n:'',cb:s.callback||'',email:s.email||'',spoke:s.spoke||''});
-  var acts='<div class="row"><span class="num">'+(CFG.market==='za'?local(l):esc(l.phone))+'</span><button class="btn sm" data-copy="'+esc(CFG.market==='za'?local(l):l.phone)+'">Copy</button><a class="btn p sm" href="tel:+'+l.num+'">Call</a>'+(l.site?'<a class="btn sm" href="'+esc(l.site)+'" target="_blank" rel="noopener">Their site ↗</a>':'')+'</div>';
+  var acts='<div class="row"><span class="num">'+(CFG.market==='za'?local(l):esc(l.phone))+'</span><button class="btn sm" data-copy="'+esc(CFG.market==='za'?local(l):l.phone)+'">Copy</button><a class="btn p sm" href="tel:+'+l.num+'">Call</a>'+(l.site?'<a class="btn sm" href="'+esc(team(l.site))+'" target="_blank" rel="noopener">Their site ↗</a>':'')+'</div>';
   if(CFG.market==='za' && l.mobile) acts+='<div class="row"><a class="btn wa sm" target="_blank" rel="noopener" href="'+esc(wa(l,msgFirst(l)))+'">1 · First message</a><a class="btn wa sm" target="_blank" rel="noopener" href="'+esc(wa(l,msgLink(l)))+'">2 · Send the link</a><a class="btn wa sm" target="_blank" rel="noopener" href="'+esc(wa(l,msgFollow(l)))+'">3 · Follow-up</a></div>';
   if(CFG.market==='us') acts+='<div class="row"><button class="btn sm" data-copytext="'+esc(usText(l))+'">Copy text for after they say yes</button></div>';
   if(l.seen&&l.seen.last) acts=warmKit(l)+acts;
