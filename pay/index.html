@@ -55,13 +55,16 @@ button:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
   var money='R'+a.toLocaleString('en-ZA',{minimumFractionDigits:a%1?2:0});
   if(b){document.getElementById('biz').textContent=b;document.title='Pay Digital Switch: '+b}
   document.getElementById('amt').textContent=money;
-  var qn=(q.get('q')||'').trim().slice(0,30), pk=q.get('p')==='premium'?'premium':'';
+  var qn=(q.get('q')||'').trim().slice(0,30), pk=q.get('p')==='premium'?'premium':'', ft=q.get('t')==='first', fullamt=parseFloat(q.get('f')||'0')||0;
   if(qn){document.getElementById('qrow').style.display='';document.getElementById('qno').textContent=qn}
   if(pk){document.getElementById('covers').textContent='Premium web app: 50% deposit';document.querySelector('.total span').textContent='Deposit today';
     document.querySelector('ul').innerHTML='<li>Your web app, built to order and polished</li><li>Customers order and pay on your site</li><li>Your free .co.za, email and hosting for the first year</li><li>The other 50% is paid before launch</li>'}
+  else if(ft){var bal=(fullamt>a)?fullamt-a:0,fm=function(n){return 'R'+n.toLocaleString('en-ZA',{minimumFractionDigits:n%1?2:0})};
+    document.getElementById('covers').textContent='First payment'+(qn?' ('+qn+')':'');document.querySelector('.total span').textContent='First payment today';
+    document.querySelector('ul').innerHTML='<li>Your site, built and polished</li><li>Your free .co.za domain, email and hosting for the first year</li><li>Found on Google by name</li><li>'+(bal?'The balance of '+fm(bal)+' is paid when your site goes live':'The rest is paid when your site goes live')+'</li>'}
   else if(qn){document.querySelector('ul').innerHTML='<li>Your site, built and polished</li><li>Your free .co.za domain, email and hosting for the first year</li><li>Found on Google by name</li><li>Live within 24 hours of payment</li>'}
   document.getElementById('f_amount').value=a.toFixed(2);
-  document.getElementById('f_item').value=((pk?'Premium web app deposit':'Website setup')+(qn?' '+qn:'')+(b?': '+b:'')).slice(0,100);
+  document.getElementById('f_item').value=((pk?'Premium web app deposit':(ft?'First payment':'Website setup'))+(qn?' '+qn:'')+(b?': '+b:'')).slice(0,100);
   document.getElementById('f_ret').value='https://digitalswitch.co.za/pay/thanks/?b='+encodeURIComponent(b);
   document.getElementById('f_cancel').value=location.href;
   document.getElementById('wa').href='https://wa.me/27761293926?text='+encodeURIComponent('Hi Digital Switch, I have a question about paying for '+(b||'my website')+'.');
