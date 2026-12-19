@@ -160,6 +160,7 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
 .atx h2{font-size:min(5.6vw,10vh);line-height:.9}
 .atx h2 em{font-style:normal;color:var(--r);display:block}
 .atx .ld{font:700 min(1.6vw,2.8vh)/1.2 var(--f);text-transform:uppercase;letter-spacing:-.02em;color:#fff}
+.atx p.pm{display:none}
 .atx p{max-width:640px;color:#cfcfcf;font-size:min(15px,2.2vh);line-height:1.5}
 .why{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #262626}
 .why div{padding:1.6vh 14px 1.6vh 0;border-bottom:2px solid #262626;display:flex;flex-direction:column;gap:4px;transition:color .3s}
@@ -244,24 +245,36 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
   .sv .hd{order:1;margin:0}.sv .hd p{display:none}
   .sv h2{font-size:6.6vw;white-space:normal}
   .rows{order:3;align-self:stretch}
-  .rows li .s{font-size:4.6vw}
+  .rows{justify-content:flex-start}
+  .rows li{flex:0 0 auto;min-height:38px;padding:7px 12px 7px 0}
+  .rows li .s{font-size:4.6vw;white-space:normal;line-height:1}
+  .rows li.on .s{transform:translateX(10px)}
+  .rows li.on .s small{max-height:80px;margin-top:6px;padding-right:6px}
+  .sv .pic{width:100%;aspect-ratio:auto;height:min(26svh,calc(100svh - 560px));min-height:120px}.sv .pic .sm{display:none}
   .rows li .d{display:none}
   .wkc h2{font-size:9vw}
   .cx{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;align-items:start;padding-top:84px;row-gap:2.4vh}
-  .cl h2{font-size:12.4vw;margin-bottom:1.4vh}.cl p{display:none}
+  .cl h2{font-size:10.6vw;margin-bottom:1.4vh}.cl p{display:none}
   .cl .mini{gap:8px}.cl .mini a,.cl .mini span{font-size:13px}.cl .mini span{display:none}
-  .form h3{font-size:20px}
+  .form h3{font-size:20px}.form>p{display:none}.form{gap:12px;padding:16px}.form textarea{height:58px}
+  .foot{padding-right:130px!important;row-gap:6px}
   .foot{align-self:end;padding:14px 0 84px;gap:14px}
   .rv{top:auto;left:16px;right:16px;bottom:var(--rvb,96px);width:auto;transition:opacity .6s}
   .rv.r2{left:16px}
   .rv.hide{opacity:0!important;pointer-events:none}
-  .ab{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:84px 16px 84px;gap:2vh;align-items:start;height:auto;min-height:100svh}
-  .apic{order:0;height:24svh;max-width:none;aspect-ratio:3/4;justify-self:start}.apic:before{display:none}.apic .sm{top:auto;bottom:0;left:0;right:auto}
-  .atx{padding:0}.atx h2{font-size:11vw}.atx .ld{font-size:15px}.atx p{font-size:13px}
-  .why{grid-template-columns:1fr 1fr}.why b{font-size:15px}.why span{font-size:11.5px}
+  .ab{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:80px 16px 88px;gap:2vh;align-items:start;height:auto;min-height:100svh}
+  .apic{order:0;height:20svh;max-width:none;aspect-ratio:3/4;justify-self:start}.apic:before{display:none}.apic .sm{top:auto;bottom:0;left:0;right:auto}
+  .atx{padding:0;gap:1.6vh}.atx h2{font-size:11vw}.atx .ld{font-size:15px}.atx p{display:none}.atx p.pm{display:block;font-size:13px}
+  .why{grid-template-columns:1fr 1fr}.why div{padding:1.1vh 10px 1.1vh 0}.why b{font-size:15px}.why span{font-size:11.5px}
   .menu{grid-template-columns:1fr}.menu .ml{display:none}
   .menu nav a{font-size:9.4vw}
   .fab .c span{display:none}.fab .c{padding:0 8px}
+}
+@media (max-width:860px) and (max-height:700px){
+  .sv{gap:1.4vh;padding-top:78px}.sv .pic{min-height:84px}
+  .rows li{min-height:32px;padding:5px 12px 5px 0}.rows li .s{font-size:4.2vw}
+  .apic{height:15svh}.atx h2{font-size:9.4vw}.why span{display:none}.why div{padding:.9vh 8px .9vh 0}.atx p.pm{font-size:12px}
+  .cl h2{font-size:9vw}.soc{display:none}.form textarea{height:44px}.form{gap:9px;padding:14px}.ch button{padding:7px 9px}.cl .mini{gap:6px}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
@@ -269,12 +282,12 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gift Plumbing Services · 24/7 plumber in Bramley">
 <meta property="og:description" content="Your new website, built by Digital Switch: your photos, your services, your reviews. Open it on your phone.">
-<meta property="og:image" content="https://digitalswitch.co.za/local/giftplumbing/og2.jpg">
+<meta property="og:image" content="https://giftplumbing.co.za/og2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://digitalswitch.co.za/local/giftplumbing/">
+<meta property="og:url" content="https://giftplumbing.co.za/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://digitalswitch.co.za/local/giftplumbing/og2.jpg">
+<meta name="twitter:image" content="https://giftplumbing.co.za/og2.jpg">
 <!-- /ds-og -->
 </head>
 <body class="top0">
@@ -347,6 +360,7 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
     <h2 class="U">(03) Meet Gift.<em>Your plumber.</em></h2>
     <div class="ld">Hands-on plumbing, run by Gift himself.</div>
     <p>Gift Plumbing Services is owner-run: the person you phone is the person who pitches up at your door. From Homestead Road in Bramley, Gift handles everything from emergency leaks to full bathroom renovations across Johannesburg's northern suburbs, and takes the time to explain what went wrong, what he fixed and how to stop it happening again.</p>
+    <p class="pm">Owner-run from Bramley: the person you phone is the person at your door, and he explains every fix.</p>
     <div class="why">
       <div><b class="U">24/7</b><span>Day or night, weekends and public holidays.</span></div>
       <div><b class="U">Punctual</b><span>We pitch up when we say we will.</span></div>
@@ -366,7 +380,7 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
     <h2 class="U">(04) Need a plumber? Day or night.</h2>
     <p>From a dripping tap to a burst geyser at 2am: no job is too small, and no hour is too late.</p>
     <div class="mini">
-      <a href="tel:+27717499661"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></i>071 749 9661 · 069 350 6288</a>
+      <a href="tel:+27717499661"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></i>071 749 9661</a>
       <a href="mailto:nehemiamhango5@gmail.com"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 5h18v14H3z" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="#fff" stroke-width="2"/></svg></i>nehemiamhango5@gmail.com</a>
       <span><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></i>62 Homestead Rd, Bramley, 2190 · Open 24/7</span>
     </div>
@@ -380,7 +394,7 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
     <textarea id="ms" placeholder="What's happening? e.g. geyser leaking from the bottom"></textarea>
     <button class="btn" type="submit">Send on WhatsApp<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></button>
   </form>
-  <div class="foot sm"><span>© 2026 Gift Plumbing Services</span><button id="again">↑ Back to the start</button><span>Preview by Digital Switch</span></div>
+  <div class="foot sm"><span>© 2026 Gift Plumbing Services</span><button id="again">↑ Back to the start</button><a href="https://digitalswitch.co.za" target="_blank" rel="noopener">Website by Digital Switch</a></div>
 </section>
 </main>
 
