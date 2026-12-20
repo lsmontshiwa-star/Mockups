@@ -1531,6 +1531,16 @@ DS.onFrame(()=>{for(let i=0;i<U.length-1;i++){const t=U[i+1].getBoundingClientRe
 })();
 
 
+/* 20 Dec (her note: still jumpy on the phone): on touch screens no film plays while the page is moving. Any play()
+   asked for during a scroll waits, films already playing pause, and everything resumes 140 ms after the finger stops.
+   Scrolling then only has to paint still frames. */
+(()=>{if(DS.FINE||DS.RM)return;const P=HTMLMediaElement.prototype,play=P.play,pause=P.pause;const wait=new Set();let moving=false,tm=0;
+P.play=function(){if(moving){wait.add(this);return Promise.resolve()}return play.apply(this,arguments)};
+P.pause=function(){wait.delete(this);return pause.apply(this,arguments)};
+const rest=()=>{moving=false;wait.forEach(v=>{const r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)play.call(v).catch(()=>{})});wait.clear()};
+addEventListener('scroll',()=>{if(!moving){moving=true;document.querySelectorAll('video').forEach(v=>{if(!v.paused){wait.add(v);pause.call(v)}})}clearTimeout(tm);tm=setTimeout(rest,140)},{passive:true});
+})();
+
 /* HSC edits: the card under the pointer opens; tap on touch; links filter the rail. */
 (()=>{const S=document.querySelector('.he');if(!S)return;const E=[...S.querySelectorAll('.ep')],M=S.querySelector('.he-main');
 const NOV=DS.RM||(navigator.connection&&navigator.connection.saveData);let seen=false;
