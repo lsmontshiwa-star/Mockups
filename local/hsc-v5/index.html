@@ -394,6 +394,9 @@ input:autofill{background-color:transparent;filter:none}
 input,textarea{-webkit-tap-highlight-color:transparent}
 .mt-pre{overflow:hidden;padding-top:.14em;margin-top:-.14em;padding-bottom:.08em}
 .mt-pre>span{will-change:transform;transform-origin:0 100%}
+*{-webkit-tap-highlight-color:transparent}
+.co :focus-visible,.bd :focus-visible,.pv :focus-visible,.hf :focus-visible{outline:2px solid var(--blush);outline-offset:2px}
+.co input:focus-visible,.hf input:focus-visible{outline:0}
 
 /* ---------- HSC edits: hover-expand cards ---------- */
 .he{padding:92px var(--pad) 20px;background:#fff}
@@ -815,6 +818,21 @@ input,textarea{-webkit-tap-highlight-color:transparent}
 .co-nav{background:rgba(244,238,237,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);margin-left:calc(-1*clamp(22px,2.8vw,40px));margin-right:calc(-1*clamp(22px,2.8vw,40px));padding-left:clamp(22px,2.8vw,40px);padding-right:clamp(22px,2.8vw,40px)}
 @media (max-width:760px){.pv-top{background:rgba(246,241,240,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
 .cc-chip{box-shadow:none;border:0}.cc-chip:after{border-color:rgba(120,90,40,.35)}
+
+/* wrap-up 2: no cool-grey ("light blue") see-through layers in the bag, checkout or product card. Root cause: white at
+   45-70% over a grey dimmed page, boosted by saturate(), read as pale blue. Everything here is now an opaque warm fill */
+.co-bg,.bd-bg{background:rgba(40,22,22,.3)}
+.co-card,.bd-p{background:#f8f2f0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.co-sum,.op,.co-pf,.pv-save,.pv-pay{background:#fff}
+.op.on{background:#fbf3f2}
+.co-nav{background:#f8f2f0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.co-steps li i{background:#eadfdd}
+.fd input,.fd input:focus,.fd input:valid,.fd input:invalid{background-color:transparent !important;box-shadow:none}
+.pv-r{background:rgba(250,245,243,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.pv-more button{background:#efe6e4}
+@media (max-width:760px){.pv-top{background:#faf5f3;-webkit-backdrop-filter:none;backdrop-filter:none}}
+.cc-f,.cc-b{background:radial-gradient(120% 90% at 0% 0%,#fbf1ee 0%,rgba(251,241,238,0) 55%),radial-gradient(90% 120% at 100% 100%,#c99a95 0%,rgba(201,154,149,0) 60%),linear-gradient(135deg,#f0dfdc,#e2c7c3 52%,#d1aca7)}
+.cc-logo use.r{fill:#a9746e}
 
 /* ---------- HSC fitting (v3): the photo runs full height, the booking sits on it as a card ---------- */
 .hf{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1fr minmax(440px,560px) clamp(20px,5vw,90px);align-items:center;overflow:hidden;background:#fff}
