@@ -58,11 +58,11 @@ button:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
   var qn=(q.get('q')||'').trim().slice(0,30), pk=q.get('p')==='premium'?'premium':'', ft=q.get('t')==='first', fullamt=parseFloat(q.get('f')||'0')||0;
   if(qn){document.getElementById('qrow').style.display='';document.getElementById('qno').textContent=qn}
   if(pk){document.getElementById('covers').textContent='Premium web app: 50% deposit';document.querySelector('.total span').textContent='Deposit today';
-    document.querySelector('ul').innerHTML='<li>Your web app, built to order and polished</li><li>Customers order and pay on your site</li><li>Your free .co.za, email and hosting for the first year</li><li>The other 50% is paid before launch</li>'}
+    document.querySelector('ul').innerHTML='<li>Your web app, built to order and polished</li><li>Customers order and pay on your site</li><li>Your free .co.za and hosting for the first year</li><li>The other 50% is paid before launch</li>'}
   else if(ft){var bal=(fullamt>a)?fullamt-a:0,fm=function(n){return 'R'+n.toLocaleString('en-ZA',{minimumFractionDigits:n%1?2:0})};
     document.getElementById('covers').textContent='First payment'+(qn?' ('+qn+')':'');document.querySelector('.total span').textContent='First payment today';
-    document.querySelector('ul').innerHTML='<li>Your site, built and polished</li><li>Your free .co.za domain, email and hosting for the first year</li><li>Found on Google by name</li><li>'+(bal?'The balance of '+fm(bal)+' is paid when your site goes live':'The rest is paid when your site goes live')+'</li>'}
-  else if(qn){document.querySelector('ul').innerHTML='<li>Your site, built and polished</li><li>Your free .co.za domain, email and hosting for the first year</li><li>Found on Google by name</li><li>Live within 24 hours of payment</li>'}
+    document.querySelector('ul').innerHTML='<li>Your site, built and polished</li><li>Your free .co.za domain and hosting for the first year</li><li>Found on Google by name</li><li>'+(bal?'The balance of '+fm(bal)+' is paid when your site goes live':'The rest is paid when your site goes live')+'</li>'}
+  else if(qn){document.querySelector('ul').innerHTML='<li>Your site, built and polished</li><li>Your free .co.za domain and hosting for the first year</li><li>Found on Google by name</li><li>Live within 24 hours of payment</li>'}
   document.getElementById('f_amount').value=a.toFixed(2);
   document.getElementById('f_item').value=((pk?'Premium web app deposit':(ft?'First payment':'Website setup'))+(qn?' '+qn:'')+(b?': '+b:'')).slice(0,100);
   document.getElementById('f_ret').value='https://digitalswitch.co.za/pay/thanks/?b='+encodeURIComponent(b);

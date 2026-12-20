@@ -404,7 +404,7 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
 .foot-links a{text-decoration:none;color:var(--mist)}
 .foot-links a:hover{color:var(--lilac);text-shadow:var(--neon-text)}
 .foot-social{margin-top:18px;width:100%}
-.foot-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px}
+.foot-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;padding-right:84px}
 
 /* wa float */
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--lilac);display:grid;place-items:center;box-shadow:0 0 22px rgba(155,123,255,.6);transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .3s;opacity:0;transform:scale(.6);pointer-events:none}
@@ -447,6 +447,7 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
 .pv-steps{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
 .pv-steps span{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);border:1px solid var(--street);border-radius:999px;padding:8px 14px}
 .pv-steps b{color:var(--lilac);margin-right:6px;text-shadow:0 0 10px rgba(155,123,255,.7)}
+@media (max-width:480px){.pv-steps{gap:6px;flex-wrap:nowrap}.pv-steps span{font-size:10px;letter-spacing:.08em;padding:7px 9px;white-space:nowrap}.pv-steps b{margin-right:4px}}
 .pv-wa{position:relative;border-color:#25D366!important;color:var(--mint)!important}
 .pv-wa:after{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid #25D366;opacity:0;animation:pvRing 2.4s ease-out infinite}
 @keyframes pvRing{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
@@ -541,13 +542,13 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
     <path class="route-flow" d="M-20 980 C 400 700, 900 760, 1620 260"/>
     <circle cx="175" cy="874" r="6" fill="#c3b0ff"/><circle class="pin-ring" cx="175" cy="874" r="15"/>
     <circle cx="1410" cy="394" r="6" fill="#c3b0ff"/><circle class="pin-ring" cx="1410" cy="394" r="15"/>
-    <text class="pin-label" x="195" y="900">SOWETO</text>
-    <text class="pin-label" x="1428" y="416">SANDTON</text>
+    <text class="pin-label" x="195" y="900">SEARCHED</text>
+    <text class="pin-label" x="1428" y="416">FOUND</text>
     <text class="note note-write" x="1230" y="350" transform="rotate(-8 1230 350)">your shop, here</text>
   </svg>
 
   <div class="wrap">
-    <div class="hero-meta mono"><span>Websites for businesses</span><span class="hide-sm">26.2041° S · 28.0473° E</span><span class="hide-sm">Soweto to Sandton</span></div>
+    <div class="hero-meta mono"><span>Websites for businesses</span><span class="hide-sm">Searched · Found · Chosen</span><span class="hide-sm">Your pin on Google Maps</span></div>
     <h1 class="headline">
       <span class="l1"><span>Digital</span></span>
       <span class="l2"><span class="sign">Switch</span>
@@ -565,7 +566,7 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
       <div class="price-card">
         <div class="pc-head"><span class="mono">Free for the first year</span></div>
         <div><span class="mono">Domain</span><b>Your free .co.za</b></div>
-        <div><span class="mono">Email</span><b>Your free email</b></div>
+        <div><span class="mono">Hosting</span><b>Fast and secure</b></div>
         <div><span class="mono">On Google</span><b>Found by name</b></div>
         <div><span class="mono">Enquiries</span><b>Straight to WhatsApp</b></div>
         <div class="pc-foot"><span>From <b>R3,999</b> once-off</span><span>Live in 24 hours</span></div>
@@ -599,7 +600,7 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
     <div class="stack" id="stack">
       <article class="scard" style="--i:0">
         <div class="scard-info">
-          <div class="scard-top"><span class="mono">01 / 03</span><svg class="mini-sw" viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22"/><circle cx="22" cy="22" r="15"/></svg></div>
+          <div class="scard-top"><span class="mono">01 / 04</span><svg class="mini-sw" viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22"/><circle cx="22" cy="22" r="15"/></svg></div>
           <div>
             <span class="loc mono"><i></i>Luxury boutique hotel</span>
             <h3>Villa Riviera</h3>
@@ -616,9 +617,9 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
 
       <article class="scard" style="--i:1">
         <div class="scard-info">
-          <div class="scard-top"><span class="mono">02 / 03</span><svg class="mini-sw" viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22"/><circle cx="22" cy="22" r="15"/></svg></div>
+          <div class="scard-top"><span class="mono">02 / 04</span><svg class="mini-sw" viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22"/><circle cx="22" cy="22" r="15"/></svg></div>
           <div>
-            <span class="loc mono"><i></i>Alexandra, Johannesburg</span>
+            <span class="loc mono"><i></i>Gaming hubs · Live</span>
             <h3>Kasi Lobby</h3>
             <p>Three gaming hubs in Alex. The whole site plays like a retro video game: it boots up, you press start, and every section is a level, with sound, coins and hidden easter eggs.</p>
             <div class="tags"><span>Gaming hubs</span><span>Rentals</span><span>Three locations</span></div>
@@ -633,9 +634,26 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
 
       <article class="scard" style="--i:2">
         <div class="scard-info">
-          <div class="scard-top"><span class="mono">03 / 03</span><svg class="mini-sw" viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22"/><circle cx="22" cy="22" r="15"/></svg></div>
+          <div class="scard-top"><span class="mono">03 / 04</span><svg class="mini-sw" viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22"/><circle cx="22" cy="22" r="15"/></svg></div>
           <div>
-            <span class="loc mono"><i></i>Soweto, Johannesburg</span>
+            <span class="loc mono"><i></i>Plumbing · Live</span>
+            <h3>Gift Plumbing</h3>
+            <p>An owner-run 24/7 plumber. Bold red from his own posters, his real jobs fanned out across the screen, a before and after slider, his Google reviews, and a call-back form that lands on his WhatsApp.</p>
+            <div class="tags"><span>Trades</span><span>Before / after</span><span>Call-backs</span></div>
+          </div>
+          <a class="btn btn-ghost" href="https://giftplumbing.co.za/" target="_blank" rel="noopener">Visit giftplumbing.co.za ↗</a>
+        </div>
+        <a class="scard-prev" href="https://giftplumbing.co.za/" target="_blank" rel="noopener" aria-label="Open the Gift Plumbing website">
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span>giftplumbing.co.za</span></div><div class="screen"><img src="ds/assets/gift-desktop.jpg" width="2400" height="1500" alt="Gift Plumbing website on desktop: photos of his bathroom and kitchen jobs fanned out on bold red under the headline Reliable plumbing, any time of day" loading="lazy"></div></div>
+          <div class="ph"><img src="ds/assets/gift-phone.jpg" width="1170" height="2532" alt="Gift Plumbing website on a phone" loading="lazy"></div>
+        </a>
+      </article>
+
+      <article class="scard" style="--i:3">
+        <div class="scard-info">
+          <div class="scard-top"><span class="mono">04 / 04</span><svg class="mini-sw" viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22"/><circle cx="22" cy="22" r="15"/></svg></div>
+          <div>
+            <span class="loc mono"><i></i>Education · Live</span>
             <h3>Mjojo Finance Play</h3>
             <p>Financial literacy taught through theatre, music and play. A bold, colourful site with case studies, programme pricing and bookings, live at mjojo.co.za.</p>
             <div class="tags"><span>Education</span><span>Case studies</span><span>Bookings</span></div>
@@ -715,7 +733,7 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
     <h2 class="h2 reveal">Not just a website. <span class="script">More customers.</span></h2>
     <div class="included">
       <div class="inc reveal"><svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="9"/><path d="m21 21 7 7"/></svg><h3>Come up first on Google</h3><p>People search for what you do and find your competitor. We submit your business to Google, so they find you instead.</p></div>
-      <div class="inc reveal"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c4 4 4 20 0 24M16 4c-4 4-4 20 0 24"/></svg><h3>Look like the market leader</h3><p>Your own .co.za and an official business email make you look established next to anyone.</p></div>
+      <div class="inc reveal"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c4 4 4 20 0 24M16 4c-4 4-4 20 0 24"/></svg><h3>Look like the market leader</h3><p>Your own .co.za address makes you look established next to anyone.</p></div>
       <div class="inc reveal"><svg viewBox="0 0 32 32"><path d="M16 3 5 7v8c0 7 5 12 11 14 6-2 11-7 11-14V7Z"/></svg><h3>Charge what you're worth</h3><p>A premium look supports premium prices. Customers judge you before they call.</p></div>
       <div class="inc reveal"><svg viewBox="0 0 32 32"><path d="M6 6h6l2 6-3 2a14 14 0 0 0 7 7l2-3 6 2v6a2 2 0 0 1-2 2A22 22 0 0 1 4 8a2 2 0 0 1 2-2Z"/></svg><h3>Never miss an enquiry</h3><p>Customers reach you on WhatsApp in one tap, even at 2am, instead of getting lost in your DMs.</p></div>
       <div class="inc reveal"><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="16" rx="3"/><path d="M4 13h24M9 19h5"/></svg><h3>Wake up to payments</h3><p>With Premium, customers order and pay on your site while you sleep. The money goes straight to your account.</p></div>
@@ -726,7 +744,7 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
       <div class="eyebrow mono reveal">Two ways to switch on</div>
       <h2 class="h2 reveal" style="font-size:clamp(34px,4.4vw,64px)">Pick the one that <span class="script">fits</span> how you sell.</h2>
       <p class="lead reveal">Both come with these, free for the first year:</p>
-      <div class="pk-free reveal"><span>Your own .co.za domain</span><span>A professional email</span><span>Hosting</span><span>SSL security</span><span>Submitted to Google</span></div>
+      <div class="pk-free reveal"><span>Your own .co.za domain</span><span>Hosting</span><span>SSL security</span><span>Submitted to Google</span></div>
     </div>
     <ul class="pk-grid">
       <li class="pk reveal">
@@ -754,16 +772,16 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
         <tr class="diff"><th scope="row">How customers order</th><td>WhatsApp buttons with the product and price filled in, and an order form to your email</td><td>A cart and checkout for delivery or collection. WhatsApp ordering stays too</td></tr>
         <tr class="diff"><th scope="row">Customers pay on your site</th><td class="n">No</td><td>Card, Instant EFT, Apple Pay and Google Pay, paid straight into your own account</td></tr>
         <tr class="diff"><th scope="row">Products or menu</th><td>Products in a spotlight, each with its own order button</td><td>A full menu or catalogue with photos, descriptions and prices, as many items as you like</td></tr>
-        <tr class="diff"><th scope="row">Order alerts</th><td>By email</td><td>On WhatsApp and email, with the customer's details</td></tr>
+        <tr><th scope="row">Order alerts</th><td>✓ On WhatsApp and email, with the customer's details</td><td>✓ Same</td></tr>
         <tr class="diff"><th scope="row">Delivery areas and fees</th><td class="n">No</td><td>Shown at checkout</td></tr>
         <tr class="diff"><th scope="row">Extra pages</th><td class="n">No</td><td>Your own pages for things like events, catering, partners or a special product</td></tr>
         <tr><th scope="row">Submitted to Google</th><td>✓ Titles, descriptions and a sitemap</td><td>✓ Same</td></tr>
         <tr><th scope="row">Own .co.za domain with SSL</th><td>✓ Free for the first year</td><td>✓ Free for the first year</td></tr>
-        <tr><th scope="row">Professional email</th><td>✓ On your .co.za, set up for you</td><td>✓ On your .co.za, set up for you</td></tr>
+        <tr><th scope="row">Business email on your .co.za</th><td>Optional add-on</td><td>Optional add-on</td></tr>
         <tr><th scope="row">Hosting</th><td>✓ Free for the first year</td><td>✓ Free for the first year</td></tr>
-        <tr><th scope="row">Live within 24 hours</th><td>✓ Of payment</td><td>✓ Of the final payment</td></tr>
+        <tr><th scope="row">Live within 24 hours</th><td>✓ Of the final payment</td><td>✓ Of the final payment</td></tr>
         <tr class="diff"><th scope="row">Changes</th><td>One round before launch</td><td>Unlimited changes to words, photos and layout in the first month</td></tr>
-        <tr class="diff"><th scope="row">How you pay</th><td>Once, in full</td><td>50% deposit to start, 50% before launch</td></tr>
+        <tr><th scope="row">How you pay</th><td>50% deposit to start, 50% before launch</td><td>✓ Same</td></tr>
       </tbody>
     </table>
     </div>
@@ -815,9 +833,9 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
     <h2 class="h2 reveal">Before you <span class="script">switch</span>.</h2>
     <div class="faq reveal">
       <details><summary>How much does it cost?<span class="tg" aria-hidden="true"></span></summary><p>Starter is R3,999 and Premium is R7,999, once-off. Bigger projects are quoted. You see a free preview of your site before you pay anything.</p></details>
-      <details><summary>What happens after the first year?<span class="tg" aria-hidden="true"></span></summary><p>You renew your domain, email and hosting directly with the provider for a small yearly fee. We email you a month before it's due.</p></details>
+      <details><summary>What happens after the first year?<span class="tg" aria-hidden="true"></span></summary><p>You renew your domain and hosting directly with the provider for a small yearly fee. We email you a month before it's due.</p></details>
       <details><summary>Who owns the web address?<span class="tg" aria-hidden="true"></span></summary><p>If you already have one, we connect it. If not, we register your .co.za for you, free for the first year.</p></details>
-      <details><summary>How do I pay?<span class="tg" aria-hidden="true"></span></summary><p>Starter is paid once, in full. Premium is 50% to start and 50% before launch. One secure card or EFT link. Full details are in our <a href="/terms/" target="_blank" rel="noopener" style="color:var(--lilac)">client terms</a>.</p></details>
+      <details><summary>How do I pay?<span class="tg" aria-hidden="true"></span></summary><p>Both packages are 50% to start and 50% before launch. One secure card or EFT link. Full details are in our <a href="/terms/" target="_blank" rel="noopener" style="color:var(--lilac)">client terms</a>.</p></details>
       <details><summary>Do you need my passwords?<span class="tg" aria-hidden="true"></span></summary><p>No. We never need your email, social media or other account logins.</p></details>
     </div>
   </div>

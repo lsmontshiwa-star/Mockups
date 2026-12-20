@@ -75,7 +75,7 @@ var PREMIUM=[
  ['Extra pages','Your own pages for things like events, catering, partners or a special product'],
  ['Social media','Linked to your social media pages'],
  ['Google-findable setup','Basic SEO and a sitemap, submitted to Google through Search Console'],
- ['Domain, email and hosting','Your .co.za domain with SSL, a professional email and hosting. Free for the first year'],
+ ['Domain and hosting','Your .co.za domain with SSL and hosting. Free for the first year'],
  ['Live within 24 hours','Your web app goes live within 24 hours of your final payment'],
  ['Unlimited revisions','Unlimited changes to words, photos and layout in your first month']];
 function table(rows){return '<table><thead><tr><th class="i">Item</th><th>What\'s included</th><th class="p">Price</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td class="i">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td class="p"></td></tr>'}).join('')+'</tbody></table>'}
@@ -89,7 +89,7 @@ function totals(q,k){
 function option(q,k,label,both){
   var rows=k==='premium'?PREMIUM:STARTER, total=amount(q,k);
   return '<section class="opt">'+(both?'<div class="tag">'+label+'</div>':'')+'<h2>'+(k==='premium'?'Custom web app for '+esc(q.business):'Custom website for '+esc(q.business))+'</h2>'+
-   '<p class="lead">'+(k==='premium'?'Where your customers order and pay online, any time, on their phone or laptop. Your own .co.za domain, professional email and hosting are free for the first year.':'With your own .co.za domain, professional email and hosting, free for the first year.')+'</p>'+
+   '<p class="lead">'+(k==='premium'?'Where your customers order and pay online, any time, on their phone or laptop. Your own .co.za domain and hosting are free for the first year.':'With your own .co.za domain and hosting, free for the first year.')+'</p>'+
    table(rows)+totals(q,k)+
    '<div class="cta noprint"><a class="btn" href="'+payHref(q,k)+'">'+(k==='premium'?'Pay the 50% deposit · '+money(q.prices.premium/2):'Pay securely · '+money(total))+'</a></div></section>'}
 function render(q){
@@ -97,7 +97,7 @@ function render(q){
   var both=q.pkg==='both', h='<div class="hd"><h1>QUOTATION</h1><div class="meta"><p><b>Quotation Number:</b> '+esc(q.number)+'</p><p><b>Quotation Date:</b> '+esc(q.date)+'</p></div></div>'+
    '<div class="parties"><div><h2>Quoted To</h2><p>'+esc(q.business)+'</p>'+(q.contact?'<p>'+esc(q.contact)+'</p>':'')+'</div>'+
    '<div><h2>Service Provider</h2><p>Digital Switch</p><p>hello@digitalswitch.co.za</p><p>digitalswitch.co.za · WhatsApp 076 129 3926</p></div></div>';
-  if(both) h+='<div class="note"><b>Two ways to switch on.</b> Both include your own .co.za domain, professional email and hosting free for the first year, and we submit you to Google. <b>Starter</b> gets you found, and customers contact and order through WhatsApp. <b>Premium</b> lets customers order and pay on your site, so you wake up to payments. Choose the one that fits.</div>';
+  if(both) h+='<div class="note"><b>Two ways to switch on.</b> Both include your own .co.za domain and hosting free for the first year, and we submit you to Google. <b>Starter</b> gets you found, and customers contact and order through WhatsApp. <b>Premium</b> lets customers order and pay on your site, so you wake up to payments. Choose the one that fits.</div>';
   h+=both?option(q,'starter','Option 1 · Starter',true)+option(q,'premium','Option 2 · Premium',true):option(q,q.pkg==='premium'?'premium':'starter','',false);
   var prem=q.pkg==='premium';
   h+='<div class="two"><div><h2>Banking Details</h2><p>Account Holder: Digital Switch</p><p>Bank: GoTyme Bank</p><p>Branch Code: 678910</p><p>Account Number: 53002669108</p><p>Reference: '+esc(q.number)+'</p></div>'+

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 2 210 202"><rect x="20" y="2" width="210" height="202" rx="40" fill="#fff"/><path fill="#e3221f" fill-rule="evenodd" d="M125 13a90 90 0 1 0 .1 0Zm3 9a81 81 0 1 1-.1 0Z"/>
+  <path fill="#0d0d0e" fill-rule="evenodd" d="M125 30a73 73 0 1 0 .1 0Zm-4 6a66 66 0 1 1-.1 0Z"/>
+  <path fill="#b8100e" fill-rule="evenodd" d="M118 67H62a36.5 36.5 0 0 0 0 73h56v-40H82v13h22v14H62a23 23 0 0 1 0-46h52Z"/>
+  <path fill="#b8100e" d="M120 67h7l-8 14h-7Z"/>
+  <path fill="#0d0d0e" d="M131 67h7l-8 14h-7Z"/>
+  <path fill="#0d0d0e" fill-rule="evenodd" d="M142 67h44a27 27 0 0 1 0 54h-31v19h-22V81Zm13 14v26h28a13 13 0 0 0 0-26Z"/></svg>

@@ -216,7 +216,7 @@ details p.after{border-top:1px dashed var(--river);padding-top:10px;font-size:14
 </ol>
 
 <h3>The two packages</h3>
-<div class="say"><b>Starter, R3,999 once-off.</b> Customers find you, trust you and message you. A one-page website, tap-to-call, WhatsApp buttons and an order or contact form. Your own .co.za, a professional email and hosting are free for the first year, and we submit you to Google. Live within 24 hours.</div>
+<div class="say"><b>Starter, R3,999 once-off.</b> Customers find you, trust you and message you. A one-page website, tap-to-call, WhatsApp buttons and an order or contact form. Your own .co.za and hosting are free for the first year, and we submit you to Google. Live within 24 hours.</div>
 <div class="say"><b>Premium, R7,999 once-off.</b> Customers order and pay on your site, even while you sleep. Several pages that work like an app, a cart and checkout, card and Instant EFT payments into your own account, and order alerts on WhatsApp. Everything in Starter too. 50% to start, 50% before launch.</div>
 <p class="tip">No monthly fee and no contract. Payflex lets them pay in 4 instalments, and DS is still paid upfront. You never take money: the client pays Digital Switch directly through the pay link. No discounts unless Lethabo approves in writing.</p>
 
@@ -521,7 +521,7 @@ function warmKit(l){var s=st(l), first=s.spoke?String(s.spoke).split(' ')[0]:'',
    '<ol class="warmsteps">'+
    '<li><b>Open:</b> "Hi, it\'s '+esc(me())+' from Digital Switch. I saw you had a look at the website we built for '+esc(l.name)+'. What did you think?" <i>Then stop and listen.</i></li>'+
    '<li><b>If they like it:</b> "What would you change before it goes live?" Write every change in Notes. Changes are a buying signal.</li>'+
-   '<li><b>Close:</b> "We can have it live on your own .co.za within 24 hours, with your domain, email and hosting free for the first year. It\'s R3,999 once-off, no monthly fee. Shall I send you the payment link now?" Yes = tap <b>Basic site</b> under <b>Ready to buy?</b> on their card, send the quote, then the payment link.</li>'+
+   '<li><b>Close:</b> "We can have it live on your own .co.za within 24 hours, with your domain and hosting free for the first year. It\'s R3,999 once-off, no monthly fee. Shall I send you the payment link now?" Yes = tap <b>Basic site</b> under <b>Ready to buy?</b> on their card, send the quote, then the payment link.</li>'+
    '<li><b>If they sell products or want more pages:</b> offer Premium (R7,999 once-off) with the Premium pay link.</li>'+
    '<li><b>If they hesitate (LEAR):</b> Listen. "That makes sense." Ask: "What\'s the main thing you\'d want to be sure of before it goes live?" Answer that one thing, then ask again: "Shall I send the link?"</li>'+
    '<li><b>If it\'s not now:</b> "No problem. When should I check back?" Log a <b>Call back</b> with that date.</li></ol>'+
@@ -610,7 +610,7 @@ function payAmt(pkg){return pkg==='premium'?3999.5:3999}
 function payUrl(l,q,pkg){return 'https://digitalswitch.co.za/pay/?b='+encodeURIComponent(l.name)+'&a='+payAmt(pkg)+'&q='+encodeURIComponent(q.no)+'&p='+pkg}
 function msgQuote(l,q){var s=st(l), first=s.spoke?String(s.spoke).split(' ')[0]:'';
   var what=q.pkg==='premium'?'the Premium web app, R7,999 once-off (50% to start, 50% before launch), where your customers order and pay on your site':q.pkg==='both'?'both options side by side: Starter at R3,999 and Premium at R7,999, once-off':'the Starter website, R3,999 once-off';
-  return 'Hi'+(first?' '+first:'')+', it\'s '+me()+' from Digital Switch. Here is your quote for '+l.name+' ('+q.no+'): '+q.url+'\n\nIt covers '+what+'. Your .co.za domain, professional email and hosting are free for the first year, and we submit you to Google. Have a look, and when you\'re happy just say and I\'ll send the secure payment link.'}
+  return 'Hi'+(first?' '+first:'')+', it\'s '+me()+' from Digital Switch. Here is your quote for '+l.name+' ('+q.no+'): '+q.url+'\n\nIt covers '+what+'. Your .co.za domain and hosting are free for the first year, and we submit you to Google. Have a look, and when you\'re happy just say and I\'ll send the secure payment link.'}
 function msgPayQ(l,q,pkg){return 'Great! Here is the secure payment link for '+l.name+' ('+q.no+'): '+payUrl(l,q,pkg)+'\n\n'+(pkg==='premium'?'This is the 50% deposit (R3,999.50) to start your Premium web app. The other 50% is paid before launch. ':'This is the Starter website, R3,999 once-off. ')+'You pay Digital Switch directly, and once it\'s paid we get your site live within 24 hours.'}
 function quoteKit(l){var s=st(l), q=s.quote, d=drafts[l.id]||{}, hot=(d.o==='pay'||s.status==='pay'||s.status==='interested')&&!(q&&q.url);
   var h='<div class="qbox'+(hot?' hot':'')+'" data-qbox><div class="qt">Ready to buy? Send them a quote</div>';
