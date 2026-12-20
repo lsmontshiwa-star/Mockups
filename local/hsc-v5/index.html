@@ -1030,6 +1030,17 @@ input:autofill{background-clip:text !important;box-shadow:inset 0 -1.5px 0 var(-
 }
 .hf-card{background:rgba(252,244,242,.5);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3)}
 
+/* 20 Dec (her note): no border on the booking card; it is only as tall as its content (no stretch to the bottom,
+   no scrolling inside, no spare space above or below) */
+.hf-card,.hf-card:focus-within{box-shadow:none!important;border:0!important;outline:0!important;align-self:center;margin-top:0;margin-bottom:0;padding-top:22px;padding-bottom:22px}
+.hf-vp{overflow:hidden}
+.hf-st{min-height:0}
+@media (max-width:760px){
+  .hf-card{align-self:end!important;margin:0 8px 8px!important;padding:16px 16px 14px!important;overflow:visible;display:block}
+  .hf-vp{overflow-x:hidden;overflow-y:visible;flex:none}
+}
+.hf-track{align-items:flex-start}
+
 /* ---------- HSC house: the photo opens between the words ---------- */
 .ho{background:#fff;position:relative}
 .ho-pin{height:240vh;position:relative}
@@ -1718,7 +1729,7 @@ times(false);
 S.addEventListener('click',e=>{const b=e.target.closest('.fc,.fd-day');if(!b)return;const g=b.dataset.g;pick[g]=b.dataset.v;
  $$(`[data-g="${g}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));if(g==='day')times(b.dataset.sat==='1');$$('.hf-st .warn').forEach(w=>w.classList.remove('warn'))});
 const need=[];need.push(['occasion'],['size'],['day','time'],[]);
-const go=n=>{st=n;track.style.transform=`translateX(${-100*n}%)`;steps.forEach((l,i)=>{l.classList.toggle('on',i===n);l.classList.toggle('done',i<n)});
+const fit=()=>{const vp=track.parentNode,c=track.children[st];if(vp&&c){vp.style.transition='height .5s';vp.style.height=c.scrollHeight+'px'}};addEventListener('resize',()=>fit());const go=n=>{st=n;track.style.transform=`translateX(${-100*n}%)`;setTimeout(fit,0);steps.forEach((l,i)=>{l.classList.toggle('on',i===n);l.classList.toggle('done',i<n)});
  S.classList.remove('s0','s1','s2','s3');S.classList.add('s'+n);next.firstChild.textContent=n===3?'Send on WhatsApp':'Next'};
 next.addEventListener('click',()=>{const miss=need[st].filter(k=>!pick[k]);
  if(miss.length){const lab=$$('.hf-st')[st].querySelectorAll('.label');lab.forEach(l=>l.classList.add('warn'));return}
@@ -1741,6 +1752,8 @@ let pg=0;const N=Math.ceil(B.length/6);
 const paint=()=>{B.forEach((b,i)=>b.classList.toggle('off',Math.floor(i/6)!==pg));const f=D[pg*6];M.textContent=f?MON[f.getMonth()]+' '+f.getFullYear():'';pv.disabled=pg===0;nx.disabled=pg>=N-1};
 pv.onclick=e=>{e.preventDefault();pg=Math.max(0,pg-1);paint()};nx.onclick=e=>{e.preventDefault();pg=Math.min(N-1,pg+1);paint()};
 W.addEventListener('click',e=>{const b=e.target.closest('.fd-day');if(b)st.textContent=b.dataset.v+(b.dataset.sat==='1'?' · Saturday hours 08:30–15:00':'')});paint()})();
+
+;setTimeout(()=>{const t=document.querySelector('.hf-track');if(t&&t.children[0]){const vp=t.parentNode;vp.style.height=t.children[0].scrollHeight+'px'}},300);
 
 /* HSC house: the fitting-room photo opens from a small frame between the words to the full screen. */
 (()=>{const S=document.querySelector('.ho');if(!S)return;const pin=S.querySelector('.ho-pin'),fr=S.querySelector('.ho-fr'),img=fr.querySelector('img'),
