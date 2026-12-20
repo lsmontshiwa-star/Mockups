@@ -880,6 +880,14 @@ input:autofill{background-clip:text !important;box-shadow:inset 0 -1.5px 0 var(-
 /* stable build: rail pictures never leave a gap while arriving; only the photo inside settles from a slight zoom */
 .hs.rv .pc:not(.in){opacity:1;transform:none;clip-path:none}
 
+/* 20 Dec (her note): phone filters stay on one line and slide sideways, never stack */
+@media (max-width:760px){
+.hs-head{flex-wrap:wrap}
+.hs-fl{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;white-space:nowrap;width:100%;gap:4px 22px;padding-right:20px;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x}
+.hs-fl::-webkit-scrollbar{display:none}
+.hs-fl button,.hs-fl>*{flex:0 0 auto}
+}
+
 /* ---------- HSC fitting (v3): the photo runs full height, the booking sits on it as a card ---------- */
 .hf{position:relative;min-height:100vh;min-height:100lvh;display:grid;grid-template-columns:1fr minmax(440px,560px) clamp(20px,5vw,90px);align-items:center;overflow:hidden;background:#fff}
 .hf-ph{position:absolute;left:0;top:0;bottom:0;width:66%;overflow:hidden}
