@@ -897,6 +897,12 @@ input:autofill{background-clip:text !important;box-shadow:inset 0 -1.5px 0 var(-
 .hs-grid{gap:2px!important}
 @media (max-width:760px){.hs-grid{gap:2px!important}}
 
+/* 20 Dec (her note): product card has no border at all, a little breathing room above the first line;
+   no Checkout / View bag strip after adding (the Bag at the top is the way to buy) */
+.pv-r,.pv.open .pv-r{border:0!important;box-shadow:none!important;outline:0!important}
+.pv-r{padding-top:28px}
+.pv-go,.pv.has-bag .pv-go,.pv.pv-ph>.pv-go,.pv.pv-ph.has-bag>.pv-go{display:none!important}
+
 /* ---------- HSC fitting (v3): the photo runs full height, the booking sits on it as a card ---------- */
 .hf{position:relative;min-height:100vh;min-height:100lvh;display:grid;grid-template-columns:1fr minmax(440px,560px) clamp(20px,5vw,90px);align-items:center;overflow:hidden;background:#fff}
 .hf-ph{position:absolute;left:0;top:0;bottom:0;width:66%;overflow:hidden}
