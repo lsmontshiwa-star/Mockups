@@ -354,6 +354,25 @@ input:autofill{background-clip:text !important;box-shadow:inset 0 -1.5px 0 var(-
 }
 @media (min-width:761px){.hh-state{font-size:clamp(22px,2.3vw,34px);max-width:13ch}}
 
+/* loader (rebuilt from Ssiwe's Framer loader reference, in our own code): a full-screen panel, the brand top-left, a line that
+   draws across the middle while a huge count runs to 100, then the panel closes onto the line like a shutter */
+.pl{display:block;background:transparent;clip-path:none;transition:none;z-index:200}
+.pl.out{clip-path:none}
+.pl-pn{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,2vw,28px);clip-path:inset(0 0 0 0 round 0);will-change:clip-path}
+.pl.out .pl-pn{clip-path:inset(calc(50% - 2px) 0 calc(50% - 2px) 0 round 50%);transition:clip-path .75s cubic-bezier(.77,.02,.24,1.02)}
+.pl.out2 .pl-pn{clip-path:inset(50% 0 50% 0 round 50%);transition:clip-path .45s cubic-bezier(.77,0,.24,1)}
+.pl-top{display:flex;justify-content:space-between;align-items:center;opacity:0;filter:blur(10px);transform:translateY(10px);transition:opacity .9s .1s,filter .9s .1s,transform .9s .1s}
+.pl.in .pl-top{opacity:1;filter:none;transform:none}
+.pl-lg{height:clamp(22px,2.4vw,34px);width:auto}
+.pl-lg .k{fill:var(--ink)}.pl-lg .r{fill:var(--blush)}
+.pl-sub{font:400 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.pl-mid{position:relative;height:4px;overflow:hidden;background:rgba(20,20,20,.08)}
+.pl-bar{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.pl-cnt{display:flex;justify-content:flex-end;align-items:baseline;gap:.12em;line-height:.8;color:var(--ink);font-family:var(--display);font-weight:300;letter-spacing:-.04em}
+.pl-cnt b{font-weight:300;font-size:clamp(110px,26vw,300px);font-variant-numeric:tabular-nums}
+.pl-cnt span{font-size:clamp(28px,5vw,64px)}
+@media (max-width:760px){.pl-cnt b{font-size:34vw}}
+
 /* ---------- HSC edits: hover-expand cards ---------- */
 .he{padding:92px var(--pad) 20px;background:#fff}
 .he-h{padding:0 0 22px}
@@ -449,6 +468,16 @@ input:autofill{background-clip:text !important;box-shadow:inset 0 -1.5px 0 var(-
   .ep-k{left:auto;right:16px;font-size:22px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 }
 @media (max-width:760px){.ep-k{font-size:18px;right:12px}}
+
+/* 20 Dec (her note): Edit and Rail titles identical (rail style, a little bigger), far less white above them */
+.he-t,.hs-head .t-l{font-size:clamp(34px,3.3vw,54px);line-height:1;color:var(--ink);margin:0}
+.he-main{padding:56px 0 0!important}
+.he-h.he-t{padding:0 10px 10px!important;display:block}
+.he-row{height:auto!important;flex:1 1 0!important}
+.hs{padding-top:56px!important}
+.hs-head{padding-bottom:10px!important;align-items:flex-end}
+.hs{--rh:max(300px,calc((100lvh - 120px)/2))!important}
+@media (max-width:760px){.he-main{padding-top:52px!important}.he-t,.hs-head .t-l{font-size:clamp(30px,8.4vw,40px)}.hs{padding-top:52px!important}}
 
 /* ---------- HSC shop: the rail (v3) — one screen: a large piece with smaller ones around it ---------- */
 .hs{--g:10px;--cw:calc((100vw - 2*var(--pad) - 5*var(--g))/6);--rh:min(calc(var(--cw)*1.5),calc((100lvh - 190px)/2));padding:92px var(--pad) 40px;background:#fff}
@@ -1166,9 +1195,11 @@ input:autofill{background-clip:text !important;box-shadow:inset 0 -1.5px 0 var(-
   <svg viewBox="0 0 46 26" aria-hidden="true"><rect width="46" height="26" rx="13" class="t"/><circle cx="33" cy="13" r="9" class="k"/></svg>
   <span>Preview by <b>Digital Switch</b></span></a>
 <div class="pl" id="pl" aria-hidden="true">
-  <div class="pl-in"><svg class="pl-o" viewBox="30 330 1180 530"><use href="#hscH"/><use href="#hscS"/><use href="#hscC"/></svg>
-    <svg class="pl-f" id="plF" viewBox="30 330 1180 530"><use href="#hscH" class="k"/><use href="#hscS" class="r"/><use href="#hscC" class="k"/></svg></div>
-  <p class="pl-t t-lab"><span>House of Superior Clothing</span><span><b id="plN">0</b>%</span></p>
+  <div class="pl-pn" id="plPn">
+    <div class="pl-top"><svg class="pl-lg" viewBox="30 330 1180 530"><use href="#hscH" class="k"/><use href="#hscS" class="r"/><use href="#hscC" class="k"/></svg><span class="pl-sub">Est. 1998</span></div>
+    <div class="pl-mid"><i class="pl-bar" id="plBar"></i></div>
+    <div class="pl-cnt"><b id="plN">0</b><span>%</span></div>
+  </div>
 </div>
 
 <main id="top">
@@ -1185,7 +1216,7 @@ input:autofill{background-clip:text !important;box-shadow:inset 0 -1.5px 0 var(-
 <section class="he" id="edits">
   
   <div class="he-main">
-  <h2 class="he-h he-vm" data-rise><video data-src="img/v-edit-matric.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span>The Edit</span></h2>
+  <h2 class="he-h t-l he-t" data-rise>The Edit</h2>
   <div class="he-row"><article class="ep on" style="--fy:18%" data-r="new" data-rise data-d="0.00" tabindex="0" aria-label="New in Store: see the dresses"><img src="img/h-white-tie-ready-0a.webp" alt="Ivory strapless gown in the white arch at the purple house" loading="lazy" decoding="async"><span class="ep-k" aria-hidden="true">New in Store</span><div class="ep-in"><h3 class="ep-name">New in Store</h3><p class="ep-line">Fresh on the rail at the Purple House.</p><a class="ep-go t-lab ul" href="#shop" data-filter="new">See the dresses</a></div></article><article class="ep" style="--fy:25%" data-r="matric" data-rise data-d="0.07" tabindex="0" aria-label="Matric 2027: see the dresses"><img src="img/e-matric.webp" alt="Matric 2027 coral floral gown on the HSC runway" loading="lazy" decoding="async"><video data-src="img/v-edit-matric.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ep-k" aria-hidden="true">Matric 2027</span><div class="ep-in"><h3 class="ep-name">Matric 2027</h3><p class="ep-line">Florals, tulle and all-out sequins.</p><a class="ep-go t-lab ul" href="#shop" data-filter="matric">See the dresses</a></div></article><article class="ep" style="--fy:31%" data-r="mob" data-rise data-d="0.14" tabindex="0" aria-label="Mother of the Bride: see the dresses"><img src="img/e-mob.webp" alt="Mother of the bride in a light blue chiffon gown, twirling" loading="lazy" decoding="async"><video data-src="img/v-edit-mob.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ep-k" aria-hidden="true">Mother of the Bride</span><div class="ep-in"><h3 class="ep-name">Mother of the Bride</h3><p class="ep-line">Every photo, beautifully.</p><a class="ep-go t-lab ul" href="#shop" data-filter="mob">See the dresses</a></div></article><article class="ep" style="--fy:14%" data-r="black" data-rise data-d="0.21" tabindex="0" aria-label="Black Tie: see the dresses"><img src="img/e-blacktie.webp" alt="Black tulle and lace gown at the purple house doors" loading="lazy" decoding="async"><video data-src="img/v-edit-black.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ep-k" aria-hidden="true">Black Tie</span><div class="ep-in"><h3 class="ep-name">Black Tie</h3><p class="ep-line">Fitted, styled, unforgettable.</p><a class="ep-go t-lab ul" href="#shop" data-filter="black">See the dresses</a></div></article><article class="ep" style="--fy:17%" data-r="special" data-rise data-d="0.28" tabindex="0" aria-label="Special Occasion: see the dresses"><img src="img/e-special.webp" alt="Champagne blush satin gown under a garden arbour" loading="lazy" decoding="async"><video data-src="img/v-edit-special.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ep-k" aria-hidden="true">Special Occasion</span><div class="ep-in"><h3 class="ep-name">Special Occasion</h3><p class="ep-line">Galas, weddings, awards.</p><a class="ep-go t-lab ul" href="#shop" data-filter="special">See the dresses</a></div></article><article class="ep" style="--fy:25%" data-r="suits" data-rise data-d="0.35" tabindex="0" aria-label="Pants Suits: see the dresses"><img src="img/e-suits.webp" alt="Teal velvet sequin cape and trousers" loading="lazy" decoding="async"><span class="ep-k" aria-hidden="true">Pants Suits</span><div class="ep-in"><h3 class="ep-name">Pants Suits</h3><p class="ep-line">For women who skip the gown.</p><a class="ep-go t-lab ul" href="#shop" data-filter="suits">See the dresses</a></div></article><article class="ep" style="--fy:26%" data-r="day" data-rise data-d="0.42" tabindex="0" aria-label="Day Wear: see the dresses"><img src="img/e-day.webp" alt="Blush tiered floral set on the beach" loading="lazy" decoding="async"><span class="ep-k" aria-hidden="true">Day Wear</span><div class="ep-in"><h3 class="ep-name">Day Wear</h3><p class="ep-line">Linen, print and ease.</p><a class="ep-go t-lab ul" href="#shop" data-filter="day">See the dresses</a></div></article></div>
   </div>
 </section>
@@ -1389,7 +1420,6 @@ const hh=document.querySelector('.hh'),DK=[...document.querySelectorAll('[data-d
 /* HSC hero: intro, triptych cycle, then the centre gown fills the screen and the hero ends on it. */
 (()=>{const S=document.querySelector('.hh');if(!S)return;
 const q=s=>S.querySelector(s),P=[...S.querySelectorAll('.hp')],h1=q('.hh-h1'),stmt=q('.hh-state'),since=q('.hh-since'),scrim=q('.hh-scrim');
-requestAnimationFrame(()=>requestAnimationFrame(()=>S.classList.add('ready')));
 const idx=P.map(()=>0);let cyc=true;
 function show(k,n){const imgs=[...P[k].querySelectorAll('img')];if(n===idx[k])return;const cur=imgs[idx[k]],nx=imgs[n];idx[k]=n;
  imgs.forEach(i=>i.classList.remove('out','up'));cur.classList.remove('on');cur.classList.add('out');nx.loading='eager';nx.classList.add('on','up')}
@@ -1398,18 +1428,22 @@ if(!DS.SHOT&&!DS.RM)setInterval(()=>{if(!cyc||document.hidden)return;P.forEach((
 /* one screen: the photos, the HSC mark and the words at the bottom are all on show together; scrolling moves on to the next page */
 })();
 
-/* v4 preloader: the logo fills from the bottom with the count, once per visit; then the page is drawn up like a blind */
-(()=>{const pl=document.getElementById('pl');if(!pl)return;let seen=false;try{seen=sessionStorage.getItem('hsc-pl')==='1'}catch(e){}
+/* loader (from Ssiwe's Framer loader reference): brand blurs in top-left, a line draws across the middle while a big count
+   runs to 100 over ~3s, then the panel closes onto the line like a shutter. Once per visit. The hero starts when it opens. */
+(()=>{const pl=document.getElementById('pl');const S=document.querySelector('.hh');const start=()=>S&&S.classList.add('ready');
+if(!pl){requestAnimationFrame(()=>requestAnimationFrame(start));return}
+let seen=false;try{seen=sessionStorage.getItem('hsc-pl')==='1'}catch(e){}
 const force=/[?&]pl\b/.test(location.search);
-if(!force&&(seen||DS.SHOT||DS.RM||navigator.webdriver)){pl.classList.add('gone');return}
+if(!force&&(seen||DS.SHOT||DS.RM||navigator.webdriver)){pl.classList.add('gone');requestAnimationFrame(()=>requestAnimationFrame(start));return}
 try{sessionStorage.setItem('hsc-pl','1')}catch(e){}
-const f=document.getElementById('plF'),n=document.getElementById('plN');DS.lenis&&DS.lenis.stop();document.documentElement.style.overflow='hidden';
+const bar=document.getElementById('plBar'),n=document.getElementById('plN');DS.lenis&&DS.lenis.stop();document.documentElement.style.overflow='hidden';
+requestAnimationFrame(()=>pl.classList.add('in'));
 let loaded=document.readyState==='complete';addEventListener('load',()=>loaded=true);
-const t0=performance.now(),MIN=2100;let p=0;
-(function tick(now){const t=(now-t0)/MIN,cap=loaded?1:.86,target=Math.min(cap,1-Math.pow(1-Math.min(t,1),3));p+=(target-p)*.12;if(target>=1&&p>.995)p=1;
- f.style.clipPath=`inset(${((1-p)*100).toFixed(2)}% 0 0 0)`;n.textContent=Math.round(p*100);
+const t0=performance.now(),MIN=3000,ease=t=>1-Math.pow(1-t,3.2);let p=0;
+(function tick(now){const t=Math.min(1,(now-t0)/MIN),cap=loaded?1:.9,target=Math.min(cap,ease(t));p+=(target-p)*.18;if(t>=1&&loaded&&p>.994)p=1;
+ bar.style.transform=`scaleX(${p.toFixed(4)})`;n.textContent=Math.round(p*100);
  if(p<1)return requestAnimationFrame(tick);
- setTimeout(()=>{pl.classList.add('out');document.documentElement.style.overflow='';DS.lenis&&DS.lenis.start();setTimeout(()=>pl.classList.add('gone'),1200)},260)})(t0);
+ setTimeout(()=>{pl.classList.add('out');setTimeout(()=>{start();pl.classList.add('out2');document.documentElement.style.overflow='';DS.lenis&&DS.lenis.start();setTimeout(()=>pl.classList.add('gone'),520)},760)},220)})(t0);
 })();
 /* v4 dot nav: the current section's line grows and turns rose */
 (()=>{const dn=document.getElementById('dn');if(!dn)return;const A=[...dn.querySelectorAll('a')],S=A.map(a=>document.querySelector(a.getAttribute('href')==='#top'?'.hh':a.getAttribute('href')));
