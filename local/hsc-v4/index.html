@@ -1198,6 +1198,15 @@ input:autofill{background-clip:text !important;box-shadow:inset 0 -1.5px 0 var(-
 .ho-end .ho-cta,.ho-end .ho-fine{position:relative;z-index:2}
 .ho-book{line-height:1.2}.ho-book>span{display:inline-block;padding-bottom:.16em}
 
+/* 21 Dec (her note): last page = a clean white strip for the menu, a slim review band with only a little air, then the rest; all on one screen */
+.ho-end{padding-top:64px!important;background:#fff}
+.ho-end .ho-revs{padding:12px 0 12px!important;margin-bottom:clamp(12px,3vh,26px)!important}
+.ho-end .hrc{padding:14px 18px 12px;gap:8px}
+@media (max-width:760px){.ho-end{padding-top:56px!important}.ho-end .ho-revs{padding:10px 0!important}.ho-end .hrc{padding:12px 14px 10px;gap:8px}.ho-end .hrc blockquote{font-size:16px}}
+.ho-end .ho-g{display:none!important}
+@media (max-width:760px){.ho-hours li{white-space:nowrap}.ho-cols{gap:10px 14px}}
+@media (max-width:760px) and (max-height:720px){.ho-book{font-size:34px}.ho-end{padding-top:52px!important}.ho-cols a,.ho-hours li{font-size:12px;line-height:1.55}.ho-cta{gap:10px}.ho-end .hrc{min-height:0}.ho-end .hrc blockquote{font-size:14px}.ho-end .ho-mark{min-height:60px}.ho-fine{padding-bottom:36px}}
+
 .lgc{display:block;height:40px;background-repeat:no-repeat;mix-blend-mode:multiply}footer .lgc{height:44px}
 .wm{font:700 17px/1 var(--display);letter-spacing:-.035em;color:var(--ink);white-space:nowrap}.wm em{font-style:normal;color:var(--accent)}
 *,*::before,*::after{border-radius:0 !important}.chap,.field,.fs-stat,.pi-row,.sheet{box-shadow:none !important}
@@ -1447,7 +1456,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const pics=[...mn.querySelectorAll('.mn-pic img')];mn.querySelectorAll('.mn-a').forEach((a,i)=>{a.addEventListener('pointerenter',()=>pics.forEach((p,j)=>p.classList.toggle('on',i===j)));a.addEventListener('click',close)});
 /* header colour: white over the hero photos, ink everywhere else; header logo hides while the hero mark shows */
 const hh=document.querySelector('.hh'),DK=[...document.querySelectorAll('[data-dark]')];let ly=scrollY;DS.onFrame(()=>{if(!hh)return;const r=hh.getBoundingClientRect(),over=r.bottom>40,y=scrollY;
- const dk=over||DK.some(s=>{const q=s.getBoundingClientRect();return q.top<=40&&q.bottom>40});hx.classList.toggle('dark',dk);hx.classList.toggle('inhero',r.top>-innerHeight*.35);
+ const EE=document.querySelector('.ho-end'),onEnd=EE&&EE.getBoundingClientRect().top<=40;const dk=!onEnd&&(over||DK.some(s=>{const q=s.getBoundingClientRect();return q.top<=40&&q.bottom>40}));hx.classList.toggle('dark',dk);hx.classList.toggle('inhero',r.top>-innerHeight*.35);
  if(Math.abs(y-ly)>6){const down=y>ly;hx.classList.toggle('away',down&&!over&&!B.classList.contains('mn-open'));ly=y}});
 })();
 
