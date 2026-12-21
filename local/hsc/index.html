@@ -884,6 +884,16 @@ input:autofill{background-clip:text !important;box-shadow:inset 0 -1.5px 0 var(-
 .pv-r{padding-top:28px}
 .pv-go,.pv.has-bag .pv-go,.pv.pv-ph>.pv-go,.pv.pv-ph.has-bag>.pv-go{display:none!important}
 
+/* 21 Dec (her note): the rail's white block above the pictures is the same height as the Edit's */
+.hs-head{padding-bottom:0!important;padding-top:0!important;align-items:center!important}
+.hs-fl{padding-bottom:0!important}
+@media (max-width:760px){
+.hs-head{flex-wrap:nowrap!important;gap:12px!important;padding:0 10px 3px 12px!important}
+.hs-head .t-l{flex:none}
+.hs-fl{flex:1 1 0!important;width:auto!important;min-width:0}
+.hs-note{display:none}
+}
+
 /* ---------- HSC fitting (v3): the photo runs full height, the booking sits on it as a card ---------- */
 .hf{position:relative;min-height:100vh;min-height:100lvh;display:grid;grid-template-columns:1fr minmax(440px,560px) clamp(20px,5vw,90px);align-items:center;overflow:hidden;background:#fff}
 .hf-ph{position:absolute;left:0;top:0;bottom:0;width:66%;overflow:hidden}
