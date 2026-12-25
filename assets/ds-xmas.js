@@ -1,5 +1,5 @@
 /* Digital Switch Christmas decor (Dec 2026).
-   Adds: a string of twinkling lights along the top, a Santa hat on the nav logo,
+   Adds: a string of twinkling lights along the top, Santa hats on the logo and hero switch,
    and a "Jingle" button (bottom left) that plays a short bell tune only when tapped.
    Switches itself off after 6 January 2027.
    To remove sooner: delete the <script ... ds-xmas.js> line in ds/index.html (one line). */
@@ -20,13 +20,14 @@
     '.xb{animation:xtw var(--d) ease-in-out var(--dl) infinite}',
     '.xhat{transition:transform .6s cubic-bezier(.34,1.56,.64,1) .25s}',
     '.nav.logo-off .logo svg .xhat{transform:translateX(-34px);transition-delay:0s}',
+    '.switch .xhat2{animation:knob 1s cubic-bezier(.34,1.56,.64,1) 2.2s both}',
     '.xj{position:fixed;left:20px;bottom:20px;z-index:40;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 15px 0 12px;border-radius:999px;border:1px solid rgba(230,201,143,.45);background:rgba(7,23,25,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f3e7c9;font:500 14px var(--body,system-ui);cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s}',
     '.xj:hover,.xj:focus-visible{border-color:#e6c98f;box-shadow:0 0 16px rgba(230,201,143,.35);outline:none}',
     '.xj svg{width:18px;height:18px;fill:#e6c98f}',
     '.xj.on svg{animation:xring .5s ease-in-out infinite alternate;transform-origin:50% 10%}',
     '@keyframes xring{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}',
     '@media (max-width:600px){.xj{left:14px;bottom:16px;height:38px;font-size:13px}}',
-    '@media (prefers-reduced-motion: reduce){.xb,.xj.on svg{animation:none}.xhat{transition:none}}'
+    '@media (prefers-reduced-motion: reduce){.xb,.xj.on svg,.switch .xhat2{animation:none}.xhat{transition:none}}'
   ].join('');
   var st = document.createElement('style');
   st.id = 'ds-xmas-css';
@@ -60,16 +61,18 @@
   var rt;
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawLights, 150); });
 
-  /* Santa hat on the nav logo's switch knob */
-  var logoSvg = document.querySelector('.nav .logo svg');
-  if (logoSvg) {
-    var ns = 'http://www.w3.org/2000/svg', g = document.createElementNS(ns, 'g');
-    g.setAttribute('class', 'xhat');
+  /* Santa hats on the switch knobs (nav logo and the big hero switch) */
+  function addHat(svg, cls) {
+    if (!svg) return;
+    var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', cls);
     g.innerHTML = '<path d="M46 11 C47 2 56 -5 72 -2 C66 1 64 6 66 11 Z" fill="#e05a6d"/>' +
       '<circle cx="72" cy="-2" r="3.6" fill="#f6f1e7"/>' +
       '<rect x="44" y="8.5" width="24" height="6.5" rx="3.25" fill="#f6f1e7"/>';
-    logoSvg.appendChild(g);
+    svg.appendChild(g);
   }
+  addHat(document.querySelector('.nav .logo svg'), 'xhat');
+  addHat(document.querySelector('.headline .switch'), 'xhat2');
 
   /* jingle button: sound plays only when the visitor taps it */
   var btn = document.createElement('button');
