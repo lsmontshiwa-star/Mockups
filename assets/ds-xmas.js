@@ -1,6 +1,6 @@
 /* Digital Switch Christmas decor (Dec 2026).
    Adds: a string of twinkling lights along the top, Santa hats on the logo and hero switch,
-   and a "Jingle" button (bottom left) that plays a short bell tune only when tapped.
+   and a "Jingle" button (in the top bar) that plays a short bell tune only when tapped.
    Switches itself off after 6 January 2027.
    To remove sooner: delete the <script ... ds-xmas.js> line in ds/index.html (one line). */
 (function () {
@@ -21,11 +21,13 @@
     '.xhat{transition:transform .6s cubic-bezier(.34,1.56,.64,1) .25s}',
     '.nav.logo-off .logo svg .xhat{transform:translateX(-34px);transition-delay:0s}',
     '.switch .xhat2{animation:knob 1s cubic-bezier(.34,1.56,.64,1) 2.2s both}',
-    '.xj{position:fixed;left:20px;bottom:20px;z-index:40;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 15px 0 12px;border-radius:999px;border:1px solid rgba(230,201,143,.45);background:rgba(7,23,25,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f3e7c9;font:500 14px var(--body,system-ui);cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s}',
+    '.xj{position:fixed;left:20px;bottom:20px;z-index:40;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px 0 12px;flex:none;border-radius:999px;border:1px solid rgba(230,201,143,.45);background:rgba(7,23,25,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f3e7c9;font:500 14px var(--body,system-ui);cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s}',
     '.xj:hover,.xj:focus-visible{border-color:#e6c98f;box-shadow:0 0 16px rgba(230,201,143,.35);outline:none}',
     '.xj svg{width:18px;height:18px;fill:#e6c98f}',
     '.xj.on svg{animation:xring .5s ease-in-out infinite alternate;transform-origin:50% 10%}',
     '@keyframes xring{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}',
+    '.nav .xj{position:static;margin-left:auto;margin-right:-6px;height:38px;font-size:14px}',
+    '@media (max-width:960px){.nav .xj{margin-right:-12px;padding:0 13px 0 11px}}',
     '@media (max-width:600px){.xj{left:14px;bottom:16px;height:38px;font-size:13px}}',
     '@media (prefers-reduced-motion: reduce){.xb,.xj.on svg,.switch .xhat2{animation:none}.xhat{transition:none}}'
   ].join('');
@@ -42,7 +44,7 @@
 
   function drawLights() {
     var W = window.innerWidth, seg = W < 600 ? 92 : 124, n = Math.ceil(W / seg) + 1;
-    var top = 2, sag = W < 600 ? 16 : 20, d = '', html = '', k = 0;
+    var top = 2, sag = W < 600 ? 10 : 12, d = '', html = '', k = 0;
     for (var i = 0; i < n; i++) {
       var x0 = i * seg, x1 = x0 + seg, cx = x0 + seg / 2;
       d += (i ? '' : 'M' + x0 + ' ' + top) + ' Q' + cx + ' ' + (top + sag * 2) + ' ' + x1 + ' ' + top;
@@ -81,7 +83,8 @@
   btn.setAttribute('aria-pressed', 'false');
   btn.setAttribute('aria-label', 'Play a Christmas jingle (sound)');
   btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg><span>Jingle</span>';
-  document.body.appendChild(btn);
+  var navWrap = document.querySelector('.nav .wrap'), menuBtn = document.getElementById('menuBtn');
+  if (navWrap && menuBtn) navWrap.insertBefore(btn, menuBtn); else document.body.appendChild(btn);
 
   var ctx = null, master = null, stopTimer = null, playing = false;
 
