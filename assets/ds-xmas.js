@@ -1,6 +1,7 @@
 /* Digital Switch Christmas decor (Dec 2026).
    Adds: a string of twinkling lights along the top, Santa hats on the logo and hero switch,
-   and a "Jingle" button (in the top bar) that plays a short bell tune only when tapped.
+   a Santa hat on the WhatsApp button that falls off as visitors scroll,
+   and a bell button (in the top bar) that plays a short bell tune only when tapped.
    Switches itself off after 6 January 2027.
    To remove sooner: delete the <script ... ds-xmas.js> line in ds/index.html (one line). */
 (function () {
@@ -21,15 +22,17 @@
     '.xhat{transition:transform .6s cubic-bezier(.34,1.56,.64,1) .25s}',
     '.nav.logo-off .logo svg .xhat{transform:translateX(-34px);transition-delay:0s}',
     '.switch .xhat2{animation:knob 1s cubic-bezier(.34,1.56,.64,1) 2.2s both}',
-    '.xj{position:fixed;left:20px;bottom:20px;z-index:40;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px 0 12px;flex:none;border-radius:999px;border:1px solid rgba(230,201,143,.45);background:rgba(7,23,25,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f3e7c9;font:500 14px var(--body,system-ui);cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s}',
-    '.xj:hover,.xj:focus-visible{border-color:#e6c98f;box-shadow:0 0 16px rgba(230,201,143,.35);outline:none}',
-    '.xj svg{width:18px;height:18px;fill:#e6c98f}',
-    '.xj.on svg{animation:xring .5s ease-in-out infinite alternate;transform-origin:50% 10%}',
-    '@keyframes xring{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}',
-    '.nav .xj{position:static;margin-left:auto;margin-right:-6px;height:38px;font-size:14px}',
-    '@media (max-width:960px){.nav .xj{margin-right:-12px;padding:0 13px 0 11px}}',
-    '@media (max-width:600px){.xj{left:14px;bottom:16px;height:38px;font-size:13px}}',
-    '@media (prefers-reduced-motion: reduce){.xb,.xj.on svg,.switch .xhat2{animation:none}.xhat{transition:none}}'
+    '.xj{position:fixed;left:20px;bottom:20px;z-index:40;display:inline-grid;place-items:center;width:40px;height:40px;padding:0;flex:none;border-radius:50%;border:1px solid rgba(230,201,143,.5);background:rgba(7,23,25,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s}',
+    '.xj:hover,.xj:focus-visible{border-color:#e6c98f;box-shadow:0 0 16px rgba(230,201,143,.4);outline:none;transform:translateY(-1px)}',
+    '.xj svg{width:20px;height:20px;fill:#e6c98f;transform-origin:50% 12%}',
+    '.xj:hover svg{animation:xring .35s ease-in-out 2 alternate}',
+    '.xj.on{border-color:#e6c98f;box-shadow:0 0 18px rgba(230,201,143,.5)}',
+    '.xj.on svg{animation:xring .45s ease-in-out infinite alternate}',
+    '@keyframes xring{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}',
+    '.nav .xj{position:static;margin-left:auto;margin-right:-4px}',
+    '@media (max-width:960px){.nav .xj{margin-right:-12px}}',
+    '.wa-float .xwh{position:absolute;left:12px;top:-15px;width:38px;height:auto;pointer-events:none;overflow:visible;transform-origin:30% 90%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));will-change:transform,opacity}',
+    '@media (prefers-reduced-motion: reduce){.xb,.xj svg,.xj.on svg,.xj:hover svg,.switch .xhat2{animation:none!important}.xhat{transition:none}}'
   ].join('');
   var st = document.createElement('style');
   st.id = 'ds-xmas-css';
@@ -81,8 +84,9 @@
   btn.type = 'button';
   btn.className = 'xj';
   btn.setAttribute('aria-pressed', 'false');
-  btn.setAttribute('aria-label', 'Play a Christmas jingle (sound)');
-  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg><span>Jingle</span>';
+  btn.setAttribute('aria-label', 'Play Christmas bells (sound)');
+  btn.title = 'Play Christmas bells';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg>';
   var navWrap = document.querySelector('.nav .wrap'), menuBtn = document.getElementById('menuBtn');
   if (navWrap && menuBtn) navWrap.insertBefore(btn, menuBtn); else document.body.appendChild(btn);
 
@@ -116,24 +120,33 @@
     master = ctx.createGain();
     master.gain.value = 0.22;
     master.connect(ctx.destination);
-    /* "Jingle Bells" chorus (public domain, 1857) as soft bells, with sleigh-bell shakes */
-    var E = 1318.5, G = 1568, C = 1046.5, D = 1174.7, q = 0.22;
-    var tune = [[E, 1], [E, 1], [E, 2], [E, 1], [E, 1], [E, 2], [E, 1], [G, 1], [C, 1.5], [D, 0.5], [E, 4]];
-    var t = ctx.currentTime + 0.05;
-    tune.forEach(function (n) { bell(t, n[0], Math.max(0.5, n[1] * q * 2), 0.5); t += n[1] * q; });
-    for (var s = ctx.currentTime + 0.05; s < t; s += q) shake(s, 0.12);
+    /* Bells in the style of "Carol of the Bells": the four-note Shchedryk motif
+       (M. Leontovych, 1916, public domain), played on synthesized bells over a falling bass */
+    var t0 = ctx.currentTime + 0.05, Q = 0.26, t = t0;
+    var LO = [932.33, 880, 932.33, 783.99], HI = [1174.66, 1046.5, 1174.66, 932.33], R = [1, 0.5, 0.5, 1];
+    var BARS = [[LO, 196], [LO, 174.61], [LO, 155.56], [LO, 146.83], [HI, 196], [HI, 174.61], [LO, 155.56]];
+    BARS.forEach(function (bar, bi) {
+      bell(t, bar[1], 2.2, 0.32);
+      bar[0].forEach(function (f, ni) {
+        bell(t, f, 0.9, 0.42);
+        if (bi >= 4) shake(t, 0.08);
+        t += R[ni] * Q;
+      });
+    });
+    bell(t, 783.99, 2.6, 0.5); bell(t, 196, 3, 0.34); bell(t + 0.02, 1567.98, 1.6, 0.12); shake(t, 0.1);
+    t += 2.4;
     playing = true;
     btn.classList.add('on');
     btn.setAttribute('aria-pressed', 'true');
-    btn.querySelector('span').textContent = 'Stop';
+    btn.setAttribute('aria-label', 'Stop the Christmas bells');
     clearTimeout(stopTimer);
-    stopTimer = setTimeout(reset, (t - ctx.currentTime + 0.9) * 1000);
+    stopTimer = setTimeout(reset, (t - ctx.currentTime) * 1000);
   }
   function reset() {
     playing = false;
     btn.classList.remove('on');
     btn.setAttribute('aria-pressed', 'false');
-    btn.querySelector('span').textContent = 'Jingle';
+    btn.setAttribute('aria-label', 'Play Christmas bells (sound)');
   }
   function stop() {
     if (master) {
@@ -144,4 +157,47 @@
     reset();
   }
   btn.addEventListener('click', function () { playing ? stop() : play(); });
+
+  /* Santa hat on the WhatsApp button: tilts, then falls off as the visitor scrolls down */
+  var wa = document.getElementById('waFloat');
+  if (wa) {
+    var hat = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    hat.setAttribute('class', 'xwh');
+    hat.setAttribute('viewBox', '0 0 40 30');
+    hat.setAttribute('aria-hidden', 'true');
+    hat.innerHTML = '<path d="M5 22 C7 9 19 2 35 6 C28 8 26 14 28 22 Z" fill="#e05a6d"/>' +
+      '<circle cx="35" cy="6" r="4" fill="#f6f1e7"/>' +
+      '<rect x="2" y="19.5" width="29" height="8" rx="4" fill="#f6f1e7"/>';
+    wa.appendChild(hat);
+    var hatRaf = 0;
+    var placeHat = function () {
+      hatRaf = 0;
+      if (reduce) { hat.style.transform = 'rotate(-8deg)'; return; }
+      var start = innerHeight * 0.9, span = innerHeight * 1.6;
+      var p = Math.max(0, Math.min(1, (scrollY - start) / span));
+      var tilt = Math.min(1, p / 0.35), fall = Math.max(0, (p - 0.35) / 0.65);
+      var x = fall * 46, y = fall * fall * 140 - tilt * 3, r = -8 + tilt * 22 + fall * 90;
+      hat.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + r.toFixed(1) + 'deg)';
+      hat.style.opacity = fall > 0.75 ? (1 - (fall - 0.75) / 0.25).toFixed(2) : '1';
+    };
+    addEventListener('scroll', function () { if (!hatRaf) hatRaf = requestAnimationFrame(placeHat); }, { passive: true });
+    addEventListener('resize', placeHat);
+    placeHat();
+  }
+
+  /* recording helper (?xmasrec=1): freezes the intro so it can be captured frame by frame; "n" steps forward */
+  if (/[?&]xmasrec=1/.test(location.search)) {
+    var rs = document.createElement('style');
+    rs.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar{display:none}';
+    document.head.appendChild(rs);
+    var T = 0, setT = function () {
+      document.getAnimations().forEach(function (an) { try { an.pause(); an.currentTime = T * 1000; } catch (e) {} });
+    };
+    setT();
+    addEventListener('keydown', function (e) {
+      if (e.key === 'n') { T += 0.1; setT(); }
+      else if (e.key === 'm') { T += 0.5; setT(); }
+      else if (e.key === '0') { T = 0; setT(); }
+    });
+  }
 })();
