@@ -224,6 +224,43 @@ section{position:relative}
 .truth p{margin:0;color:var(--sage);font-size:17px}
 @media (max-width: 860px){.truths{grid-template-columns:1fr}.truth,.truth + .truth{padding:28px 0;border-left:0;border-bottom:1px solid var(--street)}}
 
+/* spotlight: one product on stage */
+.spot{min-height:calc(100vh - 76px);min-height:calc(100svh - 76px);display:flex;overflow:hidden;scroll-margin-top:76px}
+.spot-in{display:flex;flex-direction:column;gap:20px;padding-top:clamp(28px,5vh,64px);padding-bottom:28px}
+.spot-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap}
+.spot .eyebrow{margin-bottom:14px}
+.spot-h{margin:0;font-family:var(--display);font-weight:300;font-size:clamp(46px,9vw,132px);letter-spacing:-.05em;line-height:.95}
+.spot-side{max-width:380px}
+.spot-side p{margin:0 0 18px;color:var(--sage);font-size:17px}
+.spot-stage{position:relative;flex:1;min-height:300px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding-bottom:26px}
+.spot-beam{position:absolute;top:0;bottom:0;left:0;width:20%;transform:translateX(calc(var(--n,0) * 100%));transition:transform .8s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.spot-beam::before{content:"";position:absolute;left:-30%;right:-30%;top:0;bottom:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 42%,transparent),color-mix(in srgb,var(--c) 7%,transparent));clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);transition:background .5s}
+.spot-beam::after{content:"";position:absolute;left:-30%;right:-30%;bottom:0;height:30px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 70%,transparent),transparent)}
+.spot-can{position:relative;height:100%;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;min-width:0}
+.spot-can img{width:auto;height:auto;max-width:64%;max-height:74%;object-fit:contain;object-position:bottom;transform-origin:50% 100%;filter:brightness(.34) saturate(.7);transition:transform .7s cubic-bezier(.16,1,.3,1),filter .5s}
+.spot-can[aria-pressed="true"] img{transform:translateY(-6px) scale(1.24);filter:none}
+.spot-can:focus-visible{outline:2px solid var(--lilac);outline-offset:-4px;border-radius:18px}
+.spot-can:active img{transform:scale(1.18)}
+.spot-name{margin:0;text-align:center}
+@media (max-width:700px){
+  .spot-side p{font-size:16px}
+  .spot-stage{min-height:280px}
+  .spot-can img{max-width:80%;max-height:66%}
+  .spot-can[aria-pressed="true"] img{transform:translateY(-6px) scale(1.4)}
+}
+@media (max-width:700px){.spot-in{padding-bottom:76px;gap:14px}}
+@media (max-height:760px){
+  .spot-in{padding-top:18px;gap:10px}
+  .spot-h{font-size:clamp(40px,min(9vw,13vh),104px)}
+  .spot .eyebrow{margin-bottom:8px}
+  .spot-side p{font-size:15px;margin-bottom:10px}
+  .spot-side .btn{padding:10px 20px;font-size:15px}
+  .spot-stage{min-height:170px;padding-bottom:18px}
+  .spot-can img{max-height:72%}
+  .spot-can[aria-pressed="true"] img{transform:translateY(-4px) scale(1.2)}
+}
+@media (prefers-reduced-motion:reduce){.spot-beam,.spot-can img{transition:none}}
+
 /* work: stacked cards */
 .work-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
 .stack{margin-top:clamp(48px,6vw,80px);position:relative}
@@ -588,6 +625,31 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
 
 
 
+<!-- SPOTLIGHT -->
+<section class="spot" id="spotlight" aria-labelledby="spot-h">
+  <div class="wrap spot-in">
+    <div class="spot-head">
+      <div>
+        <div class="eyebrow mono">In the spotlight</div>
+        <h2 class="spot-h" id="spot-h">Skommel</h2>
+      </div>
+      <div class="spot-side">
+        <p>A cooldrink we invented to show what a product website can do. Do not shake the can. Or do.</p>
+        <a class="btn btn-primary" href="/local/skommel/" target="_blank" rel="noopener">Open Skommel ↗</a>
+      </div>
+    </div>
+    <div class="spot-stage" style="--c:#ff8a2b">
+      <div class="spot-beam" aria-hidden="true"></div>
+      <button type="button" class="spot-can" data-c="#ff8a2b" data-n="Naartjie" aria-pressed="true" aria-label="Put Naartjie in the spotlight"><img src="ds/assets/spot-naartjie.webp" width="474" height="1200" alt="" loading="lazy"></button>
+      <button type="button" class="spot-can" data-c="#c07be8" data-n="Granadilla" aria-pressed="false" aria-label="Put Granadilla in the spotlight"><img src="ds/assets/spot-granadilla.webp" width="474" height="1200" alt="" loading="lazy"></button>
+      <button type="button" class="spot-can" data-c="#ff7f9c" data-n="Guava" aria-pressed="false" aria-label="Put Guava in the spotlight"><img src="ds/assets/spot-guava.webp" width="474" height="1200" alt="" loading="lazy"></button>
+      <button type="button" class="spot-can" data-c="#ffd91a" data-n="Lemon" aria-pressed="false" aria-label="Put Lemon in the spotlight"><img src="ds/assets/spot-lemon.webp" width="474" height="1200" alt="" loading="lazy"></button>
+      <button type="button" class="spot-can" data-c="#ff4d62" data-n="Watermelon" aria-pressed="false" aria-label="Put Watermelon in the spotlight"><img src="ds/assets/spot-watermelon.webp" width="474" height="1200" alt="" loading="lazy"></button>
+    </div>
+    <p class="spot-name mono" aria-live="off">Naartjie</p>
+  </div>
+</section>
+
 <!-- WORK -->
 <section class="section" id="work">
   <div class="wrap">
@@ -602,7 +664,23 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
     <div class="stack" id="stack">
       <article class="scard" style="--i:0">
         <div class="scard-info">
-          <div class="scard-top"><span class="mono">01 / 04</span><svg class="mini-sw" viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22"/><circle cx="22" cy="22" r="15"/></svg></div>
+          <div class="scard-top"><span class="mono">01 / 05</span><svg class="mini-sw" viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22"/><circle cx="22" cy="22" r="15"/></svg></div>
+          <div>
+            <span class="loc mono"><i></i>Cooldrink · Concept brand</span>
+            <h3>Skommel</h3>
+            <p>Our own made-up fruit cooldrink. Shake the 3D can until it bursts into the next flavour, pour through five colours and fill a working bag in rands.</p>
+            <div class="tags"><span>Product</span><span>3D</span><span>Shop and bag</span></div>
+          </div>
+          <a class="btn btn-ghost" href="/local/skommel/" target="_blank" rel="noopener">Shake the can ↗</a>
+        </div>
+        <a class="scard-prev" href="/local/skommel/" target="_blank" rel="noopener" aria-label="Open the Skommel website">
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span>digitalswitch.co.za/local/skommel</span></div><div class="screen"><img src="ds/assets/skommel-desktop.jpg" width="2400" height="1500" alt="Skommel website on desktop: a can in front of huge letters on bright orange" loading="lazy"></div></div>
+          <div class="ph"><img src="ds/assets/skommel-phone.jpg" width="1170" height="2532" alt="Skommel website on a phone" loading="lazy"></div>
+        </a>
+      </article>
+      <article class="scard" style="--i:1">
+        <div class="scard-info">
+          <div class="scard-top"><span class="mono">02 / 05</span><svg class="mini-sw" viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22"/><circle cx="22" cy="22" r="15"/></svg></div>
           <div>
             <span class="loc mono"><i></i>Luxury boutique hotel</span>
             <h3>Villa Riviera</h3>
@@ -617,9 +695,9 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
         </a>
       </article>
 
-      <article class="scard" style="--i:1">
+      <article class="scard" style="--i:2">
         <div class="scard-info">
-          <div class="scard-top"><span class="mono">02 / 04</span><svg class="mini-sw" viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22"/><circle cx="22" cy="22" r="15"/></svg></div>
+          <div class="scard-top"><span class="mono">03 / 05</span><svg class="mini-sw" viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22"/><circle cx="22" cy="22" r="15"/></svg></div>
           <div>
             <span class="loc mono"><i></i>Gaming hubs · Live</span>
             <h3>Kasi Lobby</h3>
@@ -634,9 +712,9 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
         </a>
       </article>
 
-      <article class="scard" style="--i:2">
+      <article class="scard" style="--i:3">
         <div class="scard-info">
-          <div class="scard-top"><span class="mono">03 / 04</span><svg class="mini-sw" viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22"/><circle cx="22" cy="22" r="15"/></svg></div>
+          <div class="scard-top"><span class="mono">04 / 05</span><svg class="mini-sw" viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22"/><circle cx="22" cy="22" r="15"/></svg></div>
           <div>
             <span class="loc mono"><i></i>Plumbing · Live</span>
             <h3>Gift Plumbing</h3>
@@ -651,9 +729,9 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
         </a>
       </article>
 
-      <article class="scard" style="--i:3">
+      <article class="scard" style="--i:4">
         <div class="scard-info">
-          <div class="scard-top"><span class="mono">04 / 04</span><svg class="mini-sw" viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22"/><circle cx="22" cy="22" r="15"/></svg></div>
+          <div class="scard-top"><span class="mono">05 / 05</span><svg class="mini-sw" viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22"/><circle cx="22" cy="22" r="15"/></svg></div>
           <div>
             <span class="loc mono"><i></i>Education · Live</span>
             <h3>Mjojo Finance Play</h3>
@@ -909,6 +987,20 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
     nav.classList.toggle('logo-off', vis);
     if(!vis && wasOff){ w2.classList.remove('flick'); void w2.offsetWidth; w2.classList.add('flick'); }
   }, {threshold:0}).observe(headline);
+
+  // spotlight: walks along the cans until someone picks one
+  (function(){
+    var st = document.querySelector('.spot-stage'); if(!st) return;
+    var cans = [].slice.call(st.querySelectorAll('.spot-can')), name = document.querySelector('.spot-name'), at = 0, timer = 0, held = false, seen = false;
+    function show(i){ at = i; cans.forEach(function(c, k){ c.setAttribute('aria-pressed', k === i); }); st.style.setProperty('--n', i); st.style.setProperty('--c', cans[i].dataset.c); name.textContent = cans[i].dataset.n; }
+    function run(){ clearInterval(timer); if(seen && !held && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function(){ show((at + 1) % cans.length); }, 2400); }
+    cans.forEach(function(c, i){
+      c.addEventListener('click', function(){ held = true; show(i); run(); });
+      c.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse'){ held = true; show(i); run(); } });
+    });
+    st.addEventListener('pointerleave', function(e){ if(e.pointerType === 'mouse'){ held = false; run(); } });
+    new IntersectionObserver(function(es){ seen = es[0].isIntersecting; run(); }, {threshold:.35}).observe(st);
+  })();
 
   // work stack: cards switch on as they arrive, covered cards scale back
   var cards = [].slice.call(document.querySelectorAll('.scard'));
