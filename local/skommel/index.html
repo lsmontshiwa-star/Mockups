@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skommel: real fruit, real bubbles</title>
+<meta name="description" content="Five sparkling fruit cooldrinks with one rule: don't shake them. Except here.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ff6a13">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="img/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="lib/three.module.min.js">
+<link rel="stylesheet" href="style.css">
+<!-- ds-og -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Skommel: real fruit, real bubbles">
+<meta property="og:description" content="Concept site for a made-up cooldrink. Shake the can.">
+<meta property="og:image" content="https://digitalswitch.co.za/local/skommel/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://digitalswitch.co.za/local/skommel/">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /ds-og -->
+</head>
+<body class="pre">
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="fizz" aria-hidden="true"></canvas>
+
+<header id="nav">
+  <a class="logo" href="#top" data-go="top" aria-label="Skommel, back to the top">Skommel</a>
+  <nav aria-label="Main"><a href="#dive" data-go="dive">What’s in it</a><a href="#shop" data-go="shop">Shop</a><a href="#moments" data-go="moments">Moments</a></nav>
+  <button id="bagBtn" type="button" aria-haspopup="dialog" aria-label="Open your bag, 0 cans"><span>Bag</span><b id="bagN">0</b></button>
+</header>
+
+<main id="page">
+<section id="top" aria-label="Skommel cooldrinks">
+  <div class="flood"></div>
+  <h1 class="word" aria-label="Skommel"></h1>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="say up"><h2 id="fname"></h2><p id="fline"></p></div>
+  <div class="act up">
+    <button id="shake" type="button"><i></i><span>Shake it</span></button>
+    <button id="heroAdd" type="button" class="solid">Add a can <b id="heroP">R24</b></button>
+  </div>
+  <div class="pick up" role="group" aria-label="Choose a flavour"></div>
+</section>
+
+<section id="dive" aria-label="What's in it">
+  <div class="pin">
+    <svg class="liq" preserveAspectRatio="none" viewBox="0 0 1440 1000" aria-hidden="true"><path/></svg>
+  </div>
+  <svg class="liq over" preserveAspectRatio="none" viewBox="0 0 1440 1000" aria-hidden="true"><path/></svg>
+  <div class="says">
+    <article><h2>Real fruit goes in</h2><p>Pressed juice, pulp and all. Nothing out of a sachet.</p></article>
+    <article><h2>Bubbles go wild</h2><p>We pack them in tight, so open it slowly. You were warned.</p></article>
+    <article><h2>Nonsense stays out</h2><p>No colourants, no fake sweeteners, no words you can’t say.</p></article>
+  </div>
+</section>
+
+<section id="shop" aria-label="Shop">
+  <div class="shead"><h2>Grab a cold one</h2></div>
+  <div class="cols"></div>
+</section>
+
+<section id="moments" aria-label="Where to drink it">
+  <div class="pin">
+    <div class="win">
+      <figure><img src="img/braai.webp" alt="Friends standing around a braai under a blue sky" loading="lazy" decoding="async"></figure>
+      <figure><img src="img/beach.webp" alt="Six friends laughing together on the beach" loading="lazy" decoding="async"></figure>
+      <figure><img src="img/pool.webp" alt="Someone diving into a swimming pool at a party" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="cap"><div><h2>Braai</h2><p>Stand near the smoke. Hold something cold.</p></div><div><h2>Beach</h2><p>Sand in everything except the can.</p></div><div><h2>Bommie</h2><p>Put the can down first.</p></div></div>
+  </div>
+</section>
+
+<footer id="end">
+  <svg class="curve" viewBox="0 0 1440 420" aria-hidden="true"><path id="arcp" d="M-200 400C200 60 1240 60 1640 400" fill="none"/><text><textPath href="#arcp" startOffset="0">Don’t shake the can. Don’t shake the can. Don’t shake the can. Don’t shake the can. Don’t shake the can. Don’t shake the can.</textPath></text></svg>
+  <div class="pile" aria-hidden="true"></div>
+  <div class="last">
+    <h2>Okay, shake it</h2>
+    <div class="row"><button id="endShake" type="button" class="solid">Shake the fruit</button><button id="endBag" type="button" class="ghost">Open your bag</button></div>
+  </div>
+  <p class="ds">Skommel is a made-up brand. The site is real. <a href="https://digitalswitch.co.za/">Get one for your product from Digital Switch</a></p>
+</footer>
+</main>
+
+<div id="veil" hidden></div>
+<aside id="bag" role="dialog" aria-modal="true" aria-labelledby="bagT" inert>
+  <div class="bh"><button id="bagBack" type="button" class="txt" hidden>Back</button><h2 id="bagT">Your bag</h2><button id="bagX" type="button" class="txt">Close</button></div>
+  <div class="bb" id="bagBody"></div>
+  <div class="bf" id="bagFoot"></div>
+</aside>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
