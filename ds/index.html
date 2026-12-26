@@ -423,7 +423,7 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
 .foot-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;padding-right:84px}
 /* end screen: final call + footer fill exactly one screen */
 .endscreen{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-.endscreen .final{flex:1;display:flex;flex-direction:column;justify-content:center;padding:96px 0 24px}
+.endscreen .final{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(110px,19vh,200px) 0 12px}
 .final .sign{font-size:min(17vw,24vh,280px)}
 .endscreen footer{padding:28px 0 22px}
 .endscreen .foot{align-items:center}
@@ -431,7 +431,7 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
 .endscreen .foot-base{margin-top:16px;padding-right:0;color:var(--dim)}
 .foot-main{margin-top:18px;padding-top:18px;border-top:1px solid var(--street);justify-content:space-between;padding-right:84px}
 @media (max-width:600px){
-  .endscreen .final{padding:84px 0 16px}
+  .endscreen .final{padding:clamp(100px,15svh,140px) 0 0}
   .final .h2{font-size:clamp(24px,7vw,30px)!important}
   .final .hero-actions{margin-top:24px!important;flex-direction:column;align-items:center;gap:10px}
   .endscreen footer{padding:20px 0 18px}
@@ -439,7 +439,7 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
   .endscreen .foot-base{font-size:10.5px}
 }
 @media (max-width:600px) and (max-height:720px){
-  .endscreen .final{padding:70px 0 10px}
+  .endscreen .final{padding:100px 0 0}
   .final .h2{font-size:22px!important}
   .final .btn{padding:12px 20px}
   .final .hero-actions{margin-top:16px!important;gap:8px}
@@ -570,6 +570,14 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
 .pk-note{margin-top:22px;color:var(--mist);font-size:16px;max-width:860px}
 @media (max-width: 900px){.pk-grid{grid-template-columns:1fr}}
 @media (max-width: 600px){.cmp{font-size:14px}.cmp th,.cmp td{padding:12px 6px}.cmp tbody th{width:34%}}
+/* footer: socials on the base line */
+.foot-soc{display:inline-flex;align-items:center;gap:22px;padding:0!important;margin:0;border:0;position:static}
+.foot-soc a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--mist,#b6d3cc);text-shadow:none}
+.foot-soc a:hover{color:var(--lilac,#c3b0ff)}
+.foot-soc svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:600px){.foot-soc{gap:18px}.foot-soc span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.foot-soc svg{width:20px;height:20px}.foot-soc a{padding:6px 0}footer .foot-base.mono,footer .fl.mono{font-size:10px;letter-spacing:.06em}.foot-base>span,.fl>span{white-space:nowrap}}
+@media (max-width:350px){.foot-base,footer .fl{gap:6px}.foot-soc{gap:8px}}
+.foot-base{align-items:center;flex-wrap:nowrap}
 </style>
 <script defer src="/assets/ds-analytics.js" id="ds-analytics"></script>
 <!-- Christmas decor: remove this one line after the season (it also switches itself off after 6 Jan 2027) -->
@@ -964,11 +972,8 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
         <svg viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22" fill="#c3b0ff"/><circle cx="56" cy="22" r="15" fill="#071719"/></svg>
         <span><span class="w1">Digital</span><span class="w2">Switch</span></span>
       </a>
-      <nav class="foot-links foot-social" aria-label="Digital Switch on social media">
-        <a href="https://www.instagram.com/_digitalswitch/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61596952337479" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/digital-switch-online/" target="_blank" rel="noopener">LinkedIn</a>
-      </nav>
     </div>
-    <div class="foot-base mono"><span>Digital Switch · South Africa</span><span>Websites that move</span></div>
+    <div class="foot-base mono"><span>Digital Switch · South Africa</span><nav class="foot-soc" aria-label="Digital Switch on social media"><a href="https://www.instagram.com/_digitalswitch/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><span>Instagram</span></a><a href="https://www.facebook.com/profile.php?id=61596952337479" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-3.5H14V7.4c0-1.1.5-1.9 2-1.9h1.6V2.7c-.5-.1-1.4-.2-2.4-.2-2.6 0-4.2 1.5-4.2 4.4v2.6H8V13h3v8"/></svg><span>Facebook</span></a><a href="https://www.linkedin.com/company/digital-switch-online/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16.5M8 7.4v.1M12 16.5v-6M12 13.2c0-3.4 4.5-3.6 4.5-.3v3.6"/></svg><span>LinkedIn</span></a></nav></div>
     <nav class="foot-links foot-main" aria-label="Footer">
         <a href="#work">Work</a><a href="#included">What you get</a><a href="#refer">Refer &amp; earn</a><a href="/founder/">Founder</a><a href="/terms/" target="_blank" rel="noopener">Terms</a><a class="wa-link" href="#">WhatsApp</a>
       </nav>

@@ -165,6 +165,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--lilac)}
 .stop:before{top:4px;left:-40px}}
 @media(max-width:520px){.clock{font-size:11px;letter-spacing:.04em;padding:10px 14px}.extras div{flex-direction:column;gap:4px}details p{padding-right:0}nav .mono{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* footer: socials on the base line */
+.foot-soc{display:inline-flex;align-items:center;gap:22px;padding:0!important;margin:0;border:0;position:static}
+.foot-soc a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--mist,#b6d3cc);text-shadow:none}
+.foot-soc a:hover{color:var(--lilac,#c3b0ff)}
+.foot-soc svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:600px){.foot-soc{gap:18px}.foot-soc span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.foot-soc svg{width:20px;height:20px}.foot-soc a{padding:6px 0}footer .foot-base.mono,footer .fl.mono{font-size:10px;letter-spacing:.06em}.foot-base>span,.fl>span{white-space:nowrap}}
+@media (max-width:350px){.foot-base,footer .fl{gap:6px}.foot-soc{gap:8px}}
+footer .fl{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px}
 </style><script defer src="/assets/ds-analytics.js" id="ds-analytics"></script>
 </head><body>
 <nav><div class="wrap"><a class="logo" href="../ds/" aria-label="Digital Switch"><svg viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22" fill="#c3b0ff"/><circle cx="56" cy="22" r="15" fill="#071719"/></svg><span><span class="w1">Digital</span><span class="w2">Switch</span></span></a><span class="mono">Offer &middot; South Africa</span></div></nav>
@@ -220,7 +228,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--lilac)}
 <p class="lead">Say "yes" on WhatsApp and I will send a secure payment link. Your site is live within 24 hours of payment.</p>
 <div class="ctas"><a class="btn btn-primary" id="go2" href="https://wa.me/27761293926?text=Yes!%20I%27d%20like%20to%20go%20ahead%20with%20the%20website%20for%20YOURBIZ.">Say yes on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" id="go4" href="https://wa.me/27761293926?text=Hi%2C%20I%20have%20a%20question%20about%20the%20website%20offer%20for%20YOURBIZ.">Not sure yet? Let's talk</a><a class="btn btn-ghost" href="../#work">See our other work</a></div>
 </div></section>
-<footer><div class="wrap"><span class="mono">Digital Switch &middot; Web design studio, Johannesburg</span><span class="mono"><a href="../terms/">Terms</a> &middot; <a href="mailto:hello@digitalswitch.co.za">hello@digitalswitch.co.za</a></span></div></footer>
+<footer><div class="wrap"><div class="fl mono" style="width:100%"><span>Digital Switch · South Africa</span><nav class="foot-soc" aria-label="Digital Switch on social media"><a href="https://www.instagram.com/_digitalswitch/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><span>Instagram</span></a><a href="https://www.facebook.com/profile.php?id=61596952337479" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-3.5H14V7.4c0-1.1.5-1.9 2-1.9h1.6V2.7c-.5-.1-1.4-.2-2.4-.2-2.6 0-4.2 1.5-4.2 4.4v2.6H8V13h3v8"/></svg><span>Facebook</span></a><a href="https://www.linkedin.com/company/digital-switch-online/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16.5M8 7.4v.1M12 16.5v-6M12 13.2c0-3.4 4.5-3.6 4.5-.3v3.6"/></svg><span>LinkedIn</span></a></nav></div><span class="mono"><a href="../terms/">Terms</a> &middot; <a href="mailto:hello@digitalswitch.co.za">hello@digitalswitch.co.za</a></span></div></footer>
 <script>
 (function(){
 var q=new URLSearchParams(location.search),b=(q.get('b')||'').slice(0,60),u=q.get('u')||'',s=q.get('s')||'';

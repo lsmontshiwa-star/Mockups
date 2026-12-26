@@ -109,6 +109,14 @@ input[type=file]{padding:10px;min-height:auto;color:var(--mist)}
 .hide{display:none}
 @media (max-width:520px){.row2{grid-template-columns:1fr;gap:0}.poster{grid-template-columns:90px 1fr}.poster img{width:90px}}
 
+/* footer: socials on the base line */
+.foot-soc{display:inline-flex;align-items:center;gap:22px;padding:0!important;margin:0;border:0;position:static}
+.foot-soc a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--mist,#b6d3cc);text-shadow:none}
+.foot-soc a:hover{color:var(--lilac,#c3b0ff)}
+.foot-soc svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:600px){.foot-soc{gap:18px}.foot-soc span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.foot-soc svg{width:20px;height:20px}.foot-soc a{padding:6px 0}footer .foot-base.mono,footer .fl.mono{font-size:10px;letter-spacing:.06em}.foot-base>span,.fl>span{white-space:nowrap}}
+@media (max-width:350px){.foot-base,footer .fl{gap:6px}.foot-soc{gap:8px}}
+footer .fl{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px}
 </style></head><body>
 <div class="bg" aria-hidden="true"></div><div class="sky" aria-hidden="true"><svg viewBox="0 0 1600 1100" preserveAspectRatio="xMidYMid slice">
     <g class="streets">
@@ -162,7 +170,7 @@ input[type=file]{padding:10px;min-height:auto;color:var(--mist)}
     </div>
   </section>
 </main>
-<footer>Digital Switch · Websites that move · <a href="mailto:hello@digitalswitch.co.za">hello@digitalswitch.co.za</a></footer>
+<footer><div class="fl"><span>Digital Switch · South Africa</span><nav class="foot-soc" aria-label="Digital Switch on social media"><a href="https://www.instagram.com/_digitalswitch/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><span>Instagram</span></a><a href="https://www.facebook.com/profile.php?id=61596952337479" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-3.5H14V7.4c0-1.1.5-1.9 2-1.9h1.6V2.7c-.5-.1-1.4-.2-2.4-.2-2.6 0-4.2 1.5-4.2 4.4v2.6H8V13h3v8"/></svg><span>Facebook</span></a><a href="https://www.linkedin.com/company/digital-switch-online/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16.5M8 7.4v.1M12 16.5v-6M12 13.2c0-3.4 4.5-3.6 4.5-.3v3.6"/></svg><span>LinkedIn</span></a></nav></div><a href="mailto:hello@digitalswitch.co.za">hello@digitalswitch.co.za</a></footer>
 </div>
 <script>
 (function(){
