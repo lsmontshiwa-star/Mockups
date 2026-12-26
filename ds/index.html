@@ -441,6 +441,33 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
 .foot-links a:hover{color:var(--lilac);text-shadow:var(--neon-text)}
 .foot-social{margin-top:18px;width:100%}
 .foot-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;padding-right:84px}
+/* end screen: final call + footer fill exactly one screen */
+.endscreen{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.endscreen .final{flex:1;display:flex;flex-direction:column;justify-content:center;padding:96px 0 24px}
+.final .sign{font-size:min(17vw,24vh,280px)}
+.endscreen footer{padding:28px 0 22px}
+.endscreen .foot{align-items:center}
+.endscreen .foot-social{margin-top:0;width:auto}
+.endscreen .foot-base{margin-top:16px;padding-right:0;color:var(--dim)}
+.foot-main{margin-top:18px;padding-top:18px;border-top:1px solid var(--street);justify-content:space-between;padding-right:84px}
+@media (max-width:600px){
+  .endscreen .final{padding:84px 0 16px}
+  .final .h2{font-size:clamp(24px,7vw,30px)!important}
+  .final .hero-actions{margin-top:24px!important;flex-direction:column;align-items:center;gap:10px}
+  .endscreen footer{padding:20px 0 18px}
+  .foot-main{gap:12px 20px;justify-content:flex-start;padding-right:70px;font-size:11px}
+  .endscreen .foot-base{font-size:10.5px}
+}
+@media (max-width:600px) and (max-height:720px){
+  .endscreen .final{padding:70px 0 10px}
+  .final .h2{font-size:22px!important}
+  .final .btn{padding:12px 20px}
+  .final .hero-actions{margin-top:16px!important;gap:8px}
+  .endscreen footer{padding:14px 0 12px}
+  .endscreen .foot-base{margin-top:10px}
+  .foot-main{margin-top:12px;padding-top:12px}
+}
+
 
 /* wa float */
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--lilac);display:grid;place-items:center;box-shadow:0 0 22px rgba(155,123,255,.6);transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .3s;opacity:0;transform:scale(.6);pointer-events:none}
@@ -515,6 +542,29 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
 .price-card .pc-foot{flex-direction:row!important;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--river);padding-top:16px;color:var(--mist);font-size:15px}
 .price-card .pc-foot b{font-size:inherit;font-family:var(--body);font-weight:600;color:var(--mint);letter-spacing:0}
 .hero-lede .hl{font-weight:500;color:var(--mint)}
+/* hero fits exactly one screen */
+.hero{height:100vh;height:100svh;min-height:540px;padding:clamp(72px,11vh,112px) 0 clamp(16px,3.5vh,40px);justify-content:space-between}
+.hero-meta{margin-bottom:clamp(6px,2vh,32px)}
+.headline .l1 span{font-size:max(52px,min(11.6vw,15vh,186px))}
+.hero .sign{font-size:max(76px,min(15.6vw,20vh,250px))}
+.hero .switch{width:max(52px,min(10vw,13vh,160px));margin-top:min(3vw,4vh)}
+.hero-foot{margin-top:clamp(6px,2vh,40px)}
+.hero .price-card{padding:clamp(14px,2.6vh,26px) clamp(16px,2vw,28px);gap:clamp(8px,1.8vh,20px) 16px}
+.hero .price-card b{font-size:max(15px,min(1.6vw,2.6vh,23px))}
+.hero .price-card .pc-foot{padding-top:clamp(8px,1.6vh,16px);font-size:max(13px,min(15px,2vh))}
+.hero-lede{font-size:max(15px,min(1.6vw,2.4vh,22px))}
+.hero-actions{margin-top:clamp(12px,2.6vh,28px)}
+@media (max-width:600px){
+  .hero{padding-top:clamp(64px,9vh,84px)}
+  .hero-meta{display:none}
+  .hero{justify-content:center;gap:clamp(12px,3vh,32px)}
+  .hero .hero-actions{flex-wrap:nowrap;gap:8px}
+  .hero .hero-actions .btn{padding:12px 16px;font-size:14px;white-space:nowrap}
+  .hero-foot{gap:clamp(12px,2.4vh,24px)}
+  .hero .price-card{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:20px}
+  .hero .price-card .mono{font-size:9.5px}
+}
+
 /* packages: Starter vs Premium (23 Nov) */
 .pk-intro{margin-top:clamp(72px,9vw,128px)}
 .pk-free{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
@@ -920,6 +970,9 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
   </div>
 </section>
 
+</main>
+
+<div class="endscreen">
 <!-- FINAL -->
 <section class="final">
   <div class="wrap">
@@ -931,7 +984,6 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
     </div>
   </div>
 </section>
-</main>
 
 <footer>
   <div class="wrap">
@@ -940,16 +992,17 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
         <svg viewBox="0 0 78 44" aria-hidden="true"><rect width="78" height="44" rx="22" fill="#c3b0ff"/><circle cx="56" cy="22" r="15" fill="#071719"/></svg>
         <span><span class="w1">Digital</span><span class="w2">Switch</span></span>
       </a>
-      <nav class="foot-links" aria-label="Footer">
-        <a href="#work">Work</a><a href="#included">What you get</a><a href="#refer">Refer &amp; earn</a><a href="/founder/">Founder</a><a href="/terms/" target="_blank" rel="noopener">Terms</a><a class="wa-link" href="#">WhatsApp</a>
-      </nav>
       <nav class="foot-links foot-social" aria-label="Digital Switch on social media">
         <a href="https://www.instagram.com/_digitalswitch/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61596952337479" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/digital-switch-online/" target="_blank" rel="noopener">LinkedIn</a>
       </nav>
     </div>
     <div class="foot-base mono"><span>Digital Switch · South Africa</span><span>Websites that move</span></div>
+    <nav class="foot-links foot-main" aria-label="Footer">
+        <a href="#work">Work</a><a href="#included">What you get</a><a href="#refer">Refer &amp; earn</a><a href="/founder/">Founder</a><a href="/terms/" target="_blank" rel="noopener">Terms</a><a class="wa-link" href="#">WhatsApp</a>
+      </nav>
   </div>
 </footer>
+</div>
 
 <a class="wa-float wa-link" id="waFloat" href="#" aria-label="Chat to Digital Switch on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></a>
 
