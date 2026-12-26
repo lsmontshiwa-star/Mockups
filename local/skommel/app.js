@@ -7,11 +7,11 @@ const rand=(a,b)=>a+Math.random()*(b-a);
 
 /* ---------- the range ---------- */
 const F=[
- {id:'naartjie',n:'Naartjie',l:'Peels itself. Nearly.',p:24,bg:'#ff6a13',word:'#ffd9a8',ink:'#3a1000',liq:'#d94800',liqink:'#fff0d6',can:'#fff0d6',type:'#ff6a13',s:1},
- {id:'granadilla',n:'Granadilla',l:'All of the tang, none of the spoon.',p:26,bg:'#4b1747',word:'#ffc93c',ink:'#ffe9b0',liq:'#e8860a',liqink:'#33102f',can:'#ffc93c',type:'#4b1747',s:1.02},
- {id:'guava',n:'Guava',l:'Tastes like school holidays.',p:24,bg:'#ff9aa6',word:'#c7174a',ink:'#5a0820',liq:'#ea5273',liqink:'#fff0ec',can:'#c7174a',type:'#ffd0cf',s:1.05},
- {id:'lemon',n:'Lemon',l:'Sour first. Sorry later.',p:22,bg:'#ffd91a',word:'#1c3fa8',ink:'#14296b',liq:'#ffb200',liqink:'#14296b',can:'#1c3fa8',type:'#ffd91a',s:1},
- {id:'watermelon',n:'Watermelon',l:'Best above 35 degrees.',p:24,bg:'#e8213b',word:'#ffd3c9',ink:'#ffece7',liq:'#b80f2c',liqink:'#ffece7',can:'#0f4a2a',type:'#ff8d86',s:1.18}];
+ {id:'naartjie',n:'Naartjie',l:'Peels itself. Nearly.',p:21,bg:'#ff6a13',word:'#ffd9a8',ink:'#3a1000',liq:'#d94800',liqink:'#fff0d6',can:'#fff0d6',type:'#ff6a13',s:1},
+ {id:'granadilla',n:'Granadilla',l:'All of the tang, none of the spoon.',p:21,bg:'#4b1747',word:'#ffc93c',ink:'#ffe9b0',liq:'#e8860a',liqink:'#33102f',can:'#ffc93c',type:'#4b1747',s:1.02},
+ {id:'guava',n:'Guava',l:'Tastes like school holidays.',p:21,bg:'#ff9aa6',word:'#c7174a',ink:'#5a0820',liq:'#ea5273',liqink:'#fff0ec',can:'#c7174a',type:'#ffd0cf',s:1.05},
+ {id:'lemon',n:'Lemon',l:'Sour first. Sorry later.',p:21,bg:'#ffd91a',word:'#1c3fa8',ink:'#14296b',liq:'#ffb200',liqink:'#14296b',can:'#1c3fa8',type:'#ffd91a',s:1},
+ {id:'watermelon',n:'Watermelon',l:'Best above 35 degrees.',p:21,bg:'#e8213b',word:'#ffd3c9',ink:'#ffece7',liq:'#b80f2c',liqink:'#ffece7',can:'#0f4a2a',type:'#ff8d86',s:1.18}];
 const R=n=>'R'+n.toLocaleString('en-ZA').replace(/,/g,' ');
 
 /* ---------- elements ---------- */
@@ -160,7 +160,7 @@ function render(){
  fm.onsubmit=e=>{e.preventDefault();const bad=$$('.f input',fm).filter(i=>!test(i));if(bad.length){bad[0].focus();return}
   last={...nowTot(),name:D.name.trim().split(' ')[0],town:D.town||'',items:Object.entries(bag),no:'SK'+String(Math.floor(rand(1000,9999)))};bag={};count();view='done';render();bb.scrollTop=0;$('.solid',bf).focus({preventScroll:true})};
 }
-function openBag(){from=document.activeElement;if(view==='done')view='bag';render();dlg.inert=false;veil.hidden=false;void veil.offsetWidth;veil.classList.add('on');dlg.classList.add('on');body.classList.add('lock');$('#page').inert=true;$('#nav').inert=true;setTimeout(()=>$('#bagX').focus({preventScroll:true}),60)}
+function openBag(){from=document.activeElement;toast.classList.remove('on');if(view==='done')view='bag';render();dlg.inert=false;veil.hidden=false;void veil.offsetWidth;veil.classList.add('on');dlg.classList.add('on');body.classList.add('lock');$('#page').inert=true;$('#nav').inert=true;setTimeout(()=>$('#bagX').focus({preventScroll:true}),60)}
 function closeBag(){if(!dlg.classList.contains('on'))return;veil.classList.remove('on');dlg.classList.remove('on');dlg.inert=true;body.classList.remove('lock');$('#page').inert=false;$('#nav').inert=false;setTimeout(()=>{if(!dlg.classList.contains('on'))veil.hidden=true},380);from?.isConnected&&from.focus({preventScroll:true})}
 bagBtn.onclick=openBag;$('#bagX').onclick=closeBag;veil.onclick=closeBag;back.onclick=()=>{view='bag';render()};
 addEventListener('keydown',e=>{if(!dlg.classList.contains('on'))return;if(e.key==='Escape')closeBag();
@@ -199,7 +199,7 @@ async function build(){
   g.save();g.translate(fr,TH*.5);g.rotate(-Math.PI/2);g.font='900 300px Anybody';const m=g.measureText('SKOMMEL'),cw=TH*.83,chh=390;g.scale(cw/m.width,chh/m.actualBoundingBoxAscent);g.fillText('SKOMMEL',0,m.actualBoundingBoxAscent/2);g.restore();
   /* the fruit sits on the print */
   const im=imgs[i],s=(f.id==='watermelon'?500:420)/Math.max(im.width,im.height);g.save();g.translate(fr+232,TH*.75);g.rotate(-.25);g.shadowColor='rgba(30,0,10,.34)';g.shadowBlur=34;g.shadowOffsetY=16;g.drawImage(im,-im.width*s/2,-im.height*s/2,im.width*s,im.height*s);g.restore();
-  g.save();g.fillStyle=f.type;g.font='800 40px Schibsted';g.textAlign='left';g.translate(fr-296,TH*.9);g.rotate(-Math.PI/2);g.fillText(f.n+' sparkling fruit drink   330 ml',0,0);g.restore();
+  g.save();g.fillStyle=f.type;g.font='800 40px Schibsted';g.textAlign='left';g.translate(fr-296,TH*.9);g.rotate(-Math.PI/2);g.fillText(f.n+' sparkling fruit drink   440 ml',0,0);g.restore();
   /* the back */
   g.fillStyle=f.type;g.textAlign='left';const X=bk-270;g.font='900 172px Anybody';['Do','not','shake'].forEach((w,n)=>{const q=g.measureText(w).width;g.save();g.translate(X,TH*.24+n*150);g.scale(Math.min(1,540/q),1);g.fillText(w,0,0);g.restore()});
   g.font='700 37px Schibsted';let y=TH*.55;['Unless you want to','wear it.','','Fruit juice, sparkling','water, a little cane','sugar. That’s it.'].forEach(t=>{g.fillText(t,X,y);y+=46});
