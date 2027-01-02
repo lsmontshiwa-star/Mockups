@@ -49,7 +49,7 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px dashed var(--red-hot);outline-offset:4px}
 
 /* ---------- the world (fixed background) ---------- */
-#world{position:fixed;inset:0;width:100%;height:100%;z-index:0;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+#world{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 .glass{position:fixed;inset:0;pointer-events:none;z-index:90;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.2) 2px 3px)}
 .vignette{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 120% 90% at 50% 45%,rgba(0,0,0,0) 50%,rgba(0,0,0,.6) 100%)}
 main,footer{position:relative;z-index:2}
@@ -129,13 +129,16 @@ h2{font-family:var(--f-display);font-size:clamp(20px,3.6vw,36px);line-height:1.3
 .btn.wa:hover{background:#26c467;filter:drop-shadow(0 0 10px rgba(31,170,89,.5))}
 .btn.sm{font-size:9px;padding:11px 14px}
 .enter{animation:rise .5s steps(6) both}
-@keyframes rise{from{transform:translateY(20px);opacity:.4}to{transform:none;opacity:1}}
+.pre{opacity:0}
+@keyframes rise{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
 
 /* ---------- TITLE ---------- */
 #menu{min-height:100svh;display:grid;place-items:center;text-align:center;padding-top:calc(var(--hud-h) + 16px);padding-bottom:20px;isolation:isolate}
 /* quiet zone: the road stays visible all around, the words float on a calm dark field */
 #menu::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse 860px 620px at 50% 52%,rgba(5,3,3,.98) 0%,rgba(5,3,3,.94) 40%,rgba(5,3,3,.55) 72%,rgba(5,3,3,0) 100%)}
+  background:radial-gradient(ellipse 860px 620px at 50% 52%,rgba(5,3,3,.98) 0%,rgba(5,3,3,.94) 40%,rgba(5,3,3,.55) 72%,rgba(5,3,3,0) 100%);
+  /* fades out downwards, so its edge never cuts across the sun while you scroll */
+  -webkit-mask:linear-gradient(#000 50%,transparent);mask:linear-gradient(#000 50%,transparent)}
 .title{display:grid;justify-items:center}
 .hero-logo{width:clamp(64px,min(7vw,9svh),92px);height:auto;clip-path:circle(46%);margin-bottom:clamp(12px,2.4svh,22px);animation:float 4s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
@@ -751,11 +754,15 @@ body.cheat{--red:#ff1aa0;--red-hot:#ff6ad0;--red-deep:#5c0738}
     if(en.isIntersecting && en.intersectionRatio > .2){
       currentId = s.id; $("#lvl").textContent = s.dataset.lvl;
       navs.forEach(n => n.classList.toggle("on", n.dataset.nav === s.id));
-      if(!s.dataset.seen && stage==="done"){ s.dataset.seen = 1;
-        s.querySelectorAll(".head, .panel, .shot").forEach((el,i)=>{ el.style.animationDelay = Math.min(i*60, 420)+"ms"; el.classList.add("enter"); }); }
     }
   }), { threshold:[0,.21] });
   secs.forEach(s => io.observe(s));
+  /* each block rises in once, the first time it comes on screen (hidden before that, so nothing shows, blinks out and comes back) */
+  if(!RM){
+    const rise = new IntersectionObserver(es => { let i = 0; es.forEach(en => { if(!en.isIntersecting) return; rise.unobserve(en.target);
+      en.target.style.animationDelay = Math.min(i++*60, 300)+"ms"; en.target.classList.remove("pre"); en.target.classList.add("enter"); }); }, { threshold:.05 });
+    $$("main .head, main .panel, main .shot").forEach(el => { if(el.getBoundingClientRect().top > innerHeight){ el.classList.add("pre"); rise.observe(el); } });
+  }
 
   /* ---------- pause menu ---------- */
   const pause = $("#pause"), lv = $$("#levels a"); let li = 0;
@@ -779,22 +786,24 @@ body.cheat{--red:#ff1aa0;--red-hot:#ff6ad0;--red-deep:#5c0738}
   const wc = $("#world"), g = wc.getContext("2d");
   let W = 300, H = 200, hy = 80, cx = 150, F = 120, R = 60, sunX = 220, sky = null, stars = [], skyline = [];
   const UNIT = 110;                         // px of scroll per road tile
-  let curZ = 0, drift = 0, lastT = 0, gates = [], finishZ = 999, passedG = new Set(), finished = false;
+  let curZ = 0, drift = 0, lastT = 0, gates = [], finishZ = 999, drawn = false, passedG = new Set(), finished = false;
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
   function rnd(seed){ let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
   function sizeWorld(){
-    const narrow = innerWidth < 700, P = narrow ? 2 : 3;
-    W = Math.ceil(innerWidth / P); H = Math.ceil(innerHeight / P);
-    wc.width = W; wc.height = H;
+    const narrow = innerWidth < 700, P = narrow ? 2 : 3, m = maxScroll();
+    gates = secs.slice(1).map(s => clamp(s.offsetTop - innerHeight * .45, 0, m) / UNIT);
+    finishZ = m / UNIT + 5.5;
+    // measured on the canvas itself, so the phone toolbar sliding in and out never resizes the road
+    const nw = Math.ceil(wc.clientWidth / P), nh = Math.ceil(wc.clientHeight / P);
+    if(nw === wc.width && nh === wc.height && sky) return;
+    W = wc.width = nw; H = wc.height = nh;   // this blanks the canvas, so it is redrawn below
     hy = Math.round(H * (narrow ? .40 : .44)); cx = W / 2; F = H - hy; sunX = Math.round(W * (narrow ? .80 : .77)); R = W * (narrow ? .46 : .30);
     sky = g.createLinearGradient(0, 0, 0, hy);
     sky.addColorStop(0, "#040303"); sky.addColorStop(.7, "#0c0505"); sky.addColorStop(1, "#2a0609");
     const r = rnd(11); stars = Array.from({length: Math.round(W*hy/(narrow?260:180))}, () => ({ x: r()*W, y: r()*hy*.9, b: r()*6.28, big: r() < .12 }));
     const r2 = rnd(5); skyline = []; let x = -2;
     while(x < W + 4){ const w = 4 + Math.floor(r2()*9), h = 3 + Math.floor(r2()*(narrow?12:16)) + (r2() < .08 ? 10 : 0); skyline.push({x, w, h, lit: r2(), ant: r2() < .15}); x += w + (r2() < .3 ? 1 : 0); }
-    const m = maxScroll();
-    gates = secs.slice(1).map(s => clamp(s.offsetTop - innerHeight * .45, 0, m) / UNIT);
-    finishZ = m / UNIT + 5.5;
+    if(drawn) drawWorld(lastT);
   }
   const Y = d => hy + F / d;                 // ground height at distance d
   const Xr = (L, d) => cx + L * R / d;        // lateral position, in road half-widths
@@ -834,8 +843,8 @@ body.cheat{--red:#ff1aa0;--red-hot:#ff6ad0;--red-deep:#5c0738}
     g.fillStyle = "#0a0606"; g.beginPath(); g.moveTo(cx, hy); g.lineTo(Xr(-1, .8), Y(.8)); g.lineTo(Xr(1, .8), Y(.8)); g.closePath(); g.fill();
     line(cx, hy, Xr(-1, .8), Y(.8), "#e3121e"); line(cx, hy, Xr(1, .8), Y(.8), "#e3121e");
     // centre dashes
-    for(let n = 0; n < 60; n++){ const d1 = n + 1 - fr; if(d1 < .8) continue; if((n + Math.floor(z)) & 1) continue;
-      const ya = Math.round(Y(d1 + .5)), yb = Math.round(Y(d1)); if(ya <= hy + 1) break; const w = Math.max(1, Math.round(R * .03 / d1));
+    for(let n = 0; n < 60; n++){ const d1 = n + 1 - fr; if(d1 < .3) continue; if((n + Math.floor(z)) & 1) continue;
+      const ya = Math.round(Y(d1 + .5)), yb = Math.min(H, Math.round(Y(d1))); if(ya <= hy + 1) break; const w = Math.max(1, Math.round(R * .03 / Math.max(.8, d1)));
       g.fillStyle = d1 < 4 ? "#f4efe9" : "#8a807c"; g.fillRect(Math.round(cx - w/2), ya, w, Math.max(1, yb - ya)); }
     // streetlights on both sides
     for(let m = 1; m < 14; m++){ const d = m * 3 - (z % 3); if(d < .6) continue;
@@ -850,9 +859,10 @@ body.cheat{--red:#ff1aa0;--red-hot:#ff6ad0;--red-deep:#5c0738}
     // checkpoint gates, one per level
     gates.forEach((gz, i) => {
       const d = gz - curZ + 1.0;
-      if(d <= .35){ if(!passedG.has(i) && stage==="done"){ passedG.add(i); sfx.gate(); } return; }
+      if(d <= .35 && !passedG.has(i) && stage==="done"){ passedG.add(i); sfx.gate(); }
+      if(d <= .12) return;                 // by now it has sailed over the top of the screen
       if(d > 40) return;
-      const base = Y(d), top = base - (H * .62) / d, xl = Xr(-1.15, d), xr = Xr(1.15, d), th = Math.max(1, Math.round(5 / d)), pw = Math.max(1, Math.round(3 / d));
+      const base = Y(d), top = base - (H * .72) / d, xl = Xr(-1.15, d), xr = Xr(1.15, d), th = Math.max(1, Math.round(5 / d)), pw = Math.max(1, Math.round(3 / d));
       g.fillStyle = "#e3121e"; g.fillRect(Math.round(xl), Math.round(top), pw, Math.round(base - top)); g.fillRect(Math.round(xr - pw), Math.round(top), pw, Math.round(base - top));
       g.fillRect(Math.round(xl), Math.round(top), Math.round(xr - xl), th);
       g.fillStyle = "#f4efe9"; g.fillRect(Math.round(xl), Math.round(top + th), Math.round(xr - xl), Math.max(1, Math.round(th/3)));
@@ -872,8 +882,10 @@ body.cheat{--red:#ff1aa0;--red-hot:#ff6ad0;--red-deep:#5c0738}
   function tick(t){
     const dt = Math.min(.05, (t - lastT) / 1000 || 0); lastT = t;
     const target = scrollY / UNIT;
-    curZ = RM ? target : curZ + (target - curZ) * .12;
-    if(!RM) drift += dt * .35;
+    curZ = RM ? target : curZ + (target - curZ) * (1 - Math.exp(-dt * 7.7));   // same pace on 60 and 120 Hz screens
+    // idle roll eases off when a gate is close, so the road never slides under a gate that is standing still
+    if(!RM){ let near = 99; gates.forEach(gz => { const d = gz - curZ + 1; if(d > .2 && d < near) near = d; }); drift += dt * .35 * clamp((near - 3) / 5, 0, 1); }
+    drawn = true;
     drawWorld(t);
     prog.style.width = (clamp(scrollY / maxScroll(), 0, 1) * 100) + "%";
     requestAnimationFrame(tick);

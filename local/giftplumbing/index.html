@@ -87,6 +87,8 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
 .cfi .sm{position:absolute;left:0;bottom:0;background:var(--k);color:#fff;padding:8px 10px;opacity:0;transition:opacity .4s}
 .cfi.mid .sm{opacity:1}
 .cfhint{position:absolute;left:50%;transform:translateX(-50%);bottom:-22px;color:var(--k);opacity:.7;white-space:nowrap}
+/* the opening waits for the font and the first photos, so nothing changes size or pops in halfway */
+.ld .hl,.ld .cf,.ld .rv,.ld .word span{animation-play-state:paused!important}
 @keyframes rise{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
 @keyframes in{to{opacity:1;transform:none}}
 @keyframes up{to{transform:none}}
@@ -104,8 +106,9 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
 .ba h2{font-size:min(6vw,10vh)}
 .ba h2 em{font-style:normal;color:var(--r);display:block}
 .ba .l p{max-width:300px;margin-top:3vh;color:#bdbdbd}
-.cmp{position:relative;height:min(76svh,calc(100svh - 150px));aspect-ratio:3/4;border-radius:0;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;--x:50%}
+.cmp{position:relative;height:min(76svh,calc(100svh - 150px));aspect-ratio:3/4;border-radius:0;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;--x:94%}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .pr{position:absolute;inset:0;opacity:0;transition:opacity .7s}.cmp .pr.on{opacity:1;z-index:1}.cmp .t,.cmp .h{z-index:2}
 .cmp .af{clip-path:inset(0 0 0 var(--x))}
 .cmp .h{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff}
 .cmp .h b{position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--r);display:grid;place-items:center;transition:transform .3s}
@@ -113,7 +116,6 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
 .cmp .h svg{width:24px}
 .cmp .t{position:absolute;top:12px;padding:7px 9px;border-radius:5px;background:var(--k);color:#fff}
 .cmp .t.a{left:12px}.cmp .t.b{right:12px;background:var(--r)}
-.cmp img{transition:opacity .5s}.cmp.sw img{opacity:0}
 .bsw{display:flex;gap:8px;margin-top:3vh}
 .bsw button{font:600 11px/1.2 var(--f);letter-spacing:.02em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:5px;padding:9px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .3s,border-color .3s,color .3s}
 .bsw button:hover{border-color:rgba(255,255,255,.5)}
@@ -262,7 +264,8 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
   .foot{align-self:end;padding:14px 0 84px;gap:14px}
   .rv{top:auto;left:16px;right:16px;bottom:var(--rvb,96px);width:auto;transition:opacity .6s}
   .rv.r2{left:16px}
-  .rv.hide{opacity:0!important;pointer-events:none}
+  .rv{opacity:1;animation:none}
+  .rv.hide{opacity:0;pointer-events:none}
   .ab{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:80px 16px 88px;gap:2vh;align-items:start;height:auto;min-height:100svh}
   .apic{order:0;height:20svh;max-width:none;aspect-ratio:3/4;justify-self:start}.apic:before{display:none}.apic .sm{top:auto;bottom:0;left:0;right:auto}
   .atx{padding:0;gap:1.6vh}.atx h2{font-size:11vw}.atx .ld{font-size:15px}.atx p{display:none}.atx p.pm{display:block;font-size:13px}
@@ -291,7 +294,7 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
 <meta name="twitter:image" content="https://giftplumbing.co.za/og2.jpg">
 <!-- /ds-og -->
 </head>
-<body class="top0">
+<body class="top0 ld">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="gp">
   <path fill="#e3221f" fill-rule="evenodd" d="M125 13a90 90 0 1 0 .1 0Zm3 9a81 81 0 1 1-.1 0Z"/>
@@ -339,7 +342,7 @@ body.top0 .fab{opacity:0;transform:translateY(30px);pointer-events:none}
 <!-- 2 BEFORE / AFTER -->
 <section class="pg ba" id="ba">
   <div class="l"><div class="sm" style="color:var(--r);margin-bottom:2vh">(01) Before / after</div><h2 class="U">Same room. <em>One job.</em></h2><p>Beige tile, a dated screen and an old basin out. Marble tile, black fittings, a framed glass screen and a wall-hung toilet in.</p><div class="bsw" id="bsw"><button class="on" data-p="0">Shower</button><button data-p="1">Bathroom</button><button class="bv" id="bv"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>Video</button></div><a class="wt" id="wt" href="img/walkthrough.mp4" aria-label="Watch the finished bathroom"><video muted loop playsinline preload="none" poster="img/walkthrough-poster.webp" src="img/walkthrough.mp4"></video><span class="sm"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>0:48</span></a></div>
-  <div class="cmp" id="cmp"><img id="bi1" alt="Before: the old shower"><img class="af" id="bi2" alt="After: the new marble shower"><span class="t a sm">Before</span><span class="t b sm">After</span><div class="h"><b><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></b></div></div>
+  <div class="cmp" id="cmp"><div class="pr on"><img src="img/ba-shower-before.webp" alt="Before: the old shower"><img class="af" src="img/ba-shower-after.webp" alt="After: the new marble shower"></div><div class="pr"><img src="img/ba-bath-before.webp" alt="Before: the old bathroom"><img class="af" src="img/ba-bath-after.webp" alt="After: the new marble bathroom"></div><span class="t a sm">Before</span><span class="t b sm">After</span><div class="h"><b><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></b></div></div>
   <div class="rr"><div><b class="U">24/7</b><span class="sm">Call-outs, day or night</span></div><div><b class="U">4 ★</b><span class="sm">Google rating</span></div></div>
   <div class="shade"></div>
 </section>
@@ -429,22 +432,20 @@ var RL={'gps-cs-s/ANWiy9S5qdmvnITMWEQC5pozFE9t3TpUyjUu2G1AKGAF1GBkh9m1A3FtQeXAXl
 var CF=[{u:HA,t:'Bathroom · Johannesburg'},{u:HB,t:'Kitchen · Bramley'},{i:50},{i:13},{f:'639892185593945',t:'Freestanding bath'},{i:21},{i:24},{i:29},{i:47},{i:11},{i:41},{i:40},{i:10}];
 var cf=document.getElementById('cf'),CFI=[];
 CF.forEach(function(o,k){var d=document.createElement('div');d.className='cfi';var src=o.u?RAW(o.u,1100):o.f?FB(o.f):IMG(o.i,1000);d.innerHTML='<img alt="Gift Plumbing job" src="'+src+'">'+(o.t?'<span class="sm">'+o.t+'</span>':'');cf.appendChild(d);CFI.push(d)});
-var cpos=0,cvel=0,cdrag=false,clx=0,cmoved=0,chov=false;
+var cpos=0,cvel=0,cspd=.18,cdrag=false,clx=0,cmoved=0,chov=false;
 cf.addEventListener('mouseenter',function(){chov=true});cf.addEventListener('mouseleave',function(){chov=false});
 cf.addEventListener('pointerdown',function(e){cdrag=true;cmoved=0;clx=e.clientX;cf.classList.add('drag');cf.setPointerCapture(e.pointerId)});
 cf.addEventListener('pointermove',function(e){if(!cdrag)return;var dx=e.clientX-clx,sw=CFI[0].offsetWidth*.8;cpos-=dx/sw;cvel=-dx/sw;clx=e.clientX;cmoved+=Math.abs(dx)});
 cf.addEventListener('pointerup',function(){cdrag=false;cf.classList.remove('drag');if(cmoved<6)openGal()});
 function layoutCF(){var vw=innerWidth,mob=vw<=860;var hl=document.querySelector('.hl').getBoundingClientRect();var wtop=word.getBoundingClientRect().top;
- if(mob){var rh=0;document.querySelectorAll('.rv').forEach(function(r){rh=Math.max(rh,r.offsetHeight)});document.documentElement.style.setProperty('--rvb',(innerHeight-wtop+14)+'px');wtop-=rh+14}
+ if(mob){var rh=0;document.querySelectorAll('.rv').forEach(function(r){rh=Math.max(rh,r.offsetHeight)});document.documentElement.style.setProperty('--rvb',(document.getElementById('hero').offsetHeight-wtop+14)+'px');wtop-=rh+14}
  var top=hl.bottom+(mob?18:22),bot=wtop-(mob?30:32),h=Math.max(160,bot-top);if(!mob)h=Math.min(h,vw*.38);else h=Math.min(h,vw*.72/.8);
  cf.style.setProperty('--ct',(top+(bot-top-h)/2)+'px');cf.style.setProperty('--chh',h+'px')}
 var word=document.getElementById('word');'GIFT PLUMBING'.split('').forEach(function(c,i){var sp=document.createElement('span');if(c===' '){sp.className='gap'}else sp.textContent=c;sp.style.animationDelay=(.35+i*.045)+'s';word.appendChild(sp)});
 document.getElementById('gift').src='img/gift-portrait.webp';
 /* before / after */
-var BAP=[['img/ba-shower-before.webp','img/ba-shower-after.webp','shower'],['img/ba-bath-before.webp','img/ba-bath-after.webp','bathroom']],bi1=document.getElementById('bi1'),bi2=document.getElementById('bi2'),bp=0;
-function setBA(n){bi1.src=BAP[n][0];bi2.src=BAP[n][1];bi1.alt='Before: the old '+BAP[n][2];bi2.alt='After: the new marble '+BAP[n][2]}
-setBA(0);BAP.forEach(function(p){new Image().src=p[0];new Image().src=p[1]});
-[].forEach.call(document.querySelectorAll('#bsw [data-p]'),function(b){b.onclick=function(){var n=+b.dataset.p;if(n===bp)return;bp=n;[].forEach.call(document.querySelectorAll('#bsw [data-p]'),function(x){x.classList.toggle('on',x===b)});var c=document.getElementById('cmp');c.classList.add('sw');setTimeout(function(){setBA(n);c.classList.remove('sw');sweep()},500)}});
+var PR=document.querySelectorAll('#cmp .pr'),bp=0;
+[].forEach.call(document.querySelectorAll('#bsw [data-p]'),function(b){b.onclick=function(){var n=+b.dataset.p;if(n===bp)return;bp=n;[].forEach.call(document.querySelectorAll('#bsw [data-p]'),function(x){x.classList.toggle('on',x===b)});[].forEach.call(PR,function(x,k){x.classList.toggle('on',k===n)});sweep()}});
 function playWT(e){if(e)e.preventDefault();zoom('img/walkthrough.mp4',true,true)}
 document.getElementById('wt').onclick=playWT;document.getElementById('bv').onclick=playWT;
 (function(){var v=document.querySelector('#wt video');if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&innerWidth>860){v.preload='auto';v.play().catch(function(){})}else v.pause()})}).observe(v)})();
@@ -452,7 +453,10 @@ var cmp=document.getElementById('cmp'),done=false,drag=false;
 function mv(e){var r=cmp.getBoundingClientRect();cmp.style.setProperty('--x',clamp((e.clientX-r.left)/r.width*100,2,98)+'%')}
 cmp.addEventListener('pointerdown',function(e){drag=true;done=true;cmp.setPointerCapture(e.pointerId);mv(e)});
 cmp.addEventListener('pointermove',function(e){if(drag)mv(e)});cmp.addEventListener('pointerup',function(){drag=false});
-function sweep(){done=true;var t0=performance.now();(function f(t){var k=clamp((t-t0)/2600,0,1),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cmp.style.setProperty('--x',(94-46*e)+'%');if(k<1)requestAnimationFrame(f)})(t0)}
+/* the divider glides from wherever it is out to the edge, then across to the middle */
+var swp=0;function sweep(){done=true;var id=++swp,x0=parseFloat(getComputedStyle(cmp).getPropertyValue('--x')),t0=performance.now(),lead=x0>90?0:700;
+ function ez(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2}
+ requestAnimationFrame(function f(t){if(id!==swp||drag)return;t=Math.max(0,t-t0);var x=t<lead?x0+(94-x0)*ez(t/lead):94-46*ez(clamp((t-lead)/2600,0,1));cmp.style.setProperty('--x',x+'%');if(t<lead+2600)requestAnimationFrame(f)})}
 
 /* services */
 var SV=[['Leak detection & repair','Dripping taps, damp walls or a climbing water bill: we find the leak and fix it properly.',{f:'685464541036709'}],['Burst & blocked drains','Burst pipes and blocked drains cleared quickly, with the mess cleaned up afterwards.',{i:16}],['Geyser installation & repair','New geysers installed, plus element, thermostat and burst-geyser repairs.',{i:18}],['Toilet & tap repairs','Running toilets, leaking mixers and worn taps repaired or replaced.',{u:'gps-cs-s/ANWiy9TB6ymnN_T-QCpp6v18x2Be-TUJSX5BYODSg-ja8c5UXyn4bnz3Jom5ZjwLiaCPevjErLpuhMxtMFl8EwXytjt7S8Fspt_DxnhtBPPRm5tByhaMtGDRZ5JB4f0Om_R4W-EtpPQ'}],['Water pressure & valves','Pressure-reducing valves, stopcocks and low-pressure problems sorted.',{u:'gps-cs-s/ANWiy9ROJbQNPKdRizOec-a62V1CuvNTiYXmUsncjUO_LR4r5hGkY-FGXg0hFypnB2yPgogPiAqe4RTHV5ezq6453TU1hBo29ZLm0D6rGupiPULNo0ekRLxYt8UY_Z9IAZ-gq_-SdzjPzp_fAE-d'}],['Bathroom & kitchen renovations','From new sanware to full refits: showers, baths, vanities and sinks.',{i:6}],['General maintenance','Odd jobs and preventative maintenance to keep your plumbing healthy.',{i:52}],['Emergency 24/7 call-outs','Burst pipe at 2am? Geyser flooding the ceiling? We answer around the clock.',{f:'639892185593945'}]];
@@ -465,7 +469,10 @@ set(0);pic.onclick=function(){zoom(PI[cur]._full)};
 var auto=setInterval(function(){var r=document.getElementById('sv').getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5&&!rows.matches(':hover'))set((cur+1)%SV.length)},3200);
 
 function fitWord(){word.style.setProperty('--wf','100px');var w=word.lastChild.getBoundingClientRect().right-word.firstChild.getBoundingClientRect().left,av=innerWidth-2*Math.max(16,Math.min(40,innerWidth*.026));var f=100*av/w;if(innerWidth>860)f=Math.min(f,innerHeight*.26);word.style.setProperty('--wf',f+'px');layoutCF()}
-fitWord();addEventListener('resize',fitWord);if(document.fonts)document.fonts.ready.then(fitWord);
+fitWord();var fw=innerWidth;addEventListener('resize',function(){if(innerWidth<=860&&innerWidth===fw)return;fw=innerWidth;fitWord()});
+(function(){function go(){if(!bd.classList.contains('ld'))return;fitWord();bd.classList.remove('ld')}
+ var w=[document.fonts?document.fonts.load('700 40px "General Sans"').then(function(){return document.fonts.ready}):0];[0,1,2,CFI.length-1,CFI.length-2].forEach(function(k){var im=CFI[k].querySelector('img');if(im.decode)w.push(im.decode().catch(function(){}))});
+ Promise.all(w).then(go,go);setTimeout(go,2500)})();
 /* gallery */
 var ALL=[{s:'img/ba-bath-after2.webp'},{s:'img/ba-shower-after.webp'},{s:'img/ba-basin.webp'},{s:'img/ba-bath-after.webp'}];M.forEach(function(m,i){if(i===0||i===65||i===22)return;ALL.push(m.v?{v:i}:{i:i})});['355052757411224','639892185593945','685464541036709'].forEach(function(f){ALL.push({f:f})});
 document.getElementById('gcnt').textContent=ALL.length;
@@ -497,9 +504,11 @@ function update(){var vh=innerHeight;
  if(!done&&PG[1].getBoundingClientRect().top<vh*.35)sweep();
  var dark=false;[1,3].forEach(function(k){var a=PG[k].getBoundingClientRect(),b=PG[k+1]?PG[k+1].getBoundingClientRect():{top:1e9};if(a.top<46&&b.top>46)dark=true});bd.classList.toggle('dk',dark);bd.classList.toggle('top0',scrollY<vh*.6)}
 function frame(t){t=t||0;var dt=Math.min(50,t-last||16);last=t;update();
- if(scrollY<innerHeight){if(!cdrag){cpos+=cvel;cvel*=.9;cpos+=(chov?.04:.18)*dt/1000}var N=CFI.length,w=CFI[0].offsetWidth,sp=w*.8;
+ if(scrollY<innerHeight){if(!cdrag){cpos+=cvel;cvel*=Math.pow(.9,dt/16.7);cspd+=((chov?.04:.18)-cspd)*Math.min(1,dt/350);cpos+=cspd*dt/1000}var N=CFI.length,w=CFI[0].offsetWidth,sp=w*.8;
   CFI.forEach(function(d,k){var off=((k-cpos)%N+N)%N;if(off>N/2)off-=N;var a=Math.abs(off),sc=Math.max(.5,1-a*.17),op=clamp(1-(a-1.2)/1.3,0,1);
-   d.style.transform='translateX(calc(-50% + '+(off*sp*(1-a*.06))+'px)) scale('+sc.toFixed(3)+')';d.style.opacity=op.toFixed(3);d.style.zIndex=100-Math.round(a*10);d.classList.toggle('mid',a<.5)})}
+   /* at the halfway point the two front photos part, so the next one never snaps in over the last */
+   var x=off*sp*(1-a*.06)+(a<1?Math.sign(off)*w*.085*Math.sin(Math.PI*a):0);
+   d.style.transform='translateX(calc(-50% + '+x+'px)) scale('+sc.toFixed(3)+')';d.style.opacity=op.toFixed(3);d.style.zIndex=100-Math.round(a*10);d.classList.toggle('mid',a<.5)})}
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);addEventListener('scroll',update,{passive:true});
 })();
