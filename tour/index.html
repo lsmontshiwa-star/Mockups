@@ -227,7 +227,7 @@ $('f').addEventListener('submit',function(e){
    ['company_website',$('company_website').value],['_t',String(Date.now()-t0)]].forEach(function(p){fd.append(p[0],p[1])});
   $('go').disabled=true; msg('Booking\u2026');
   fetch(EP,{method:'POST',mode:'no-cors',body:fd}).then(function(){return poll(ref,10)}).then(function(j){
-    if(j&&j.ok){$('f').style.display='none';$('when').textContent=j.when;$('doneWho').textContent=(j.rep?j.rep+' from Digital Switch':'We')+' will call you then.';$('done').style.display='block';return}
+    if(j&&j.ok){$('f').style.display='none';$('when').textContent=j.when;$('doneWho').textContent=(j.rep&&j.rep!=='Digital'?j.rep+' from Digital Switch':'We')+' will call you then.';$('done').style.display='block';return}
     $('go').disabled=false;
     if(j&&j.error==='taken'){msg('That time has just gone. Please choose another.',true);chosen='';load();return}
     if(j&&(j.error==='closed'||j.error==='lead')){msg('This booking didn\u2019t go through. Please WhatsApp us on 076 129 3926.',true);return}

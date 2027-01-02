@@ -333,7 +333,14 @@ $('#toggleAll').addEventListener('click',function(){showAll=!showAll;this.textCo
 function msgAfter(l){return 'Here it is: '+SITE+l.id+'/\n\nHave a look on your phone. It can be live on your own web address within 24 hours. Let me know what you think!'}
 function msgMissed(l){return 'Hi, is this '+l.name+'? I\'m '+me()+' from Digital Switch, a web design studio in Joburg. I made a free website for '+l.name+'. May I send you the link so that you can see?\n\nIf you would rather not hear from me, just reply STOP and I won\'t message again.'}
 function msgFollow(l){return 'Hi, it\'s '+me()+' from Digital Switch again. Just checking you had a chance to look at the '+l.name+' website: '+SITE+l.id+'/\n\nHappy to make any changes before it goes live. Shall I get it live for you this week?'}
-function wa(l,t){return 'https://wa.me/'+l.num+'?text='+encodeURIComponent(t)}
+/* 2 Jan 2027 (Lethabo): written messages from the owner's desk speak as Digital Switch ("we"); reps keep their own names. Call scripts are spoken, so they keep a name. */
+function dsVoice(t,biz){
+  var n=me(), hold='\u0001'; if(biz) t=t.split(biz).join(hold);
+  t=t.split("it's "+n+' from Digital Switch').join('this is Digital Switch').split("I'm "+n+' from Digital Switch').join('This is Digital Switch')
+    .replace(/(^|[.!?]\s+)I(?=['\s])/g,'$1We').replace(/\bI(?=['\s][a-z])/g,'we').replace(/\b([Ww])e'm\b/g,"$1e're")
+    .replace(/\b(from|send|let|tell) me\b/gi,'$1 us').replace(/\bmy work\b/g,'our work');
+  return biz?t.split(hold).join(biz):t}
+function wa(l,t){return 'https://wa.me/'+l.num+'?text='+encodeURIComponent(dsVoice(t,l.name))}
 /* ---------- offers (27 Oct 2026): links + images are made automatically for every lead by tools/build_offers.py;
    wording and prices come from /offer-za/offer.json. Buttons only show once a lead is marked Interested. ---------- */
 var OFFER=null, OFFER_URL='https://digitalswitch.co.za/offer-za/';
