@@ -1,7 +1,9 @@
 /* Digital Switch New Year look (Jan 2027). Replaces the Christmas decor.
-   Adds: fireworks in the night sky behind the hero and the closing screen, a hero switch that flips 2026 to 2027,
-   party hats on the logo, the hero switch and the WhatsApp button (that one pops off as visitors scroll),
-   and a firework button in the top bar that plays "Auld Lang Syne" with a show, only when tapped.
+   Adds: fireworks in the night sky behind the page (busy on the hero and closing screen, now and then while scrolling
+   between them, always behind the content and in the clearest gap), a hero switch that flips 2026 to 2027,
+   party hats on the logo and the hero switch, and a firework button in the top bar that plays a soft piano song
+   with a show, only when tapped. Song: assets/ds-newyear.mp3, an original piece made for DS
+   (piano recordings: Salamander Grand Piano by Alexander Holm, CC BY 3.0).
    Switches itself off after 17 January 2027.
    To remove sooner: delete the <script ... ds-newyear.js> line in ds/index.html, then run tools/sync_root.py.
    Preview the plain site with ?newyear=off */
@@ -28,13 +30,12 @@
     '.nyb.on svg,.nyb:hover svg{animation:nyspark .9s ease-in-out infinite alternate}',
     '@keyframes nyspark{from{transform:scale(.82) rotate(-8deg)}to{transform:scale(1.08) rotate(14deg)}}',
     '@media (max-width:960px){.nyb{margin-right:-12px}}',
-    '.wa-float .nywh{position:absolute;left:11px;top:-25px;width:36px;height:auto;pointer-events:none;overflow:visible;transform-origin:50% 90%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));will-change:transform,opacity}',
     '@media (prefers-reduced-motion: reduce){.nyb svg,.switch .nyhat2{animation:none!important}.nyhat{transition:none}}'
   ].join('');
   document.head.appendChild(st);
 
   /* ---------- fireworks ---------- */
-  var cv = null, g = null, W = 0, H = 0, sparks = [], rockets = [], raf = 0, last = 0;
+  var cv = null, g = null, W = 0, H = 0, sparks = [], rockets = [], raf = 0, last = 0, frameY = 0;
   if (!reduce) {
     cv = document.createElement('canvas');
     cv.className = 'ny-sky';
@@ -50,23 +51,23 @@
     cv.width = W * d; cv.height = H * d;
     g.setTransform(d, 0, 0, d, 0, 0);
   }
-  function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function wake() { if (!raf) { last = performance.now(); frameY = scrollY; raf = requestAnimationFrame(frame); } }
 
-  function burst(x, y, scale) {
+  function burst(x, y, scale, dim) {
     if (!cv) return;
     var pair = PAIRS[Math.floor(Math.random() * PAIRS.length)];
     var small = W < 700, n = Math.round((small ? 54 : 90) * scale), R = (small ? 300 : 560) * scale;
     for (var i = 0; i < n; i++) {
       var a = i / n * Math.PI * 2 + Math.random() * 0.12, inner = i % 3 === 0;
       var v = R * (inner ? 0.35 + Math.random() * 0.25 : 0.82 + Math.random() * 0.22);
-      sparks.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, life: 1.7 + Math.random() * 0.9, c: pair[inner ? 1 : 0], w: inner ? 1.4 : 2, tw: Math.random() * 6 });
+      sparks.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, life: 1.7 + Math.random() * 0.9, c: pair[inner ? 1 : 0], w: inner ? 1.4 : 2, tw: Math.random() * 6, o: dim || 1 });
     }
-    sparks.push({ x: x, y: y, vx: 0, vy: 0, t: 0, life: 0.45, c: pair[1], flash: (small ? 90 : 150) * scale });
+    sparks.push({ x: x, y: y, vx: 0, vy: 0, t: 0, life: 0.45, c: pair[1], o: dim || 1, flash: (small ? 90 : 150) * scale });
     wake();
   }
-  function launch(x, y, scale) {
+  function launch(x, y, scale, dim) {
     if (!cv) return;
-    rockets.push({ x0: x + (Math.random() - 0.5) * W * 0.12, y0: H + 10, x: x, y: y, t: 0, d: 0.95, s: scale || 1 });
+    rockets.push({ x0: x + (Math.random() - 0.5) * W * 0.12, y0: H + 10, x: x, y: y, t: 0, d: 0.95, s: scale || 1, o: dim || 1 });
     wake();
   }
   /* spark position at time t: fast start, air drag, then a slow fall */
@@ -77,17 +78,20 @@
   function frame(now) {
     var dt = Math.min(0.04, (now - last) / 1000); last = now;
     g.clearRect(0, 0, W, H);
+    /* fireworks belong to the page, so they scroll away with it instead of sliding over the next words */
+    var dy = scrollY - frameY; frameY = scrollY;
+    if (dy) { sparks.forEach(function (s) { s.y -= dy; }); rockets.forEach(function (r) { r.y -= dy; r.y0 -= dy; }); }
     g.globalCompositeOperation = 'lighter';
     g.lineCap = 'round';
     rockets = rockets.filter(function (r) {
       r.t += dt;
       var p = Math.min(1, r.t / r.d), e = 1 - Math.pow(1 - p, 2.2), q = 1 - Math.pow(1 - Math.max(0, p - 0.09), 2.2);
-      g.globalAlpha = 0.75 * (1 - p * 0.6); g.strokeStyle = GOLD; g.lineWidth = 1.6;
+      g.globalAlpha = 0.75 * r.o * (1 - p * 0.6); g.strokeStyle = GOLD; g.lineWidth = 1.6;
       g.beginPath();
       g.moveTo(r.x0 + (r.x - r.x0) * q, r.y0 + (r.y - r.y0) * q);
       g.lineTo(r.x0 + (r.x - r.x0) * e, r.y0 + (r.y - r.y0) * e);
       g.stroke();
-      if (p >= 1) { burst(r.x, r.y, r.s); return false; }
+      if (p >= 1) { burst(r.x, r.y, r.s, r.o); return false; }
       return true;
     });
     sparks = sparks.filter(function (s) {
@@ -97,11 +101,11 @@
       if (s.flash) {
         var gr = g.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.flash);
         gr.addColorStop(0, s.c); gr.addColorStop(1, 'rgba(0,0,0,0)');
-        g.globalAlpha = 0.5 * (1 - k); g.fillStyle = gr;
+        g.globalAlpha = 0.5 * s.o * (1 - k); g.fillStyle = gr;
         g.fillRect(s.x - s.flash, s.y - s.flash, s.flash * 2, s.flash * 2);
         return true;
       }
-      var al = 1 - k * k;
+      var al = s.o * (1 - k * k);
       if (k > 0.55) al *= 0.6 + 0.4 * Math.sin(s.t * 24 + s.tw);
       /* a trail of four segments, brightest at the head, with a soft glow under it */
       g.strokeStyle = s.c;
@@ -131,13 +135,52 @@
   }
   function anywhere(scale) {
     var phone = W < 700;
-    launch(W * (phone ? 0.15 + Math.random() * 0.7 : 0.42 + Math.random() * 0.52), H * (0.12 + Math.random() * 0.3), scale || 0.65 + Math.random() * 0.4);
+    scale = scale || 0.65 + Math.random() * 0.4;
+    /* phones: the words fill the width, so keep to the strip of sky above them, smaller and softer */
+    if (phone) launch(W * (0.12 + Math.random() * 0.76), H * (0.1 + Math.random() * 0.1), scale * 0.72, 0.8);
+    else launch(W * (0.42 + Math.random() * 0.52), H * (0.12 + Math.random() * 0.3), scale);
   }
+  /* between the hero and the closing screen: look for the emptiest gap on screen, so nothing bursts behind words or pictures */
+  function busy(x, y) {
+    var el = document.elementFromPoint(Math.max(1, Math.min(W - 2, x)), Math.max(1, Math.min(H - 2, y)));
+    for (; el && el.tagName !== 'MAIN' && el !== document.body; el = el.parentElement) {
+      if (/^(P|H\d|IMG|VIDEO|A|BUTTON|SPAN|B|LI|T[DHR]|FORM|INPUT|IFRAME|SUMMARY|DETAILS)$/.test(el.tagName)) return 1;
+      if (!/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(el).backgroundColor)) return 1;
+    }
+    return 0;
+  }
+  function inGap(down) {
+    var best = null, R = W < 700 ? 70 : 130;
+    for (var i = 0; i < 18; i++) {
+      var x = W * (0.06 + Math.random() * 0.88), y = H * ((down ? 0.28 : 0.16) + Math.random() * 0.55);
+      var n = busy(x, y) * 9;
+      for (var a = 0; a < 8 && n < 3; a++) n += busy(x + Math.cos(a * Math.PI / 4) * R, y + Math.sin(a * Math.PI / 4) * R);
+      if (!best || n < best.n) best = { x: x, y: y, n: n };
+      if (!n) break;
+    }
+    if (best.n > 2) return false;
+    burst(best.x, best.y, 0.5 + Math.random() * 0.2, best.n ? 0.45 : 0.85);
+    return true;
+  }
+  var lastY = scrollY, moved = 0, lastGap = 0, tried = 0;
+  if (cv) addEventListener('scroll', function () {
+    var down = scrollY > lastY;
+    moved += Math.abs(scrollY - lastY); lastY = scrollY;
+    var now = performance.now();
+    if (moved < innerHeight * 0.8 || now - lastGap < 4500 || now - tried < 350 || playing || inSky()) return;
+    tried = now;
+    if (inGap(down)) { moved = 0; lastGap = now; }
+  }, { passive: true });
   function idle() {
     setTimeout(function () {
-      if (!document.hidden && !playing && inSky()) anywhere();
+      if (!document.hidden && !playing) {
+        if (inSky()) {
+          anywhere();
+          if (Math.random() < 0.45) setTimeout(function () { if (inSky()) anywhere(); }, 350);
+        } else if (performance.now() - lastGap > 8000 && inGap()) lastGap = performance.now();
+      }
       idle();
-    }, 2600 + Math.random() * 2800);
+    }, 1500 + Math.random() * 1700);
   }
 
   /* ---------- party hats ---------- */
@@ -189,14 +232,14 @@
     if (sw && inSky()) {
       var r = sw.getBoundingClientRect();
       burst(r.left + r.width * 0.72, r.top + r.height / 2, 0.8);
-      [250, 900, 1500].forEach(function (ms) { setTimeout(function () { if (inSky()) anywhere(1); }, ms); });
+      [200, 650, 1100, 1700, 2100].forEach(function (ms) { setTimeout(function () { if (inSky()) anywhere(1); }, ms); });
     }
     idle();
   }
   var anim = knob && knob.getAnimations ? knob.getAnimations()[0] : null;
   if (anim) setTimeout(opening, Math.max(0, 2550 - (anim.currentTime || 0))); else setTimeout(opening, 600);
 
-  /* ---------- button: Auld Lang Syne (traditional, public domain) on synthesised bells ---------- */
+  /* ---------- button: soft piano song with a show ---------- */
   var LABEL = 'Play the New Year fireworks (sound)';
   var btn = document.createElement('button');
   btn.type = 'button';
@@ -207,44 +250,26 @@
   var menuBtn = document.getElementById('menuBtn');
   if (menuBtn) menuBtn.parentNode.insertBefore(btn, menuBtn);
 
-  var ctx = null, master = null, timers = [], playing = false;
-  function bell(t, f, len, vol) {
-    [[1, 1], [2.76, 0.28], [5.4, 0.08]].forEach(function (p) {
-      var o = ctx.createOscillator(), a = ctx.createGain();
-      o.frequency.value = f * p[0];
-      a.gain.setValueAtTime(0.0001, t);
-      a.gain.exponentialRampToValueAtTime(vol * p[1], t + 0.012);
-      a.gain.exponentialRampToValueAtTime(0.0001, t + len / p[0] + 0.15);
-      o.connect(a); a.connect(master);
-      o.start(t); o.stop(t + len + 0.3);
-    });
+  var song = null, timers = [], playing = false, BAR = 240 / 88 * 1000;
+  function at2(ms, fn) { timers.push(setTimeout(fn, Math.max(0, ms))); }
+  function show() {
+    if (!playing || timers.length) return;
+    for (var b = 0; b < 6; b++) {
+      at2(b * BAR - 900, function () { anywhere(0.95); });
+      at2((b + 0.5) * BAR - 900, function () { anywhere(0.65); });
+    }
+    [0, 180, 360, 560, 780, 1300, 1900].forEach(function (ms) { at2(6 * BAR - 900 + ms, function () { anywhere(1); }); });
+    at2(22500, reset);
   }
   function play() {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!ctx) ctx = new AC();
-    if (ctx.state === 'suspended') ctx.resume();
-    master = ctx.createGain();
-    master.gain.value = 0.22;
-    master.connect(ctx.destination);
+    if (!song) { song = new Audio('/assets/ds-newyear.mp3?v=1'); song.addEventListener('playing', show); song.addEventListener('ended', reset); }
     playing = true;
+    song.currentTime = 0; song.volume = 0.8;
     btn.classList.add('on');
     btn.setAttribute('aria-label', 'Stop the New Year fireworks');
     if (cv) cv.classList.toggle('front', !inSky());
-    var C = 523.25, D = 587.33, F = 698.46, G = 783.99, A = 880, c = 1046.5, d = 1174.66, Q = 0.36;
-    var TUNE = [[C, 1], [F, 1.5], [F, .5], [F, 1], [A, 1], [G, 1.5], [F, .5], [G, 1], [A, 1], [F, 1.5], [F, .5], [A, 1], [c, 1], [d, 3], [d, 1],
-      [c, 1.5], [A, .5], [A, 1], [F, 1], [G, 1.5], [F, .5], [G, 1], [A, 1], [F, 1.5], [D, .5], [D, 1], [C, 1], [F, 3]];
-    var BASS = [174.61, 130.81, 174.61, 116.54, 174.61, 130.81, 116.54, 174.61];
-    var t0 = ctx.currentTime + 0.1, beat = 0;
-    TUNE.forEach(function (n) { bell(t0 + beat * Q, n[0], Math.max(0.9, n[1] * Q * 1.6), 0.42); beat += n[1]; });
-    BASS.forEach(function (f, i) {
-      var at = (1 + i * 4) * Q;
-      bell(t0 + at, f, 2.2, 0.34); bell(t0 + at + Q * 2, f * 1.5, 1.4, 0.16);
-      timers.push(setTimeout(function () { anywhere(0.9); }, Math.max(0, (at - 0.85) * 1000)));
-      timers.push(setTimeout(function () { anywhere(0.6); }, (at - 0.1) * 1000));
-    });
-    [0, 160, 330, 520, 700].forEach(function (ms) { timers.push(setTimeout(function () { anywhere(1); }, (29 * Q - 0.6) * 1000 + ms)); });
-    timers.push(setTimeout(reset, (beat * Q + 2.6) * 1000));
+    var p = song.play();
+    if (p && p.catch) p.catch(function () { show(); });
   }
   function reset() {
     playing = false;
@@ -254,31 +279,12 @@
     if (cv) cv.classList.remove('front');
   }
   function stop() {
-    var m = master;
-    if (m) { m.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.05); setTimeout(function () { m.disconnect(); }, 400); }
     reset();
+    (function fade() {
+      if (playing) return;
+      if (song.volume > 0.06) { song.volume -= 0.05; setTimeout(fade, 30); } else song.pause();
+    })();
   }
   btn.addEventListener('click', function () { playing ? stop() : play(); });
 
-  /* ---------- WhatsApp button hat: pops up and off as the visitor scrolls, comes back on the way up ---------- */
-  var wa = document.getElementById('waFloat');
-  if (wa) {
-    var hat = document.createElementNS(NS, 'svg');
-    hat.setAttribute('class', 'nywh');
-    hat.setAttribute('viewBox', '0 0 40 40');
-    hat.setAttribute('aria-hidden', 'true');
-    hat.innerHTML = cone(23, 5, 7, 34, 33, 34, 4);
-    wa.appendChild(hat);
-    var hr = 0, place = function () {
-      hr = 0;
-      if (reduce) return;
-      var p = Math.max(0, Math.min(1, (scrollY - innerHeight * 1.2) / (innerHeight * 1.5)));
-      var x = -p * 46, y = -190 * p + 330 * p * p, r = -p * 150;
-      hat.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + r.toFixed(1) + 'deg)';
-      hat.style.opacity = p > 0.7 ? ((1 - p) / 0.3).toFixed(2) : '1';
-    };
-    addEventListener('scroll', function () { if (!hr) hr = requestAnimationFrame(place); }, { passive: true });
-    addEventListener('resize', place);
-    place();
-  }
 })();
