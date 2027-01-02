@@ -519,7 +519,8 @@ footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,trans
 /* hero card additions (23 Nov) */
 .price-card .pc-head,.price-card .pc-foot{grid-column:1/-1}
 .price-card .pc-head .mono{color:var(--lilac);font-size:12px}
-.price-card .pc-foot{flex-direction:row!important;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--river);padding-top:16px;color:var(--mist);font-size:15px}
+.price-card .pc-foot{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:inherit;align-items:baseline;border-top:1px solid var(--river);padding-top:16px;color:var(--mist);font-size:15px}
+.price-card .pc-foot span{white-space:nowrap}
 .price-card .pc-foot b{font-size:inherit;font-family:var(--body);font-weight:600;color:var(--mint);letter-spacing:0}
 .hero-lede .hl{font-weight:500;color:var(--mint)}
 /* hero fits exactly one screen */
