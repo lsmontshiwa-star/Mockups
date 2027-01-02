@@ -1,8 +1,8 @@
 /* Digital Switch New Year look (Jan 2027). Replaces the Christmas decor.
    Adds: fireworks in the night sky behind the page (busy on the hero and closing screen, now and then while scrolling
    between them, always behind the content and in the clearest gap), a hero switch that flips 2026 to 2027,
-   party hats on the logo and the hero switch, and a firework button in the top bar that plays a soft piano song
-   with a show, only when tapped. Song: assets/ds-newyear.mp3, an original piece made for DS
+   party hats on the logo and the hero switch, and a firework button in the top bar that plays a short piano flourish
+   with a show, only when tapped. Sound: assets/ds-newyear.mp3, an original few seconds made for DS
    (piano recordings: Salamander Grand Piano by Alexander Holm, CC BY 3.0).
    Switches itself off after 17 January 2027.
    To remove sooner: delete the <script ... ds-newyear.js> line in ds/index.html, then run tools/sync_root.py.
@@ -239,7 +239,7 @@
   var anim = knob && knob.getAnimations ? knob.getAnimations()[0] : null;
   if (anim) setTimeout(opening, Math.max(0, 2550 - (anim.currentTime || 0))); else setTimeout(opening, 600);
 
-  /* ---------- button: soft piano song with a show ---------- */
+  /* ---------- button: short piano flourish with a show ---------- */
   var LABEL = 'Play the New Year fireworks (sound)';
   var btn = document.createElement('button');
   btn.type = 'button';
@@ -250,19 +250,16 @@
   var menuBtn = document.getElementById('menuBtn');
   if (menuBtn) menuBtn.parentNode.insertBefore(btn, menuBtn);
 
-  var song = null, timers = [], playing = false, BAR = 240 / 88 * 1000;
+  var song = null, timers = [], playing = false;
   function at2(ms, fn) { timers.push(setTimeout(fn, Math.max(0, ms))); }
   function show() {
     if (!playing || timers.length) return;
-    for (var b = 0; b < 6; b++) {
-      at2(b * BAR - 900, function () { anywhere(0.95); });
-      at2((b + 0.5) * BAR - 900, function () { anywhere(0.65); });
-    }
-    [0, 180, 360, 560, 780, 1300, 1900].forEach(function (ms) { at2(6 * BAR - 900 + ms, function () { anywhere(1); }); });
-    at2(22500, reset);
+    /* the last note lands at about 2.1 seconds, and so do most of the bursts */
+    [0, 350, 800, 1100, 1200, 1350, 1500, 1750, 2300].forEach(function (ms, i) { at2(ms, function () { anywhere(i < 2 ? 0.7 : 1); }); });
+    at2(6200, reset);
   }
   function play() {
-    if (!song) { song = new Audio('/assets/ds-newyear.mp3?v=1'); song.addEventListener('playing', show); song.addEventListener('ended', reset); }
+    if (!song) { song = new Audio('/assets/ds-newyear.mp3?v=2'); song.addEventListener('playing', show); }
     playing = true;
     song.currentTime = 0; song.volume = 0.8;
     btn.classList.add('on');
